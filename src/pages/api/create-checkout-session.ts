@@ -1,7 +1,7 @@
 import { findWorkshopDate, isBookable } from "../../data/workshop";
 import type { APIContext } from "astro";
 import { createCheckoutSession, getOrCreateKitAddonPrice } from "../../lib/stripe";
-import { kitAddon as findKitAddon } from "../../lib/offers";
+import { kitAddon as findKitAddon, kitSaleActive, KIT_SALE } from "../../lib/offers";
 import { getAuthedMember } from "../../lib/auth";
 import { HAT_CATALOG, getHatVariant, hatLabel, SHIRT_CATALOG, getShirtVariant, shirtLabel } from "../../lib/printful";
 
@@ -296,7 +296,18 @@ export async function GET({ request, locals, cookies }: APIContext) {
   // Stripe fetches the image itself, so it needs a real absolute https URL —
   // resolve the catalog's relative /images/... path against this request's
   // own origin rather than baking a hardcoded domain into the catalog data.
-  const priceData = productConfig.priceData
+  // Black Friday (lib/offers.ts KIT_SALE): while the sale window is open the
+  // kit is priced inline at the sale price instead of the $37 Stripe Price.
+  // Fulfillment keys off metadata.product, so nothing downstream changes.
+  const kitOnSale = product === "prep-kit" && kitSaleActive();
+  if (kitOnSale) priceId = undefined;
+  const priceData = kitOnSale
+    ? {
+        name: "The Dudela Prep Kit",
+        unitAmountCents: KIT_SALE.cents,
+        images: [`${origin}/images/prep-kit-cover-v2.jpg`],
+      }
+    : productConfig.priceData
     ? {
         name: productConfig.priceData.name,
         unitAmountCents: productConfig.priceData.unitAmountCents,
@@ -334,6 +345,7 @@ export async function GET({ request, locals, cookies }: APIContext) {
             ? { product, sessionDate: workshopDate }
             : { product }),
         ...(kitAddon ? { addon: addonKey } : {}),
+        ...(kitOnSale ? { sale: "black-friday-2026" } : {}),
         ...metaMatchData(request, cookies),
       },
       collectShipping: productConfig.shipping,

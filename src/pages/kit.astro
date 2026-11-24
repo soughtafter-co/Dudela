@@ -2,11 +2,18 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import { kitSaleActive, kitPriceCents, KIT_SALE } from "../lib/offers";
+// Rendered per request (not prerendered) so the Black Friday price in
+// lib/offers.ts switches on and off by itself.
+export const prerender = false;
+const onSale = kitSaleActive();
+const priceNum = kitPriceCents() / 100;
+const priceLabel = `$${priceNum}`;
 // Long-form sales page for cold ad traffic (rebuilt 2026-10-16 from
 // claude/dudela-message-guide.md in the Dudela project). Same URL as before
 // so every existing link, blog offer, and the Meta pixel keep working.
 const BUY = "/api/create-checkout-session?product=prep-kit";
-const track = "window.fbq && fbq('track', 'InitiateCheckout', { value: 37, currency: 'USD', content_name: 'Prep Kit' })";
+const track = `window.fbq && fbq('track', 'InitiateCheckout', { value: ${priceNum}, currency: 'USD', content_name: 'Prep Kit' })`;
 
 const tools = [
   ["The Readiness Map", "Find your gaps in 10 minutes. Pick one thing to fix today."],
@@ -25,7 +32,7 @@ const quotes = [
   { who: "Craig", where: "Expecting dad in California", text: "We did the exercises together, which I thought might be awkward. Ended up having a really good conversation about what we were both worried about. Abigail's Corner was probably my favorite part. Having that perspective from a BCBA helped the advice click for me. I came away with a few things I could take responsibility for right away." },
 ];
 ---
-<BaseLayout title="The Dudela Prep Kit — $37" description="Your no-nonsense guide to showing up strong. Six pillars, nine printable tools, and real stories from two dads who've been there. $37, instant download.">
+<BaseLayout title={`The Dudela Prep Kit — ${priceLabel}`} description="Your no-nonsense guide to showing up strong. Six pillars, nine printable tools, and real stories from two dads who've been there. $37, instant download.">
   <Nav />
 
   <!-- 1. HOOK -->
@@ -36,9 +43,11 @@ const quotes = [
         <h1>You don't have to know everything. You do need somewhere honest to start.</h1>
         <p class="hero-sub">Your no-nonsense guide to showing up strong. Six pillars, nine printable tools, and real stories from two dads who've been there.</p>
         <div class="price-row">
-          <span class="price">$37</span>
+          {onSale && <s class="was">$37</s>}
+          <span class="price">{priceLabel}</span>
           <span class="price-label">Instant download &middot; 30-day money-back guarantee</span>
         </div>
+        {onSale && <p class="sale-note">{KIT_SALE.name} price. Ends {KIT_SALE.endsLabel}.</p>}
         <a href={BUY} class="btn btn-primary" onclick={track}>Get the Prep Kit</a>
         <p class="tagline">Prepare together. Real dads. Useful plans.</p>
       </div>
@@ -78,7 +87,7 @@ const quotes = [
         </div>
       </div>
       <p class="after-story">We built the Prep Kit to be the thing we wish someone had handed us: honest, practical, and made to be done together.</p>
-      <a href={BUY} class="btn btn-primary" onclick={track}>Get the Prep Kit &middot; $37</a>
+      <a href={BUY} class="btn btn-primary" onclick={track}>Get the Prep Kit &middot; {priceLabel}</a>
     </div>
   </section>
 
@@ -118,7 +127,7 @@ const quotes = [
         ))}
       </div>
       <p class="inside-note">Plus a 7-day plan to make it stick, and a short list of trusted resources (CDC and AAP) for when you need real medical guidance.</p>
-      <a href={BUY} class="btn btn-primary" onclick={track}>Get the Prep Kit &middot; $37</a>
+      <a href={BUY} class="btn btn-primary" onclick={track}>Get the Prep Kit &middot; {priceLabel}</a>
     </div>
   </section>
 
@@ -186,9 +195,11 @@ const quotes = [
       <h2>The Dudela Prep Kit</h2>
       <p class="buy-list">31 pages &middot; 6 pillars &middot; 9 printable tools &middot; Abigail's Corner &middot; Instant PDF download</p>
       <div class="price-row center">
-        <span class="price">$37</span>
+        {onSale && <s class="was">$37</s>}
+        <span class="price">{priceLabel}</span>
         <span class="price-label">One time &middot; 30-day money-back guarantee</span>
       </div>
+      {onSale && <p class="sale-note">{KIT_SALE.name} price. Ends {KIT_SALE.endsLabel}.</p>}
       <a href={BUY} class="btn btn-primary" onclick={track}>Get the Prep Kit</a>
       <p class="addon-tease">At checkout you can add <a href="/kit/extras">Her Copy</a>, her side of the plan, plus the Delivery Room Pack for $17.</p>
       <p class="close-line">You don't have to walk into this certain. You can walk in willing to learn, ready to take responsibility, and willing to ask for help.</p>
@@ -219,6 +230,8 @@ const quotes = [
   .price-row { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 1.5rem; }
   .price-row.center { justify-content: center; }
   .price { font-family: var(--font-display); font-size: 2.5rem; color: var(--amber-500); }
+  .was { font-family: var(--font-display); font-size: 1.6rem; color: var(--text-on-dark-muted); }
+  .sale-note { font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--amber-500); margin: -0.9rem 0 1.5rem; }
   .price-label { font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; color: var(--text-on-dark-muted); }
 
   .block { padding: var(--space-6) 0; }

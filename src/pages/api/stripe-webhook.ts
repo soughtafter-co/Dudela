@@ -657,7 +657,9 @@ export async function POST({ request, locals }: APIContext) {
               }
             : product === "prep-kit" && kitAddonKey && KIT_ADDONS[kitAddonKey]
               ? { ...PRODUCTS["prep-kit"], price: amountTotal, extraDownloads: KIT_ADDONS[kitAddonKey].downloads }
-              : PRODUCTS[product] || { name: product, price: amountTotal };
+              : product === "prep-kit"
+                ? { ...PRODUCTS["prep-kit"], price: amountTotal || PRODUCTS["prep-kit"].price }
+                : PRODUCTS[product] || { name: product, price: amountTotal };
       // Hoisted out of the isMerch/isBundle blocks below so the internal notify
       // email (sent further down, after those branches) can include shipping
       // details for merch orders without re-parsing the session.

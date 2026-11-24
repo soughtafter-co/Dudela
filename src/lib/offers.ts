@@ -33,3 +33,23 @@ export function kitAddon(value?: string | null) {
   if (!value) return undefined;
   return KIT_ADDONS[value === "1" ? "both" : value];
 }
+
+// Black Friday 2026 Prep Kit sale (added 2026-11-23 per John): $37 -> $20,
+// Tue Nov 24 12:00 AM MT through Mon Nov 30 11:59 PM MT. Checkout
+// (api/create-checkout-session.ts) and the /kit + /get-the-kit pages read
+// this, so the sale turns on and off by itself. Add-on prices don't change.
+export const KIT_LIST_CENTS = 3700;
+export const KIT_SALE = {
+  name: "Black Friday",
+  cents: 2000,
+  startsAt: "2026-11-24T07:00:00Z", // Nov 24, 12:00 AM MT
+  endsAt: "2026-12-01T07:00:00Z", // end of Nov 30, MT
+  endsLabel: "Monday, Nov 30",
+};
+export function kitSaleActive(now: Date = new Date()): boolean {
+  const t = now.getTime();
+  return t >= Date.parse(KIT_SALE.startsAt) && t < Date.parse(KIT_SALE.endsAt);
+}
+export function kitPriceCents(now?: Date): number {
+  return kitSaleActive(now) ? KIT_SALE.cents : KIT_LIST_CENTS;
+}

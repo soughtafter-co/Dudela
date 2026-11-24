@@ -1,10 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { kitSaleActive, kitPriceCents, KIT_SALE } from "../lib/offers";
+// Rendered per request so the Black Friday price (lib/offers.ts) switches
+// on and off by itself.
+export const prerender = false;
+const onSale = kitSaleActive();
+const priceNum = kitPriceCents() / 100;
+const priceLabel = `$${priceNum}`;
 // Ad landing page for the Prep Kit. v2 rebuilt 2026-10-16 per John: this
 // page does the heavy lifting for cold traffic. No Nav/Footer, one job.
 // noindex so it doesn't compete with /kit (the warm, on-site version).
 const BUY = "/api/create-checkout-session?product=prep-kit";
-const track = "window.fbq && fbq('track', 'InitiateCheckout', { value: 37, currency: 'USD', content_name: 'Prep Kit' })";
+const track = `window.fbq && fbq('track', 'InitiateCheckout', { value: ${priceNum}, currency: 'USD', content_name: 'Prep Kit' })`;
 const quotes = [
   { who: "Jessica", where: "New mom in Nebraska", text: "The biggest thing? I didn't have to ask him to do every little thing. We actually talked about what I needed, and he started handling stuff. That took a lot off me." },
   { who: "Sam", where: "Expecting dad in Colorado", text: "Honestly, I needed someone to spell it out. 'Be supportive' could mean anything. Now I have a much better idea of what to actually do." },
@@ -22,7 +29,7 @@ const faqs = [
   ["We're due soon. Is it too late?", "No. If the birth is close, start with Hospital Logistics, the Birth Support Brief, and the First 72 Hours Plan. You can do those in one evening."],
   ["Is this medical advice?", "No, and we say so plainly. The kit helps you prepare and know what to ask. For anything medical, it points you to your care team, plus trusted CDC and AAP resources."],
   ["Can my partner use it too?", "That's the whole idea. The tools are built for two people. Several have questions for her to answer in her own words."],
-  ["What if it's not for us?", "Email us within 30 days and we'll refund the $37. No forms, no questions."],
+  ["What if it's not for us?", "Email us within 30 days and we'll refund what you paid. No forms, no questions."],
 ];
 ---
 <BaseLayout title="The Dudela Prep Kit — A one-hour plan for the birth and the first days home" description="A 31-page plan expecting dads and their partners work through together. 6 pillars, 9 printable tools, real stories. $37, instant download, 30-day money-back guarantee." noindex>
@@ -40,7 +47,7 @@ const faqs = [
           </div>
           <h1>She's read the baby books. Here's your one-hour plan.</h1>
           <p class="lede">The Dudela Prep Kit is a plan you and your partner do together in one evening. When you're done, you'll know who to call, how you're getting to the hospital, and what she needs you to handle.</p>
-          <a href={BUY} class="cta" onclick={track}>Get the Prep Kit · $37</a>
+          <a href={BUY} class="cta" onclick={track}>Get the Prep Kit · {priceLabel}</a>
           <ul class="trust">
             <li>Instant download</li><li>30-day money-back guarantee</li><li>Due soon? It still works</li>
           </ul>
@@ -114,7 +121,7 @@ const faqs = [
             </figure>
           ))}
         </div>
-        <div class="center"><a href={BUY} class="cta" onclick={track}>Get the Prep Kit · $37</a><p class="fine">30-day money-back guarantee</p></div>
+        <div class="center"><a href={BUY} class="cta" onclick={track}>Get the Prep Kit · {priceLabel}</a><p class="fine">30-day money-back guarantee</p></div>
       </div>
     </section>
 
@@ -141,7 +148,7 @@ const faqs = [
     <section class="band alt">
       <div class="wrap">
         <p class="label center">Everything inside</p>
-        <h2 class="center">What you get for $37</h2>
+        <h2 class="center">What you get for {priceLabel}</h2>
         <div class="stack">
           <div class="stack-col">
             <h3>The plan</h3>
@@ -169,7 +176,7 @@ const faqs = [
             </ul>
           </div>
         </div>
-        <div class="center"><a href={BUY} class="cta" onclick={track}>Get the Prep Kit · $37</a><p class="fine">Instant download · 30-day money-back guarantee</p></div>
+        <div class="center"><a href={BUY} class="cta" onclick={track}>Get the Prep Kit · {priceLabel}</a><p class="fine">Instant download · 30-day money-back guarantee</p></div>
       </div>
     </section>
 
@@ -200,7 +207,7 @@ const faqs = [
         <div class="guarantee">
           <p class="label">Our promise</p>
           <h2>If it doesn't help, you get your money back.</h2>
-          <p>Use the kit for 30 days. If it doesn't help your family get ready, email us and we'll refund your $37. No forms, no questions, no hard feelings.</p>
+          <p>Use the kit for 30 days. If it doesn't help your family get ready, email us and we'll refund what you paid. No forms, no questions, no hard feelings.</p>
           <p>This kit helped our families through the hardest, best stretch of our lives. The goal is to help yours. If it doesn't, you shouldn't pay for it.</p>
           <p class="sig">John &amp; Mike</p>
         </div>
@@ -223,7 +230,8 @@ const faqs = [
         <div class="laptop small" aria-hidden="true"><div class="screen"><img src="/images/kit-lp/laptop-spread.jpg" alt="" /></div><div class="base"></div></div>
         <h2>The Dudela Prep Kit</h2>
         <p class="sub">31 pages · 6 pillars · 9 printable tools · Abigail's Corner · Instant PDF</p>
-        <p class="price">$37</p>
+        <p class="price">{onSale && <s class="was">$37</s>} {priceLabel}</p>
+        {onSale && <p class="sale-note">{KIT_SALE.name} price. Ends {KIT_SALE.endsLabel}.</p>}
         <a href={BUY} class="cta big" onclick={track}>Get the Prep Kit</a>
         <p class="fine addon-tease">At checkout you can add Her Copy, her side of the plan, plus the Delivery Room Pack for $17.</p>
         <p class="fine">30-day money-back guarantee · Not medical advice. We point you to your care team for that, every time.</p>
@@ -368,6 +376,8 @@ const faqs = [
   .faq p { margin: 10px 0 0; }
 
   .price { font-family: var(--font-display); font-size: 3rem; color: var(--ink); margin: 0.2rem 0 1rem; }
+  .price .was { font-size: 1.8rem; opacity: 0.5; margin-right: 0.3rem; }
+  .sale-note { font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: #c66815; margin: -0.6rem 0 1rem; }
   .closer { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--ink); margin-top: 2rem; }
   .mini { text-align: center; padding: 24px 20px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); }
   .mini a { color: var(--muted); }
