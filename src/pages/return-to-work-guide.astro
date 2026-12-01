@@ -1,0 +1,156 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+<BaseLayout title="The Return-to-Work Guide — Dudela" description="Show up for your job without checking out at home. A free guide for dads heading back to work after leave.">
+  <Nav />
+
+  <section class="hero section-dark">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Free Guide</p>
+        <h1>The Return-to-Work Guide</h1>
+        <p class="hero-sub">
+          For dads heading back after leave. How to plan the handoff with her, get through
+          the first week back, and keep work from quietly taking over the house.
+        </p>
+        <form class="email-form" id="rtw-form">
+          <input type="hidden" name="magnet" value="return-to-work-guide" />
+          <input type="hidden" name="source" value="/return-to-work-guide" />
+          <input type="email" name="email" placeholder="you@email.com" required />
+          <button type="submit" class="btn btn-primary">Send Me the Guide</button>
+        </form>
+        <p id="rtw-form-status" class="form-status"></p>
+      </div>
+      <img src="/images/cover-return-to-work.jpg" alt="The Return-to-Work Guide, free guide cover" class="cover-img" />
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById("rtw-form") as HTMLFormElement | null;
+    const status = document.getElementById("rtw-form-status") as HTMLParagraphElement | null;
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("button[type=submit]") as HTMLButtonElement;
+      btn.disabled = true;
+      if (status) status.textContent = "Sending…";
+      try {
+        const res = await fetch("/api/lead-magnet", { method: "POST", body: new FormData(form) });
+        const data = await res.json();
+        if (data.ok) {
+          if (status) status.textContent = "Check your email — the guide is on its way.";
+          form.reset();
+        } else {
+          if (status) status.textContent = data.error || "Something went wrong. Please try again.";
+          btn.disabled = false;
+        }
+      } catch {
+        if (status) status.textContent = "Something went wrong. Please try again.";
+        btn.disabled = false;
+      }
+    });
+  </script>
+
+  <section class="whats-inside section-light">
+    <div class="container">
+      <p class="eyebrow">What's inside</p>
+      <div class="inside-grid">
+        <div><h3>Two weeks before</h3><p>Your leave, a lighter first week, and the morning dry run.</p></div>
+        <div><h3>The handoff</h3><p>Five questions to ask her before you go back, so you're not guessing what she needs.</p></div>
+        <div><h3>Your first week back</h3><p>What to do midday, on the drive home, and in the first 30 minutes in the door.</p></div>
+        <div><h3>What to watch for</h3><p>Boundaries that protect home, and the signs of postpartum depression in her and in you.</p></div>
+      </div>
+      <p class="body-note">
+        Free, practical, no fluff. The <a href="/kit">Dudela Prep Kit</a> goes deeper across
+        all six pillars when you're ready for more.
+      </p>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 9rem 0 4rem;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    margin: 0.5rem 0 1rem;
+  }
+  .hero-sub {
+    color: var(--text-on-dark-muted);
+    max-width: 46ch;
+    margin-bottom: 1.75rem;
+  }
+  .email-form {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    max-width: 460px;
+  }
+  .form-status {
+    color: var(--text-on-dark-muted);
+    font-size: 0.9rem;
+    margin-top: 0.75rem;
+    min-height: 1.2em;
+  }
+  .email-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--forest-600);
+    background: var(--forest-700);
+    color: var(--cream-100);
+    font-family: var(--font-sans);
+  }
+  .cover-img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(242, 237, 230, 0.16);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.07) inset,
+      0 30px 70px -20px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(0, 0, 0, 0.35);
+  }
+  .whats-inside {
+    padding: var(--space-6) 0;
+  }
+  .inside-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .inside-grid h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+  }
+  .inside-grid p {
+    color: var(--text-on-light-muted);
+    font-size: 0.92rem;
+    margin: 0;
+  }
+  .body-note {
+    max-width: 60ch;
+    color: var(--text-on-light-muted);
+  }
+  .body-note a {
+    color: var(--rust-600);
+  }
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

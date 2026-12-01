@@ -62,6 +62,18 @@ const MAGNETS: Record<string, { subject: string; fileName: string; url: string; 
     url: "https://thedudelaco.com/downloads/dudela-birth-plan-template.pdf",
     displayName: "The Birth Plan Template",
   },
+  "return-to-work-guide": {
+    subject: "Your Return-to-Work Guide is here",
+    fileName: "Dudela – The Return-to-Work Guide.pdf",
+    url: "https://thedudelaco.com/downloads/dudela-return-to-work-guide.pdf",
+    displayName: "The Return-to-Work Guide",
+  },
+  "dad-challenges": {
+    subject: "Your Dad Challenges are here",
+    fileName: "Dudela – The Dad Challenges.pdf",
+    url: "https://thedudelaco.com/downloads/dudela-dad-challenges.pdf",
+    displayName: "The Dad Challenges",
+  },
   "baby-shower-checklist": {
     subject: "Your Baby Shower Checklist is here",
     fileName: "Dudela – The Baby Shower Checklist.pdf",

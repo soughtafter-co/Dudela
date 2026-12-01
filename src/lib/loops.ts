@@ -34,6 +34,8 @@ export const LOOPS_EVENTS: Record<string, { eventName: string; userGroup: string
   "hospital-bag-checklist": { eventName: "lead-hospital-bag-checklist", userGroup: "Lead – Hospital Bag Checklist" },
   "birth-plan-template": { eventName: "lead-birth-plan-template", userGroup: "Lead – Birth Plan Template" },
   "baby-shower-checklist": { eventName: "lead-baby-shower-checklist", userGroup: "Lead – Baby Shower Checklist" },
+  "return-to-work-guide": { eventName: "lead-return-to-work-guide", userGroup: "Lead – Return-to-Work Guide" },
+  "dad-challenges": { eventName: "lead-dad-challenges", userGroup: "Lead – Dad Challenges" },
   "newsletter": { eventName: "lead-newsletter", userGroup: "Lead – Newsletter" },
   "fall-cohort-waitlist": { eventName: "lead-fall-cohort", userGroup: "Lead – Fall Cohort" },
   "cohort-waitlist": { eventName: "lead-cohort-waitlist", userGroup: "Lead – Steady Dad Cohort" },
