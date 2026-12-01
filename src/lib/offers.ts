@@ -43,8 +43,8 @@ export const KIT_SALE = {
   name: "Black Friday",
   cents: 2000,
   startsAt: "2026-11-24T07:00:00Z", // Nov 24, 12:00 AM MT
-  endsAt: "2026-12-01T07:00:00Z", // end of Nov 30, MT
-  endsLabel: "Monday, Nov 30",
+  endsAt: "2026-12-02T07:00:00Z", // extended 2026-12-01 per John: end of Tue Dec 1, MT
+  endsLabel: "tonight at midnight",
 };
 export function kitSaleActive(now: Date = new Date()): boolean {
   const t = now.getTime();

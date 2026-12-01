@@ -37,6 +37,18 @@ export function slugify(title) {
 }
 
 const episodeEntries = [
+  // Published 2026-12-01 (Podbean, 12:30am ahead of the 10am newsletter).
+  // Mike and Abigail's final prep before baby #2. Art saved locally. Apple
+  // link unset until Apple's catalog picks it up.
+  {
+    title: "Do This Before the Baby Comes",
+    date: "2026-12-01",
+    downloads: 0,
+    link: "https://thedudelapodcast.podbean.com/e/do-this-before-the-baby-comes/",
+    apple: null,
+    img: "/images/podcast/ep-do-this-before-baby.jpg",
+    description: "Baby's almost here. Let's knock out the small stuff now, so you're not cleaning toilets with a newborn in your arms. Mike and Abigail are 36 weeks into baby number two, and John and Michael walk through the final prep that makes life easier once you're home: the four-week Costco run and freezer meals, taking home everything the hospital will give you, learning where everything lives after she nests, three changing stations, the puppy pad bassinet hack, getting ready for the fourth trimester (for her and for you), setting visitor expectations, and what to pack in your hospital bag. Your challenge: pick one thing from this episode and do it before the weekend. Then pack your hospital bag, snap a pic, and tag us @the_dudela_official.",
+  },
   // Published 2026-11-10 (Podbean). Guest: Major Williams, host of The
   // Majorvation Podcast. Art saved locally. Apple link unset until Apple's
   // catalog picks it up; falls back to the show-level APPLE_URL.
