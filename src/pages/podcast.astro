@@ -5,6 +5,23 @@ import Footer from "../components/Footer.astro";
 import SpitUpBanner from "../components/SpitUpBanner.astro";
 import { episodes, slugify, SPOTIFY_URL, YOUTUBE_URL, APPLE_URL } from "../data/episodes.js";
 
+// Only the newest episode shows its full description. Older ones get a short
+// version: the first two sentences, capped near 200 characters. Rolls forward
+// on its own when a new episode is added to episodes.js.
+function shortDesc(text) {
+  if (!text) return text;
+  const sentences = text.match(/[^.!?]+[.!?]+["”’)]*(\s|$)/g) || [text];
+  let out = "";
+  for (const s of sentences) {
+    if (out.length >= 120) break;
+    if (out && (out + s).length > 280) break;
+    out += s;
+  }
+  out = out.trim();
+  if (out.length > 280) out = out.slice(0, 260).replace(/\s+\S*$/, "") + "…";
+  return out;
+}
+
 function formatDate(d) {
   return new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
@@ -36,13 +53,13 @@ const platforms = [
   <section class="episode-list section-light">
     <div class="container">
       <div class="episodes">
-        {episodes.map((ep) => (
+        {episodes.map((ep, i) => (
           <div class="episode-row" id={slugify(ep.title)}>
             <img src={ep.img} alt={ep.title} class="episode-thumb" loading="lazy" />
             <div class="episode-info">
               <h3>{ep.number === null ? ep.title : `Episode ${ep.number}: ${ep.title}`}</h3>
               <p class="episode-date">{formatDate(ep.date)}</p>
-              {ep.description && <p class="episode-desc">{ep.description}</p>}
+              {ep.description && <p class="episode-desc">{i === 0 ? ep.description : shortDesc(ep.description)}</p>}
               <div class="episode-links">
                 <a href={ep.link} target="_blank" rel="noopener" class="listen-link">Podbean</a>
                 <a href={ep.apple} target="_blank" rel="noopener" class="listen-link">Apple</a>
