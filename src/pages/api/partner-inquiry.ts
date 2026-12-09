@@ -19,14 +19,21 @@ export const prerender = false;
 // GOOGLE_SHEET_ID, LOOPS_API_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL,
 // NOTIFY_EMAIL (optional, defaults to dude@thedudelaco.com).
 //
-// NOTE: unlike "Leads" and "Turn Applications", there is no confirmed
-// "Partner Inquiries" tab in the shared Google Sheet yet — the Sheets append
-// API can't create one. This call is wrapped in try/catch like the other
-// sheet writes here, so a missing tab degrades to "no sheet row" rather than
-// breaking the submission; the Loops event and both emails still fire either
-// way. Add a "Partner Inquiries" tab with header row (Timestamp, Name,
-// Email, Company, Website, Placement/Idea, Timing, Budget, Source) to get
-// the sheet log working too.
+// 2026-12-09: /partners now takes guest pitches as well as sponsor
+// inquiries (inquiryType: guest | sponsor | other), plus a sponsor package
+// and "how did you find us". Rows go to the "Podcast Inquiries" tab of
+// GOOGLE_SHEET_ID. The Sheets append API can't create a tab, so add one
+// named exactly "Podcast Inquiries" with this header row:
+// Timestamp, Type, Name, Email, Organization, Website, Package,
+// Topic / Idea, How they found us, Found detail, Timing, Source.
+// Until the tab exists the sheet write fails quietly (try/catch below);
+// the Loops event and both emails still fire.
+
+function typeLabel(t: string) {
+  if (t === "guest") return "guest";
+  if (t === "sponsor") return "sponsor";
+  return "partnership";
+}
 
 function emailShell(innerHtml: string) {
   return `
@@ -49,12 +56,12 @@ function emailShell(innerHtml: string) {
   `;
 }
 
-function inquirerConfirmationHtml(name: string) {
+function inquirerConfirmationHtml(name: string, inquiryType: string) {
   const firstName = name ? name.split(" ")[0] : "there";
   return emailShell(`
     <p style="color:#1c2319;font-size:17px;line-height:1.6;margin:0 0 18px;">Hey ${firstName},</p>
     <p style="color:#1c2319;font-size:17px;line-height:1.6;margin:0 0 18px;">
-      Thanks for reaching out about partnering with Dudela. John or Mike personally reads every
+      Thanks for reaching out ${inquiryType === "guest" ? "about coming on The Dudela Podcast" : "about partnering with Dudela"}. John or Mike personally reads every
       one of these, not a sales team, so it may take a couple of days to get back to you.
     </p>
     <p style="color:#1c2319;font-size:17px;line-height:1.6;margin:0 0 18px;">
@@ -72,19 +79,24 @@ function notifyEmailHtml(opts: {
   website: string;
   placement: string;
   timing: string;
-  budget: string;
+  inquiryType: string;
+  pkg: string;
+  howFound: string;
+  foundDetail: string;
   source: string;
 }) {
   return `
     <div style="font-family: sans-serif; color: #1c2319; max-width: 560px;">
-      <p style="font-size:16px;"><strong>New partner inquiry — ${opts.company || opts.name || "(no company given)"}</strong></p>
+      <p style="font-size:16px;"><strong>New ${typeLabel(opts.inquiryType)} inquiry — ${opts.company || opts.name || "(no company given)"}</strong></p>
       <p>
         Name: ${opts.name || "(not given)"}<br/>
         Email: ${opts.email}<br/>
         Company: ${opts.company || "(not given)"}<br/>
         Website: ${opts.website || "(not given)"}<br/>
+        Type: ${typeLabel(opts.inquiryType)}<br/>
+        Package: ${opts.pkg || "(n/a)"}<br/>
+        Found us via: ${opts.howFound || "(not given)"}${opts.foundDetail ? ` (${opts.foundDetail})` : ""}<br/>
         Timing: ${opts.timing || "(not given)"}<br/>
-        Budget range: ${opts.budget || "(not given)"}<br/>
         Source: ${opts.source || "(unknown)"}
       </p>
       <p><strong>Placement or idea:</strong><br/>${(opts.placement || "(not given)").replace(/\n/g, "<br/>")}</p>
@@ -110,7 +122,10 @@ export async function POST({ request, locals }: APIContext) {
   const website = (body.website || "").trim();
   const placement = (body.placement || "").trim();
   const timing = (body.timing || "").trim();
-  const budget = (body.budget || "").trim();
+  const inquiryType = ["guest", "sponsor", "other"].includes(body.inquiryType) ? body.inquiryType : "other";
+  const pkg = inquiryType === "sponsor" ? (body.package || "").trim() : "";
+  const howFound = (body.howFound || "").trim();
+  const foundDetail = (body.foundDetail || "").trim();
   const source = (body.source || "/partners").trim();
 
   if (!email || !email.includes("@")) {
@@ -130,18 +145,22 @@ export async function POST({ request, locals }: APIContext) {
 
   try {
     const accessToken = await getGoogleAccessToken(env, [GOOGLE_SCOPES.sheets]);
-    await appendSheetRow(accessToken, env.GOOGLE_SHEET_ID, "Partner Inquiries!A:H", [
+    await appendSheetRow(accessToken, env.GOOGLE_SHEET_ID, "Podcast Inquiries!A:L", [
       new Date().toISOString(),
+      typeLabel(inquiryType),
       name,
       email,
       company,
       website,
+      pkg,
       placement,
+      howFound,
+      foundDetail,
       timing,
-      budget,
+      source,
     ]);
   } catch (err) {
-    // Expected until the "Partner Inquiries" tab exists in the sheet — see
+    // Expected until the "Podcast Inquiries" tab exists in the sheet — see
     // the file-level note above. Logged, not fatal: the event + both emails
     // below still fire.
     console.error("Partner inquiry sheet log failed:", err);
@@ -149,7 +168,7 @@ export async function POST({ request, locals }: APIContext) {
   }
 
   try {
-    const result = await sendLoopsEvent(env, { email, name, magnet: "partner-inquiry", source });
+    const result = await sendLoopsEvent(env, { email, name, magnet: `${inquiryType}-inquiry`, source });
     if (!result) errors.push("loops");
   } catch (err) {
     console.error("Partner inquiry Loops event failed:", err);
@@ -159,8 +178,8 @@ export async function POST({ request, locals }: APIContext) {
   try {
     await sendEmail(env, {
       to: email,
-      subject: "Got your partnership inquiry",
-      html: inquirerConfirmationHtml(name),
+      subject: inquiryType === "guest" ? "Got your guest pitch" : "Got your inquiry",
+      html: inquirerConfirmationHtml(name, inquiryType),
     });
   } catch (err) {
     console.error("Partner inquiry confirmation email failed:", err);
@@ -170,8 +189,8 @@ export async function POST({ request, locals }: APIContext) {
   try {
     await sendEmail(env, {
       to: env.NOTIFY_EMAIL || "dude@thedudelaco.com",
-      subject: `New partner inquiry — ${company || name} (${email})`,
-      html: notifyEmailHtml({ name, email, company, website, placement, timing, budget, source }),
+      subject: `New ${typeLabel(inquiryType)} inquiry — ${company || name} (${email})`,
+      html: notifyEmailHtml({ name, email, company, website, placement, timing, inquiryType, pkg, howFound, foundDetail, source }),
       replyTo: email,
     });
   } catch (err) {

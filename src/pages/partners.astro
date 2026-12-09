@@ -13,21 +13,68 @@ const channels = [
   { label: "Newsletter", detail: "Every other Tuesday, straight to dads who opted in directly. No purchased list." },
   { label: "Instagram + TikTok", detail: "Growing weekly. Small list, high engagement — the audience skips generic parenting content on sight." },
 ];
+
+// 2026-12-09: sponsor packages agreed by John and Mike. Per-episode price
+// drops with commitment; every package includes exactly one guest interview.
+const packages = [
+  {
+    name: "Single Episode",
+    price: "$250",
+    per: "1 episode",
+    featured: false,
+    includes: ["Guest interview (labeled sponsored)", "60-second ad read in that episode", "1 newsletter mention"],
+  },
+  {
+    name: "4-Episode Run",
+    price: "$800",
+    per: "$200 per episode",
+    featured: true,
+    includes: ["Guest interview (labeled sponsored)", "Ad reads in 4 consecutive episodes", "2 newsletter mentions"],
+  },
+  {
+    name: "Presenting Sponsor",
+    price: "$1,500",
+    per: "10 episodes, $150 per episode",
+    featured: false,
+    includes: [
+      "Guest interview (labeled sponsored)",
+      "Ad reads in 10 episodes",
+      "3 newsletter mentions",
+      "1 social post",
+      "Only sponsor in your category for the run",
+    ],
+  },
+];
+
+const foundOptions = [
+  "Listened to the podcast",
+  "Instagram",
+  "TikTok",
+  "Newsletter",
+  "Google search",
+  "Referred by someone",
+  "Podcast guest booking site or publicist",
+  "Other",
+];
 ---
 <BaseLayout
-  title="Partner with Dudela"
-  description="Sponsorship and partnership opportunities with Dudela — newsletter, social, and podcast placements for brands that actually fit expecting and new dads."
+  title="Be on the Show or Sponsor Dudela"
+  description="Pitch yourself as a guest on The Dudela Podcast, or sponsor an episode. Podcast and newsletter placements for brands that actually fit expecting and new dads."
 >
   <Nav />
 
   <section class="hero section-dark">
     <div class="container">
-      <p class="eyebrow">Partner with Dudela</p>
+      <p class="eyebrow">Be on the Show &middot; Sponsor Dudela</p>
       <h1>Reach dads at the exact moment they're paying attention.</h1>
       <p class="hero-sub">
-        Dudela is a fatherhood preparation brand for expecting and first-time dads. If your
-        product or service actually belongs in that conversation, here's how we work together.
+        Dudela is a fatherhood preparation brand for expecting and first-time dads. Have a story
+        dads need to hear, or a product that belongs in that conversation? Start here.
       </p>
+      <div class="hero-ctas">
+        <a href="#inquiry" class="btn btn-primary">Pitch yourself as a guest</a>
+        <a href="#packages" class="btn btn-ghost">See sponsor packages</a>
+      </div>
     </div>
   </section>
 
@@ -78,33 +125,39 @@ const channels = [
     </div>
   </section>
 
-  <section class="opportunities section-light">
+  <section class="opportunities section-light" id="packages">
     <div class="container">
-      <p class="eyebrow">What's Available</p>
-      <h2>Three real places to show up, no bundled packages you don't need.</h2>
+      <p class="eyebrow">Sponsor Packages</p>
+      <h2>Start with one episode. Stay if it works.</h2>
       <div class="opportunities-grid">
-        <div class="opportunity-card">
-          <h3>Newsletter</h3>
-          <p>
-            Every other Tuesday, timed to a new podcast episode. Goes to dads who opted in
-            directly, not a purchased list.
-          </p>
-        </div>
-        <div class="opportunity-card">
-          <h3>Social</h3>
-          <p>
-            Instagram is our main channel, one to two posts a week plus Stories and Highlights.
-            Facebook, TikTok, and YouTube carry the same content to a smaller, growing audience.
-          </p>
-        </div>
-        <div class="opportunity-card">
-          <h3>Podcast</h3>
-          <p>
-            Real conversations between John and Mike, released every other week. A mention or a
-            dedicated segment both fit naturally into the format we already have.
-          </p>
-        </div>
+        {packages.map((p) => (
+          <div class={`opportunity-card${p.featured ? " featured" : ""}`}>
+            <p class="package-name">{p.name}</p>
+            <p class="package-price">{p.price}</p>
+            <p class="package-per">{p.per}</p>
+            <ul class="package-list">
+              {p.includes.map((item) => <li>{item}</li>)}
+            </ul>
+            <a href="#inquiry" class="btn btn-primary package-cta" data-package={p.name}>Choose this</a>
+          </div>
+        ))}
       </div>
+      <p class="body-text package-note">
+        Every sponsored episode is clearly labeled as sponsored. A sponsor gets one guest interview
+        per package; longer packages add ad reads, not more interviews.
+      </p>
+    </div>
+  </section>
+
+  <section class="guest section-light">
+    <div class="container">
+      <p class="eyebrow">Be a Guest</p>
+      <h2>Have a story dads need to hear?</h2>
+      <p class="body-text">
+        Guest spots are free and earned. We look for dads with real stories and experts who can
+        help expecting and new dads show up steady: mental health, partnership, money, sleep, the
+        first weeks home. Tell us who you are and what you'd talk about in the form below.
+      </p>
     </div>
   </section>
 
@@ -116,9 +169,8 @@ const channels = [
         <p class="body-text">
           We say yes to products and services that actually help expecting and new dads, brands
           we'd recommend even without a partnership attached, and people who want a real
-          conversation instead of a script. We default to affiliate or cross-promotion
-          arrangements over one-off paid placements, and any paid placement is disclosed clearly
-          to the audience, every time. We say no to anything generic, anything that asks us to
+          conversation instead of a script. Any paid placement is disclosed clearly to the audience,
+          every time. We say no to anything generic, anything that asks us to
           fake enthusiasm, and anything aimed at parents broadly instead of the dads specifically.
         </p>
       </div>
@@ -145,6 +197,14 @@ const channels = [
 
       <form class="inquiry-form" id="partner-form">
         <input type="hidden" name="source" value="/partners" />
+        <label class="form-full">
+          I'm reaching out about
+          <select name="inquiryType" id="inquiry-type" required>
+            <option value="guest">Being a guest on the podcast</option>
+            <option value="sponsor">Sponsoring the podcast</option>
+            <option value="other">Something else (partnership, press, collab)</option>
+          </select>
+        </label>
         <div class="form-row">
           <label>
             Name
@@ -157,29 +217,43 @@ const channels = [
         </div>
         <div class="form-row">
           <label>
-            Company
+            Company or organization <span class="optional">(optional)</span>
             <input type="text" name="company" />
           </label>
           <label>
-            Website
-            <input type="text" name="website" placeholder="yourcompany.com" />
+            Website or social link
+            <input type="text" name="website" placeholder="yoursite.com or @handle" />
           </label>
         </div>
+        <label class="form-full" id="package-field" style="display:none;">
+          Package
+          <select name="package">
+            <option value="Not sure yet">Not sure yet</option>
+            {packages.map((p) => <option value={p.name}>{p.name} ({p.price})</option>)}
+          </select>
+        </label>
+        <label class="form-full">
+          <span id="topic-label">What would you talk about on the show?</span>
+          <textarea name="placement" rows="4" required placeholder="Your story, your expertise, or your product. A few sentences is plenty."></textarea>
+        </label>
         <div class="form-row">
           <label>
-            Timing
-            <input type="text" name="timing" placeholder="e.g. flexible, or a specific launch date" />
+            How did you find Dudela?
+            <select name="howFound" required>
+              <option value="" disabled selected>Choose one</option>
+              {foundOptions.map((o) => <option value={o}>{o}</option>)}
+            </select>
           </label>
           <label>
-            Budget range <span class="optional">(optional)</span>
-            <input type="text" name="budget" placeholder="Helps us suggest the right fit, not required" />
+            Timing <span class="optional">(optional)</span>
+            <input type="text" name="timing" placeholder="e.g. flexible, or a launch date" />
           </label>
         </div>
         <label class="form-full">
-          Desired placement or idea
-          <textarea name="placement" rows="4" placeholder="What did you have in mind? Newsletter, social, podcast, something else?"></textarea>
+          Anything else? <span class="optional">(optional)</span>
+          <input type="text" name="foundDetail" placeholder="Who referred you, past podcast appearances, etc." />
         </label>
-        <button type="submit" class="btn btn-primary inquiry-submit">Send Inquiry</button>
+        <button type="submit" class="btn btn-primary inquiry-submit">Send</button>
         <p id="partner-form-status" class="form-status"></p>
       </form>
 
@@ -199,6 +273,31 @@ const channels = [
   const form = document.getElementById("partner-form") as HTMLFormElement | null;
   const status = document.getElementById("partner-form-status") as HTMLParagraphElement | null;
   const confirm = document.getElementById("partner-form-confirm") as HTMLDivElement | null;
+  const typeSelect = document.getElementById("inquiry-type") as HTMLSelectElement | null;
+  const packageField = document.getElementById("package-field") as HTMLElement | null;
+  const topicLabel = document.getElementById("topic-label") as HTMLElement | null;
+  const topicCopy: Record<string, string> = {
+    guest: "What would you talk about on the show?",
+    sponsor: "What's your product, and why does it fit expecting and new dads?",
+    other: "What did you have in mind?",
+  };
+  const syncType = () => {
+    const t = typeSelect?.value || "guest";
+    if (packageField) packageField.style.display = t === "sponsor" ? "flex" : "none";
+    if (topicLabel) topicLabel.textContent = topicCopy[t] || topicCopy.other;
+  };
+  typeSelect?.addEventListener("change", syncType);
+  // "Choose this" on a package card preselects the sponsor path and that package.
+  document.querySelectorAll<HTMLAnchorElement>("a[data-package]").forEach((a) => {
+    a.addEventListener("click", () => {
+      if (typeSelect) typeSelect.value = "sponsor";
+      const pkg = form?.querySelector('select[name="package"]') as HTMLSelectElement | null;
+      if (pkg) pkg.value = a.dataset.package || "Not sure yet";
+      syncType();
+    });
+  });
+  if (location.hash === "#sponsor" && typeSelect) typeSelect.value = "sponsor";
+  syncType();
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = form.querySelector("button[type=submit]") as HTMLButtonElement;
@@ -330,9 +429,68 @@ const channels = [
     font-size: 1.3rem;
     margin: 0 0 0.5rem;
   }
-  .opportunity-card p {
-    color: var(--text-on-light-muted);
+  .opportunity-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .opportunity-card.featured {
+    border: 2px solid var(--rust-600);
+  }
+  .package-name {
+    font-family: var(--font-label);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--rust-600);
     margin: 0;
+  }
+  .package-price {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    line-height: 1;
+    margin: 0;
+  }
+  .package-per {
+    color: var(--text-on-light-muted);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  .package-list {
+    margin: 0.75rem 0 1.25rem;
+    padding-left: 1.1rem;
+    color: var(--text-on-light-muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+  .package-cta {
+    align-self: flex-start;
+  }
+  .package-note {
+    margin-top: 1.5rem;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .guest {
+    padding: 0 0 var(--space-6);
+  }
+  .guest h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    margin: 0.5rem 0 1rem;
+  }
+  .inquiry-form select {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    background: var(--white);
+    color: var(--text-on-light);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
   }
   .fit {
     padding: var(--space-6) 0;
