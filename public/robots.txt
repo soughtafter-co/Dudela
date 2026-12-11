@@ -1,0 +1,29 @@
+# The Dudela Co. — thedudelaco.com
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /member
+Disallow: /api/
+Disallow: /offers/
+Disallow: /get-the-kit
+
+# AI answer engines are welcome to read and cite the public guides.
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /member
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://thedudelaco.com/sitemap.xml

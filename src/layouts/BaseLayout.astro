@@ -86,6 +86,51 @@ const latestEpisodeDate = episodes[0]?.date ?? "";
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <!-- 2026-12-11 SEO/AEO: who Dudela is, in machine-readable form, on
+         every page. Lets Google build a knowledge panel and gives AI answer
+         engines (ChatGPT, Perplexity, Google AI Overviews) a clean entity to
+         cite when someone asks about preparing to become a dad. -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://thedudelaco.com/#org",
+          name: "The Dudela Co.",
+          alternateName: "Dudela",
+          url: "https://thedudelaco.com/",
+          logo: "https://thedudelaco.com/logo/dudela-badge-green.png",
+          email: "dude@thedudelaco.com",
+          description: "Fatherhood preparation for expecting and first-time dads: a podcast, free guides, the Dudela Prep Kit, and the Spit-Up Society community.",
+          founder: [
+            { "@type": "Person", name: "John Mulhern" },
+            { "@type": "Person", name: "Mike Colander" },
+          ],
+          sameAs: [
+            "https://instagram.com/the_dudela_official",
+            "https://www.tiktok.com/@the_dudela_official",
+            "https://www.youtube.com/@TheDudela-Official",
+            "https://thedudelapodcast.podbean.com/",
+            "https://podcasts.apple.com/us/podcast/id1807603921",
+          ],
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://thedudelaco.com/#website",
+          url: "https://thedudelaco.com/",
+          name: "Dudela",
+          publisher: { "@id": "https://thedudelaco.com/#org" },
+        },
+        {
+          "@type": "PodcastSeries",
+          "@id": "https://thedudelaco.com/podcast#series",
+          name: "The Dudela Podcast",
+          url: "https://thedudelaco.com/podcast",
+          author: { "@id": "https://thedudelaco.com/#org" },
+          description: "John and Mike, two dads from Denver, on getting ready for fatherhood and the first years as a dad.",
+        },
+      ],
+    })} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

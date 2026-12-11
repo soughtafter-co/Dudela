@@ -33,6 +33,21 @@ const quotes = [
 ];
 ---
 <BaseLayout title={`The Dudela Prep Kit — ${priceLabel}`} description="Your no-nonsense guide to showing up strong. Six pillars, nine printable tools, and real stories from two dads who've been there. $37, instant download.">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: "The Dudela Prep Kit",
+    description: "A 31-page plan expecting dads and their partners work through together: six pillars, nine printable tools, and real stories from two dads. Instant download.",
+    image: "https://thedudelaco.com/images/prep-kit-cover.jpeg",
+    brand: { "@id": "https://thedudelaco.com/#org" },
+    offers: {
+      "@type": "Offer",
+      price: priceNum.toFixed(2),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: "https://thedudelaco.com/kit",
+    },
+  })} />
   <Nav />
 
   <!-- 1. HOOK -->

@@ -15,7 +15,7 @@ const points = guide
   ? ["What to pack for her, baby, and you", "The documents and logistics to sort out now", "Your actual job once you get in the room"]
   : ["Six pillars to help you show up prepared", "Nine printable tools you can actually use", "Real stories from John and Mike", "A pregnancy roadmap organized by trimester"];
 ---
-<BaseLayout title={`${name} | Dudela`} description={title}>
+<BaseLayout title={`${name} | Dudela`} description={title} noindex>
   <header><a href="/" aria-label="Dudela home"><img src="/logo/dudela-logo-white-full.png" alt="Dudela" width="128" /></a><span>Turning dudes into dads</span></header>
   <main>
     <div class="intro"><p class="eyebrow">{guide ? "Your first step into fatherhood" : free ? "One less thing to figure out" : "For the dad who wants to show up"}</p><h1>{title}</h1><p class="sub">{guide ? "You care. You want to be useful. You’re just not sure where to start. Get a practical list from two dads who remember that feeling." : free ? "You don’t need another overwhelming list. You need to know what goes in the bag and how to be useful when it matters." : "There’s a lot you can’t control about becoming a dad. How you prepare doesn’t have to be one of them."}</p></div>
