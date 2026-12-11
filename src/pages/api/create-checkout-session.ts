@@ -68,6 +68,28 @@ const PRODUCTS: Record<
     thankYouPath: "/kit/thank-you",
     mode: "payment",
   },
+  // Podcast sponsorships (2026-12-11). Not linked from any public page on
+  // purpose: sponsors apply on /partners, John and Mike approve the fit, then
+  // email the approved sponsor the matching link, e.g.
+  // https://thedudelaco.com/api/create-checkout-session?product=sponsor-single
+  "sponsor-single": {
+    priceData: { name: "The Dudela Podcast: Single Episode Sponsorship", unitAmountCents: 25000 },
+    returnPath: "/partners",
+    thankYouPath: "/partners/thank-you",
+    mode: "payment",
+  },
+  "sponsor-four": {
+    priceData: { name: "The Dudela Podcast: 4-Episode Sponsorship", unitAmountCents: 80000 },
+    returnPath: "/partners",
+    thankYouPath: "/partners/thank-you",
+    mode: "payment",
+  },
+  "sponsor-presenting": {
+    priceData: { name: "The Dudela Podcast: Presenting Sponsor (10 Episodes)", unitAmountCents: 150000 },
+    returnPath: "/partners",
+    thankYouPath: "/partners/thank-you",
+    mode: "payment",
+  },
   // Game Plan Call: 45 min on Google Meet with John or Mike. $200 list.
   // Kit buyers normally get it as the one-click $97 offer on the thank-you
   // page (api/upsell-call.ts); "game-plan-call-kit" is the same $97 price

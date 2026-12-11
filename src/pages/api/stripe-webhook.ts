@@ -135,6 +135,9 @@ export const PRODUCTS: Record<string, ProductInfo> = {
     url: DOWNLOADS.deliveryPack.url,
   },
   // $200 on its own, and it includes the kit and both add-ons.
+  "sponsor-single": { name: "Dudela Podcast Sponsorship (Single Episode)", price: "$250" },
+  "sponsor-four": { name: "Dudela Podcast Sponsorship (4-Episode Run)", price: "$800" },
+  "sponsor-presenting": { name: "Dudela Podcast Presenting Sponsorship (10 Episodes)", price: "$1,500" },
   "game-plan-call": {
     name: "Game Plan Call",
     price: "$200",

@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+---
+<BaseLayout title="Sponsorship Confirmed — Dudela" description="Your Dudela Podcast sponsorship is confirmed." noindex>
+  <Nav />
+  <section class="hero section-dark">
+    <div class="container narrow">
+      <p class="eyebrow">You're in</p>
+      <h1>Thanks for sponsoring The Dudela Podcast.</h1>
+      <p class="sub">
+        Your payment went through and a receipt is on its way to your inbox. John or Mike will email
+        you within two business days to schedule your interview and collect your ad-read details.
+      </p>
+      <p class="sub">Questions in the meantime? <a href="mailto:dude@thedudelaco.com">dude@thedudelaco.com</a></p>
+    </div>
+  </section>
+  <Footer />
+</BaseLayout>
+<style>
+  .hero { padding: 10rem 0 6rem; }
+  .narrow { max-width: 720px; }
+  h1 { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3rem); margin: 0.5rem 0 1.25rem; }
+  .sub { color: var(--text-on-dark-muted); line-height: 1.7; }
+  .sub a { color: var(--amber-500); }
+</style>
