@@ -1,0 +1,125 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import BlogPhoto from "../../components/BlogPhoto.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("postpartum-depression-in-dads");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Mental Health"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Get the whole plan"
+  ctaBody="The Dudela Prep Kit is the one-hour plan for the birth and the first days home that you and your partner work through together, including how you'll take care of each other."
+  ctaHref="/kit"
+  ctaLabel="See the Prep Kit"
+>
+  <p>
+    Yes, dads get postpartum depression. About 1 in 10 new fathers go through it, and postpartum
+    anxiety is common too. Most of us never hear that before the baby comes, so when it shows up
+    we don't have a name for it. We just feel off, and we tell ourselves it's nothing compared to
+    what she's going through.
+  </p>
+
+  <p>
+    We sat down with Jackie Laurenzi, a perinatal mental health counselor who works with couples
+    through pregnancy and early parenthood, to talk about what's really going on inside dads after
+    the baby comes. This is what we took from it.
+  </p>
+
+  <h2>"My problem isn't as big as hers"</h2>
+  <p>
+    This is the line that keeps dads quiet. She carried the baby, she's recovering, she's feeding
+    around the clock. Next to that, whatever you're feeling seems like it doesn't count. Jackie
+    hears it constantly, and her answer is simple: it's not a competition. Both of you can be
+    struggling at the same time, and her being in a hard season doesn't make yours disappear. It
+    usually makes it bigger, because now you're carrying it alone.
+  </p>
+
+  <h2>The cannonball</h2>
+  <p>
+    Jackie described the pressure new dads carry like this. Some people carry stress like a sack of
+    potatoes: lots of small things, spread around, set down and picked back up. A lot of men carry
+    it like one big cannonball. Provide. Protect. Don't let anyone see you struggle. Keep it all
+    together. It's heavy, it's concentrated, and there's nowhere to set it down. That weight is a
+    big part of why the signs get missed.
+  </p>
+
+  <BlogPhoto src="/images/blog/nursery-night.jpg" alt="A nursery at night" ratio="4/3" />
+
+  <h2>The signs to watch for</h2>
+  <p>
+    Postpartum depression in dads often doesn't look like sadness. It can look like being short with
+    everyone, or disappearing into work. Watch for these when they show up most days for two weeks
+    or more:
+  </p>
+  <ul>
+    <li>Sleep or appetite changes beyond what the baby explains</li>
+    <li>Irritability, low mood, or feeling numb</li>
+    <li>Losing interest in things you used to enjoy</li>
+    <li>Pulling away from friends</li>
+    <li>Overworking</li>
+    <li>Drinking more than usual</li>
+  </ul>
+  <p>
+    It can start during the pregnancy or any time in the first year. If your partner is struggling
+    too, your risk goes up, which is one more reason to pay attention to both of you.
+  </p>
+
+  <h2>What to do: tell someone</h2>
+  <p>
+    The first step is the hardest one: say it out loud. To your partner, a friend, another dad, or
+    your doctor. You don't need the right words. "I haven't felt like myself" is enough.
+  </p>
+  <p>
+    If you want to talk to a professional, Jackie's advice is to use the free consult most therapists
+    offer. It's usually 15 minutes, and it lets you see whether someone is a fit before you commit.
+    Look for a counselor who is perinatal mental health certified (PMH-C). They specialize in exactly
+    this season.
+  </p>
+
+  <BlogOffer
+    heading="Postpartum Support International helps dads too"
+    body="Call or text the PSI HelpLine at 1-800-944-4773, or visit postpartum.net for support groups and help finding a provider. If you're in crisis, call or text 988."
+    href="https://www.postpartum.net"
+    label="Visit postpartum.net"
+  />
+
+  <h2>When it's your partner</h2>
+  <p>
+    Sometimes the one struggling is her, and you're the one who sees it. Jackie's advice for bringing
+    it up: start with care, not a diagnosis. "I've noticed you seem really worn down, and I want us
+    both to be okay" lands very differently than "I think something's wrong with you." Frame getting
+    help as investing in your family, and offer to do the legwork of finding someone.
+  </p>
+  <p>
+    And when she wants to talk, try Jackie's question before you jump in with fixes: <em>"Which S do
+    you need: solutions, support, space, or snacks?"</em> Half the time the answer isn't solutions.
+    "Thank you for telling me that" is a complete response.
+  </p>
+
+  <h2>Know your factory settings</h2>
+  <p>
+    Everyone has a default way of coping under stress. Some people go quiet, some get busy, some get
+    sharp. Jackie calls these factory settings, and they'll show up at every hard season you go
+    through together, not just this one. Talk about yours with your partner now, before the baby or
+    in a calm moment, so that when they show up neither of you takes them personally.
+  </p>
+
+  <h2>The one thing</h2>
+  <p>
+    We asked Jackie the one thing every new dad should focus on. Her answer: be present. Not perfect,
+    not fixed, not always strong. Present. Taking care of your own head is part of that.
+  </p>
+  <p>
+    For more on getting through the newborn nights together, see our
+    <a href="/sleep">newborn sleep page for dads</a>.
+  </p>
+</BlogPostLayout>

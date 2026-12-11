@@ -9,6 +9,24 @@
 // accuracy we don't actually have.
 export const blogPosts = [
 {
+  "slug": "postpartum-depression-in-dads",
+  "title": "Do Dads Get Postpartum Depression? The Signs and What to Do",
+  "dek": "About 1 in 10 new dads go through it, and most of us tell ourselves it's nothing next to what she's carrying. Here's what to watch for and what to do.",
+  "description": "Yes, dads get postpartum depression too. The signs to watch for in new fathers, why men miss them, and the first steps to take, with help from a perinatal counselor.",
+  "stageId": "3mo",
+  "image": "/images/blog/nursery-night.jpg",
+  "readTime": "7 min read",
+  "faqs": [
+    { "q": "Can fathers get postpartum depression?", "a": "Yes. Roughly 1 in 10 new dads experience postpartum depression, and anxiety is common too. It can show up during the pregnancy or any time in the first year, and it often looks different in men than people expect." },
+    { "q": "What are the signs of postpartum depression in dads?", "a": "Signs that last most days for two weeks or more: changes in sleep or appetite beyond what the baby explains, irritability or low mood, feeling numb, losing interest in things you used to enjoy, pulling away from friends, overworking, or drinking more than usual." },
+    { "q": "What should a dad do if he thinks he has postpartum depression?", "a": "Tell someone first, your partner, a friend, or your doctor. Many therapists offer a free 15-minute consult, and a perinatal mental health certified (PMH-C) counselor is a good place to start. Postpartum Support International helps dads too: call or text 1-800-944-4773. In a crisis, call or text 988." },
+    { "q": "How do I bring up therapy with my partner after a baby?", "a": "Start with what you've noticed and why you care, not with what's wrong with them. Something like: I've noticed you seem really worn down, and I want us both to be okay. Frame it as investing in your family, and offer to help find someone." }
+  ],
+  "date": "December 2026",
+  "isoMonth": "2026-12",
+  "source": "Informed by our conversation with perinatal mental health counselor Jackie Laurenzi on The Dudela Podcast."
+},
+{
   "slug": "how-to-support-your-pregnant-wife",
   "title": "How to Support Your Pregnant Wife: What She Actually Needs From You",
   "dek": "She should not have to become your project manager to get through pregnancy. Here is how to take real weight off her day.",
