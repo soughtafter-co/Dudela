@@ -1,0 +1,310 @@
+---
+// /sleep: the newborn sleep hub (Dec 2026). Pulls everything Dudela has on
+// sleep into one indexable page: the free Sleep Survival Guide, the dad's
+// night-shift job, AAP safe sleep basics, sleep and postpartum mental health
+// (from the Jackie Laurenzi episode), how John and Viv got their twins
+// sleeping, and an FAQ marked up for Google and AI answer engines.
+// /sleep-guide stays as the lead-magnet landing page; this page links to it
+// and runs the same signup form.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+const TCB = "https://www.takingcarababies.com?sca_ref=11694397.hvn2tySyLaykC";
+
+const faqs = [
+  {
+    q: "How can a dad help with newborn sleep?",
+    a: "Take real shifts, not just occasional help. Handle diapers, burping, and resettling, bring the baby to your partner for feeds along with water and a snack, and protect one long stretch of sleep for her every night. The goal is two rested-enough parents, not one exhausted hero.",
+  },
+  {
+    q: "Should dads do night feedings?",
+    a: "If the baby takes a bottle, yes, a dad can own one or more night feeds. If she is breastfeeding, he can still own everything around the feed: getting the baby, changing, burping, and settling the baby back down so she can go straight back to sleep.",
+  },
+  {
+    q: "How should we split the night shift with a newborn?",
+    a: "A common split is two shifts, for example one parent covers roughly 9 PM to 2 AM and the other covers 2 AM to 7 AM, so each of you gets one protected block of sleep. Adjust it around feeding, work schedules, and who recovers better from short sleep.",
+  },
+  {
+    q: "What are the safe sleep rules for a newborn?",
+    a: "The American Academy of Pediatrics recommends putting babies to sleep on their backs, alone, on a firm, flat surface such as a crib or bassinet with a fitted sheet, with no blankets, pillows, bumpers, or toys, and sharing a room without sharing a bed for at least the first six months. Ask your pediatrician about your baby's specific situation.",
+  },
+  {
+    q: "Can sleep deprivation affect a new dad's mental health?",
+    a: "Yes. Roughly 1 in 10 new fathers experience postpartum depression. Signs that last most days for two weeks or more include sleep or appetite changes, irritability or low mood, numbness, pulling away from friends, overworking, or drinking more. Tell someone, and reach out to Postpartum Support International (call or text 1-800-944-4773). In a crisis, call or text 988.",
+  },
+];
+---
+<BaseLayout
+  title="Newborn Sleep for Dads: Night Shifts, Safe Sleep, and Staying Sane — Dudela"
+  description="Everything a new dad needs to know about newborn sleep: your job at 2 AM, how to split the night shift, AAP safe sleep basics, and protecting both of your mental health. Free Sleep Survival Guide included."
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  })} />
+  <Nav />
+
+  <section class="hero section-dark">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Newborn Sleep, for Dads</p>
+        <h1>The night shift is yours too.</h1>
+        <p class="hero-sub">
+          Nobody sleeps much in the first few months. What changes everything is having a plan for
+          the nights before you're too tired to make one. Here's ours.
+        </p>
+        <form class="email-form" id="sleep-hub-form">
+          <input type="hidden" name="magnet" value="sleep-survival-guide" />
+          <input type="hidden" name="source" value="/sleep" />
+          <input type="email" name="email" placeholder="you@email.com" required />
+          <button type="submit" class="btn btn-primary">Get the free Sleep Survival Guide</button>
+        </form>
+        <p id="sleep-hub-status" class="form-status"></p>
+      </div>
+      <img src="/images/cover-sleep-guide.jpg" alt="The Sleep Survival Guide cover" class="cover-img" />
+    </div>
+  </section>
+
+  <nav class="jump section-light" aria-label="On this page">
+    <div class="container jump-inner">
+      <a href="#normal">What's normal</a>
+      <a href="#your-job">Your job at 2 AM</a>
+      <a href="#shifts">Splitting the night</a>
+      <a href="#safe-sleep">Safe sleep</a>
+      <a href="#your-head">Sleep and your head</a>
+      <a href="#how-we-did-it">How we did it</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <section class="block section-light" id="normal">
+    <div class="container narrow">
+      <p class="eyebrow">What's actually normal</p>
+      <h2>Short stretches are the job, not a problem.</h2>
+      <p>
+        Newborns sleep a lot overall, but in short pieces, and they wake to eat around the clock for
+        the first weeks. Day and night get mixed up early on and sort themselves out over time.
+        If you go in expecting broken nights, you stop treating every wake-up like an emergency and
+        start treating it like a shift. If something feels off, like trouble feeding, fewer wet
+        diapers, or a baby who is hard to wake, call your pediatrician.
+      </p>
+    </div>
+  </section>
+
+  <section class="block section-light" id="your-job">
+    <div class="container narrow">
+      <p class="eyebrow">Your job at 2 AM</p>
+      <h2>Be the one who handles everything except the feed.</h2>
+      <ul class="checks">
+        <li><strong>Get the baby.</strong> First one up is you. She shouldn't have to get out of bed for a pickup.</li>
+        <li><strong>Diaper, then deliver.</strong> Change first so the baby is awake enough to eat, then hand off.</li>
+        <li><strong>Bring the supplies.</strong> Water, a snack, phone charger, burp cloth. Every time, without being asked.</li>
+        <li><strong>Burp and resettle.</strong> Take the baby back after the feed so she can go straight back to sleep.</li>
+        <li><strong>Own the morning.</strong> Take the first early wake-up so she gets one more stretch.</li>
+      </ul>
+      <p class="aside">
+        Bottle-feeding? Then you can own whole feeds, too. Ask which ones help most.
+      </p>
+    </div>
+  </section>
+
+  <section class="block section-light" id="shifts">
+    <div class="container narrow">
+      <p class="eyebrow">Splitting the night</p>
+      <h2>Two shifts beat two zombies.</h2>
+      <p>
+        Pick a split before the baby comes home. One parent covers the first half of the night, the
+        other covers the second, so each of you gets one protected block of real sleep. A starting
+        point: 9 PM to 2 AM and 2 AM to 7 AM. Adjust it for feeding, work, and who handles short
+        sleep better. Write it down. At 3 AM nobody negotiates well.
+      </p>
+    </div>
+  </section>
+
+  <section class="block section-dark" id="safe-sleep">
+    <div class="container narrow">
+      <p class="eyebrow">Safe sleep basics</p>
+      <h2>The non-negotiables.</h2>
+      <p class="on-dark">
+        These come from the American Academy of Pediatrics. Every person who puts your baby down,
+        grandparents included, should know them.
+      </p>
+      <ul class="checks on-dark">
+        <li><strong>On their back,</strong> for every nap and every night.</li>
+        <li><strong>Alone, on a firm, flat surface:</strong> a crib, bassinet, or play yard with a fitted sheet.</li>
+        <li><strong>Nothing else in the bed.</strong> No blankets, pillows, bumpers, or stuffed animals.</li>
+        <li><strong>Same room, separate bed,</strong> for at least the first six months.</li>
+        <li><strong>Move them if they doze off</strong> in a car seat, swing, or carrier. Lay them flat on their back as soon as you can.</li>
+      </ul>
+      <p class="on-dark small">
+        Read the full guidance at
+        <a href="https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx" target="_blank" rel="noopener">HealthyChildren.org</a>,
+        and ask your pediatrician about your baby's situation.
+      </p>
+    </div>
+  </section>
+
+  <section class="block section-light" id="your-head">
+    <div class="container narrow">
+      <p class="eyebrow">Sleep and your head</p>
+      <h2>Exhaustion hits both of you. Watch for it.</h2>
+      <p>
+        Months of broken sleep wear on anyone. Postpartum depression and anxiety aren't only a mom
+        thing: about 1 in 10 new dads go through it too. In our conversation with perinatal
+        counselor Jackie Laurenzi, she walked through what to watch for, in yourself and in your
+        partner. Signs that show up most days for two weeks or more:
+      </p>
+      <ul class="checks">
+        <li>Sleep or appetite changes beyond what the baby explains</li>
+        <li>Irritability, low mood, or feeling numb</li>
+        <li>Losing interest in things you used to enjoy, or pulling away from friends</li>
+        <li>Overworking, or drinking more than usual</li>
+      </ul>
+      <p>
+        First step: tell someone. Many therapists offer a free 15-minute consult, and a perinatal
+        mental health certified (PMH-C) counselor is a good place to start. When your partner is
+        struggling, try Jackie's question: <em>"Which S do you need: solutions, support, space, or
+        snacks?"</em>
+      </p>
+      <div class="help-box">
+        <p><strong>Postpartum Support International</strong>, for moms and dads: call or text 1-800-944-4773, or visit <a href="https://www.postpartum.net" target="_blank" rel="noopener">postpartum.net</a>.</p>
+        <p><strong>In a crisis:</strong> call or text 988.</p>
+      </div>
+      <p class="aside">
+        Jackie Laurenzi is a perinatal mental health counselor who works with couples through
+        pregnancy and early parenthood. Find her at
+        <a href="https://jlaurenzicounseling.com" target="_blank" rel="noopener">jlaurenzicounseling.com</a>.
+        Our full episode with her is coming to <a href="/podcast">The Dudela Podcast</a> soon.
+      </p>
+    </div>
+  </section>
+
+  <section class="block section-light" id="how-we-did-it">
+    <div class="container narrow">
+      <p class="eyebrow">How we did it</p>
+      <h2>Twins, straight out of the NICU.</h2>
+      <p>
+        John and Viv brought twins home from the NICU, and sleep was the thing that scared them
+        most. What worked was having one method they both followed every night instead of making it
+        up at 3 AM. John wrote up exactly what they did in
+        <a href="/blog/sitback-method">The SITBACK Method: How We Got Our Twins Sleeping Through the Night</a>.
+      </p>
+      <div class="rec">
+        <div>
+          <p class="rec-label">The program we used</p>
+          <h3>Taking Cara Babies</h3>
+          <p>
+            The newborn sleep class we'd take again. Do it before the baby comes so you have a plan
+            before you're too tired to make one. Check the program's age range and follow your
+            pediatrician's feeding advice.
+          </p>
+        </div>
+        <a href={TCB} class="btn btn-primary" target="_blank" rel="noopener sponsored">See the classes</a>
+      </div>
+      <p class="disclosure">We earn a small commission if you buy through this link. It doesn't change the price.</p>
+    </div>
+  </section>
+
+  <section class="block section-light" id="faq">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>Newborn sleep, answered.</h2>
+      {faqs.map((f) => (
+        <details class="faq">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="block section-dark">
+    <div class="container narrow center">
+      <h2>Sleep is one night. The Prep Kit is the whole plan.</h2>
+      <p class="on-dark">
+        The Dudela Prep Kit covers the birth and the first days home across six pillars, including a
+        First 72 Hours Plan for feeding support, safe sleep, rest, meals, and visitors.
+      </p>
+      <a href="/kit" class="btn btn-primary">See the Prep Kit</a>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("sleep-hub-form") as HTMLFormElement | null;
+  const status = document.getElementById("sleep-hub-status") as HTMLParagraphElement | null;
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector("button[type=submit]") as HTMLButtonElement;
+    btn.disabled = true;
+    if (status) status.textContent = "Sending…";
+    try {
+      const res = await fetch("/api/lead-magnet", { method: "POST", body: new FormData(form) });
+      const data = await res.json();
+      if (data.ok) {
+        if (status) status.textContent = "Check your email. The guide is on its way.";
+        form.reset();
+      } else {
+        if (status) status.textContent = data.error || "Something went wrong. Please try again.";
+        btn.disabled = false;
+      }
+    } catch {
+      if (status) status.textContent = "Something went wrong. Please try again.";
+      btn.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .hero { padding: 9rem 0 4rem; }
+  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0.5rem 0 1rem; }
+  .hero-sub { color: var(--text-on-dark-muted); max-width: 46ch; margin-bottom: 1.75rem; }
+  .email-form { display: flex; gap: 0.75rem; flex-wrap: wrap; max-width: 520px; }
+  .email-form input {
+    flex: 1; min-width: 200px; padding: 0.9rem 1.1rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--forest-600); background: var(--forest-700); color: var(--cream-100);
+    font-family: var(--font-sans);
+  }
+  .form-status { color: var(--text-on-dark-muted); font-size: 0.9rem; margin-top: 0.75rem; min-height: 1.2em; }
+  .cover-img { width: 100%; max-width: 420px; justify-self: center; border-radius: var(--radius-md); box-shadow: 0 30px 70px -20px rgba(0,0,0,0.65); }
+  .jump { padding: 1.25rem 0; border-bottom: 1px solid var(--border-light); position: sticky; top: 64px; z-index: 5; }
+  .jump-inner { display: flex; gap: 1.25rem; overflow-x: auto; white-space: nowrap; font-family: var(--font-label); font-size: 0.85rem; }
+  .jump-inner a { color: var(--text-on-light-muted); text-decoration: none; }
+  .jump-inner a:hover { color: var(--rust-600); }
+  .block { padding: var(--space-5) 0; }
+  .narrow { max-width: 760px; }
+  .center { text-align: center; }
+  .block h2 { font-family: var(--font-display); font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin: 0.4rem 0 1rem; line-height: 1.15; }
+  .block p { line-height: 1.7; }
+  .block a { color: var(--rust-600); }
+  .section-dark .block a, .on-dark a { color: var(--amber-500); }
+  .on-dark { color: var(--text-on-dark-muted); }
+  .small { font-size: 0.9rem; }
+  .checks { list-style: none; padding: 0; margin: 1rem 0 1.25rem; }
+  .checks li { position: relative; padding-left: 1.6rem; margin-bottom: 0.7rem; line-height: 1.6; }
+  .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--amber-500); font-weight: 700; }
+  .aside { color: var(--text-on-light-muted); font-size: 0.95rem; }
+  .help-box { background: var(--cream-200); border-left: 4px solid var(--amber-500); padding: 1rem 1.25rem; border-radius: var(--radius-sm); margin: 1.25rem 0; }
+  .help-box p { margin: 0.3rem 0; }
+  .rec { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; justify-content: space-between; background: var(--cream-200); padding: 1.5rem; border-radius: var(--radius-md); margin-top: 1.5rem; }
+  .rec > div { flex: 1 1 320px; }
+  .rec h3 { font-family: var(--font-display); font-size: 1.5rem; margin: 0.2rem 0 0.5rem; }
+  .rec-label { font-family: var(--font-label); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rust-600); margin: 0; }
+  .rec .btn { color: var(--white); }
+  .disclosure { font-size: 0.8rem; color: var(--text-on-light-muted); margin-top: 0.75rem; }
+  .faq { border-bottom: 1px solid var(--border-light); padding: 1rem 0; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; }
+  .faq p { margin: 0.75rem 0 0; color: var(--text-on-light-muted); }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1.2fr 0.8fr; }
+  }
+</style>
