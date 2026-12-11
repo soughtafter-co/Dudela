@@ -25,12 +25,24 @@ const episodes = allEpisodes.slice(0, 8);
         </a>
       ))}
     </div>
+    <p class="podcast-guest">
+      New episode every other Tuesday. Have a story dads need to hear, or want to sponsor an
+      episode? <a href="/partners">Be on the show &rarr;</a>
+    </p>
   </div>
 </section>
 
 <style>
   .podcast {
     padding: var(--space-6) 0;
+  }
+  .podcast-guest {
+    margin-top: 1.75rem;
+    color: var(--text-on-light-muted);
+  }
+  .podcast-guest a {
+    color: var(--rust-600);
+    font-weight: 600;
   }
   .podcast-head {
     display: flex;

@@ -49,16 +49,18 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
            beyond testimonials that now live directly on the Spit-Up
            Society page, right above its CTA. Both pages still exist for
            direct/old links, they just don't compete for a nav slot. -->
-      <!-- 2026-12-11 menu simplification: five links that walk a new dad
-           down the funnel (start free, listen, buy the kit, read, meet us),
-           plus the Join button. Game Plan Call, Merch, Pricing, The Turn,
+      <!-- 2026-12-11 menu simplification: the site is the home base for
+           podcast listeners (new episode every two weeks), so Podcast leads,
+           then the free roadmap, the Prep Kit, the blog, About, and the
+           guest/sponsor page, plus the Join button. Game Plan Call, Merch, Pricing, The Turn,
            Be on the Show / Sponsor and the voicemail all live in the footer
            now, so the $37 Prep Kit isn't competing with six other offers. -->
-      <a href="/prepare">Start Here</a>
       <a href="/podcast">Podcast</a>
+      <a href="/prepare">Start Here</a>
       <a href="/kit">Prep Kit</a>
       <a href="/blog">Blog</a>
       <a href="/about">About</a>
+      <a href="/partners">Be on the Show</a>
     </nav>
 
     <div class="nav-right">
@@ -90,11 +92,12 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
   </div>
 
   <div class="mobile-menu" id="mobile-menu">
-    <a href="/prepare">Start Here</a>
     <a href="/podcast">Podcast</a>
+    <a href="/prepare">Start Here</a>
     <a href="/kit">Prep Kit</a>
     <a href="/blog">Blog</a>
     <a href="/about">About</a>
+    <a href="/partners">Be on the Show</a>
     <!-- Only one button belongs inside the open menu. Join already sits
          pinned in nav-right (z-index above this overlay), so it stays
          visible the whole time the menu is open — no need to duplicate it
