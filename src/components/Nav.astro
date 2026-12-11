@@ -49,23 +49,16 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
            beyond testimonials that now live directly on the Spit-Up
            Society page, right above its CTA. Both pages still exist for
            direct/old links, they just don't compete for a nav slot. -->
-      <a href="/prepare">Prepare</a>
+      <!-- 2026-12-11 menu simplification: five links that walk a new dad
+           down the funnel (start free, listen, buy the kit, read, meet us),
+           plus the Join button. Game Plan Call, Merch, Pricing, The Turn,
+           Be on the Show / Sponsor and the voicemail all live in the footer
+           now, so the $37 Prep Kit isn't competing with six other offers. -->
+      <a href="/prepare">Start Here</a>
       <a href="/podcast">Podcast</a>
+      <a href="/kit">Prep Kit</a>
       <a href="/blog">Blog</a>
-      <a href="/call">Game Plan Call</a>
-      <a href="/merch">Merch</a>
-      <!-- The full pricing ladder (Guide → Kit → Workshop → Spit-Up
-           Society → Cohort → Coaching) — added so it's still reachable
-           now that the "Join" button below points straight at the
-           membership instead of this overview. -->
-      <a href="/join">Pricing</a>
       <a href="/about">About</a>
-      <!-- The Turn had no site-wide entry point at all before this — only
-           reachable via the Footer or by clicking deep into the Roadmap's
-           "6 Months" stage. It's the highest-value offer on the site, so it
-           gets its own nav slot like everything else, not just a mention
-           buried in the pricing ladder. -->
-      <a href="/turn" class="nav-turn-link">The Turn</a>
     </nav>
 
     <div class="nav-right">
@@ -82,17 +75,6 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
            link stays inside the mobile menu too — this doesn't replace it,
            just gives it a visible entry point on small screens. -->
       <a href={accountHref} class="mobile-member-icon" aria-label={accountLabel} set:html={ICONS.user} />
-      <!-- Branded voicemail entry point — replaces the old SpeakPipe
-           floating tab, which used to render on every page and, on mobile,
-           could sit right on top of /merch's checkout bar. This is a plain
-           nav button instead of another floating element: it's on the
-           already-fixed header, so it can't ever overlap page content the
-           way a separately-floating widget could. Links to /voicemail
-           ("Ask Another Dad"), the one page that actually loads the real
-           SpeakPipe recorder now (see BaseLayout's showVoicemailWidget
-           prop). Icon-only + tooltip on desktop to match the compact
-           member icon next to it; full label inside the mobile menu. -->
-      <a href="/voicemail" class="voicemail-link" aria-label="Leave a voicemail" title="Leave a voicemail" set:html={ICONS.mic} />
       <!-- Points straight at the free Spit-Up Society signup, not the
            full pricing ladder — "Join" sitting next to "Member Login"
            reads as "become a member," and the Society is the membership
@@ -108,14 +90,11 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
   </div>
 
   <div class="mobile-menu" id="mobile-menu">
-    <a href="/prepare">Prepare</a>
+    <a href="/prepare">Start Here</a>
     <a href="/podcast">Podcast</a>
+    <a href="/kit">Prep Kit</a>
     <a href="/blog">Blog</a>
-    <a href="/call">Game Plan Call</a>
-    <a href="/merch">Merch</a>
-    <a href="/join">Pricing</a>
     <a href="/about">About</a>
-    <a href="/turn" class="nav-turn-link">The Turn</a>
     <!-- Only one button belongs inside the open menu. Join already sits
          pinned in nav-right (z-index above this overlay), so it stays
          visible the whole time the menu is open — no need to duplicate it
