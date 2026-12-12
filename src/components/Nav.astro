@@ -53,7 +53,7 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
            podcast listeners (new episode every two weeks), so Podcast leads,
            then the free roadmap, the Prep Kit, the blog, About, and the
            guest/sponsor page, plus the Join button. Game Plan Call, Merch, Pricing, The Turn,
-           Be on the Show / Sponsor and the voicemail all live in the footer
+           and Be on the Show / Sponsor live in the footer
            now, so the $37 Prep Kit isn't competing with six other offers. -->
       <a href="/podcast">Podcast</a>
       <a href="/prepare">Start Here</a>
@@ -64,6 +64,11 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
     </nav>
 
     <div class="nav-right">
+      <!-- Voicemail stays in the header bar on every page (restored
+           2026-12-11 after the menu cleanup dropped it by mistake). Links to
+           /voicemail ("Ask Another Dad"), the one page that loads the
+           SpeakPipe recorder (BaseLayout's showVoicemailWidget prop). -->
+      <a href="/voicemail" class="voicemail-link" aria-label="Leave us a voicemail" title="Leave us a voicemail" set:html={ICONS.mic} />
       <!-- Always points here regardless of login state — /member/login
            itself redirects an already-authed member straight to
            /member/dashboard, so this one link works for both "I need to
@@ -98,6 +103,7 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
     <a href="/blog">Blog</a>
     <a href="/about">About</a>
     <a href="/partners">Be on the Show</a>
+    <a href="/voicemail">Leave Us a Voicemail</a>
     <!-- Only one button belongs inside the open menu. Join already sits
          pinned in nav-right (z-index above this overlay), so it stays
          visible the whole time the menu is open — no need to duplicate it

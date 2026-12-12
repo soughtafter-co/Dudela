@@ -35,6 +35,12 @@ export async function POST({ request, locals, cookies }: APIContext) {
 
   await createPost(env, { title, body, category, videoUrl, thumbnailUrl, weekLabel, audioUrl });
 
+  // "Publish Quietly" sends notify=0: post goes live, no member email.
+  const notify = (form.get("notify") || "1").toString() !== "0";
+  if (!notify) {
+    return redirectTo(url.origin, "/admin/womb-watch?posted=1");
+  }
+
   try {
     const members = await listActiveMembers(env);
     await Promise.allSettled(

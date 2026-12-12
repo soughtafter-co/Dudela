@@ -61,7 +61,12 @@ function formatDate(iso: string) {
           <input type="text" name="audio_url" placeholder="/api/media/ww-week20-audio.mp3" />
         </label>
         <input type="hidden" name="category" value="womb-watch" />
-        <button type="submit" class="btn btn-primary">Publish + Notify Members</button>
+        <div class="publish-buttons">
+          <button type="submit" class="btn btn-primary">Publish + Notify Members</button>
+          <!-- Publishes without emailing anyone, for when the newsletter
+               will announce it instead (added 2026-12-11). -->
+          <button type="submit" name="notify" value="0" class="btn btn-ghost quiet-publish">Publish Quietly (no email)</button>
+        </div>
       </form>
 
       <hr class="divider" />
@@ -172,6 +177,15 @@ function formatDate(iso: string) {
     font-family: var(--font-sans);
     font-size: 1rem;
     resize: vertical;
+  }
+  .publish-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .quiet-publish {
+    color: var(--text-on-light);
+    border: 1px solid var(--border-light);
   }
   .post-form button {
     align-self: flex-start;
