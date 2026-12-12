@@ -1,0 +1,85 @@
+---
+// Signed note from John and Mike near the bottom of the homepage (Dec 2026):
+// gives the site a human voice and points to the voicemail.
+---
+<section class="note section-light">
+  <div class="container note-inner">
+    <div class="note-photos">
+      <img src="/images/dad-twins-walking-color.jpg" alt="John walking with his twin daughters" loading="lazy" />
+      <img src="/images/IMG_1582_VSCO.JPG" alt="Mike holding his baby" loading="lazy" />
+    </div>
+    <div class="note-copy">
+      <p class="eyebrow">A note from us</p>
+      <p class="note-lead">Hey, we're John and Mike.</p>
+      <p>
+        When our kids were on the way, nobody handed us much of anything. So we started
+        talking about it. Every other Tuesday we sit down and say the stuff we wish someone
+        had told us, and we bring on people who know more than we do.
+      </p>
+      <p>
+        If something here helps you show up a little steadier for your family, that's the
+        whole point. Got a question, or a story other dads need to hear? Leave us a voicemail.
+        It comes straight to us.
+      </p>
+      <p class="note-sign">John &amp; Mike</p>
+      <div class="note-actions">
+        <a href="/voicemail" class="btn btn-primary">Leave Us a Voicemail</a>
+        <a href="/about" class="note-more">Our story &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .note { padding: var(--space-6) 0; }
+  .note-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 1040px;
+  }
+  @media (min-width: 860px) {
+    .note-inner { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; }
+  }
+  .note-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .note-photos img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border-radius: var(--radius-md);
+  }
+  .note-photos img:nth-child(2) { margin-top: 2.5rem; }
+  .note-lead {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    line-height: 1.15;
+    margin: 0.5rem 0 1rem;
+  }
+  .note-copy p:not(.eyebrow):not(.note-lead):not(.note-sign) {
+    color: var(--text-on-light-muted);
+    font-size: 1.05rem;
+    max-width: 54ch;
+  }
+  .note-sign {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.6rem;
+    margin: 1.25rem 0 1.5rem;
+  }
+  .note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+  .note-more {
+    font-family: var(--font-label);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--amber-500);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .note-more:hover { color: var(--rust-600); }
+</style>

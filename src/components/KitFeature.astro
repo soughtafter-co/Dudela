@@ -1,0 +1,89 @@
+---
+// Homepage Prep Kit feature (Dec 2026). The kit is the one paid thing on the
+// homepage, so it gets its own section instead of a chip inside the roadmap.
+const BUY = "/api/create-checkout-session?product=prep-kit";
+const track = "window.fbq && fbq('track', 'InitiateCheckout', { value: 37, currency: 'USD', content_name: 'Prep Kit' })";
+---
+<section class="kitf section-sage">
+  <div class="container kitf-inner">
+    <a href="/kit" class="kitf-cover-link" aria-label="See what's inside the Prep Kit">
+      <img src="/images/prep-kit-cover-v2.jpg" alt="The Dudela Prep Kit cover" class="kitf-cover" loading="lazy" />
+    </a>
+    <div class="kitf-copy">
+      <p class="eyebrow">The Dudela Prep Kit</p>
+      <h2>One honest hour that gets you ready.</h2>
+      <ul class="kitf-list">
+        <li><strong>Nine printable tools</strong> across the six pillars: money, birth, the first 72 hours, and more.</li>
+        <li><strong>Built to do with your partner</strong> in about an hour, without it turning into a fight.</li>
+        <li><strong>Instant download.</strong> 30-day money-back guarantee.</li>
+      </ul>
+      <div class="kitf-actions">
+        <a href={BUY} class="btn btn-primary" onclick={track}>Get the Prep Kit &middot; $37</a>
+        <a href="/kit" class="kitf-more">See what's inside &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kitf { padding: var(--space-6) 0; }
+  .kitf-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .kitf-inner { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; }
+  }
+  .kitf-cover-link { display: block; justify-self: center; }
+  .kitf-cover {
+    width: 100%;
+    max-width: 380px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 30px 60px -24px rgba(18, 24, 15, 0.55);
+    transform: rotate(-2deg);
+    transition: transform 0.35s var(--ease-out);
+  }
+  .kitf-cover-link:hover .kitf-cover { transform: rotate(0deg) translateY(-4px); }
+  .kitf h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    line-height: 1.15;
+    margin: 0.5rem 0 1.25rem;
+  }
+  .kitf-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: grid;
+    gap: 0.85rem;
+    max-width: 52ch;
+  }
+  .kitf-list li {
+    position: relative;
+    padding-left: 1.75rem;
+    color: var(--text-on-light-muted);
+  }
+  .kitf-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--forest-600);
+    font-weight: 700;
+  }
+  .kitf-list strong { color: var(--text-on-light); }
+  .kitf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+  .kitf-more {
+    font-family: var(--font-label);
+    font-weight: 600;
+    color: var(--forest-800);
+    text-decoration: underline;
+    text-decoration-color: var(--amber-500);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .kitf-more:hover { color: var(--rust-600); }
+</style>

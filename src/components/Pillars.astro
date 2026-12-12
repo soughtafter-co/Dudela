@@ -15,7 +15,7 @@ import { pillars } from "../data/pillars.js";
               <div class="pillar-copy">
                 <h3>{p.name}</h3>
                 <p>{p.line}</p>
-                <span class="pillar-flip-hint">Tap for more &rarr;</span>
+                <span class="pillar-flip-hint">Tap to flip &rarr;</span>
               </div>
             </div>
             <div class="pillar-face pillar-back">
@@ -41,7 +41,7 @@ import { pillars } from "../data/pillars.js";
   }
   .pillars-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 1.25rem;
     margin-top: 2rem;
   }
@@ -52,7 +52,7 @@ import { pillars } from "../data/pillars.js";
      which has zero 3D rendering dependency and works identically everywhere. */
   .pillar-card {
     position: relative;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
     cursor: pointer;
   }
   .pillar-card-inner {
@@ -142,7 +142,8 @@ import { pillars } from "../data/pillars.js";
     display: block;
     margin-top: 0.9rem;
     font-family: var(--font-label);
-    font-size: 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--amber-500);

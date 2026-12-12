@@ -14,6 +14,8 @@
   --cream-100: #f5efe3;    /* primary light background */
   --cream-200: #ece3d1;    /* secondary light background / card fill */
   --cream-300: #ddd0b4;    /* borders/dividers on light */
+  --sage-100: #e9ecdf;     /* light sage section tint, from brand sage #B4BAA7 */
+  --sage-300: #b4baa7;
 
   --clay-500: #b97a56;     /* warm neutral accent */
   --rust-600: #a3492b;     /* deep rust, emphasis / hover */
@@ -27,7 +29,7 @@
   /* --- Semantic tokens --- */
   --bg-dark: var(--forest-800);
   --bg-dark-raised: var(--forest-700);
-  --bg-light: var(--cream-100);
+  --bg-light: #fbf9f4;      /* brighter warm white (Dec 2026: "less beige") */
   --bg-light-raised: var(--cream-200);
 
   --text-on-dark: var(--cream-100);
@@ -156,5 +158,51 @@ a {
 }
 .section-light {
   background: var(--bg-light);
+  color: var(--text-on-light);
+}
+
+/* --- Dec 2026 polish: clear links, buttons, focus --- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--amber-500);
+  outline-offset: 3px;
+}
+/* Inline text links read as links: underlined, brand-colored underline. */
+p a:not(.btn),
+li a:not(.btn) {
+  text-decoration-line: underline;
+  text-decoration-color: var(--amber-500);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+p a:not(.btn):hover,
+li a:not(.btn):hover {
+  color: var(--rust-600);
+}
+.section-dark p a:not(.btn):hover,
+.section-dark li a:not(.btn):hover {
+  color: var(--amber-500);
+}
+.btn-primary {
+  font-weight: 600;
+  box-shadow: 0 6px 18px -8px rgba(198, 104, 21, 0.7);
+}
+.btn-ghost:hover {
+  transform: translateY(-1px);
+}
+.section-sage {
+  background: var(--sage-100);
   color: var(--text-on-light);
 }
