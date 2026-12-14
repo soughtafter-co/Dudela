@@ -37,6 +37,19 @@ export function slugify(title) {
 }
 
 const episodeEntries = [
+  // Published 2026-12-15 (Podbean scheduled 1:00am MT ahead of the newsletter).
+  // Guest: Abigail, Michael's wife, recorded a week before her induction with
+  // baby #2. Art served from Podbean's CDN. Apple link unset until Apple's
+  // catalog picks it up; falls back to the show-level APPLE_URL.
+  {
+    title: "What Moms Need from Dads Before Baby Arrives with Abigail",
+    date: "2026-12-15",
+    downloads: 0,
+    link: "https://thedudelapodcast.podbean.com/e/what-moms-need-from-dads-before-baby-arrives-with-abigail/",
+    apple: null,
+    img: "https://mcdn.podbean.com/mf/web/g45et27nithmfz3z/what-moms-need-abigail.jpg",
+    description: "What does mom actually need from dad in the final weeks of pregnancy, in the hospital, and in those first hard weeks home? Michael's wife Abigail joins the pod one week before her scheduled induction with baby number two. She opens up about the anxiety of the unknown after an emergency C-section with Riley, why helping her finish the to-do list matters so much, what to pack for both a vaginal birth and a C-section recovery, learning the pump before baby arrives, staying calm in the delivery room, owning communication and visitor boundaries with family, and her final word for dads who feel like they don't know enough: if you do nothing else but stand beside her and hold her hand, that's enough.",
+  },
   // Published 2026-12-01 (Podbean, 12:30am ahead of the 10am newsletter).
   // Mike and Abigail's final prep before baby #2. Art saved locally. Apple
   // link unset until Apple's catalog picks it up.
