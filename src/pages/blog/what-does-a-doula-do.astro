@@ -1,0 +1,168 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("what-does-a-doula-do");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Birth"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Know your job, with or without a doula"
+  ctaBody="The Dudela Prep Kit is the plan you and your partner build together for the birth and the first days home: nine printable tools, including the Birth Support Brief and the First 72 Hours Plan."
+  ctaHref="/kit"
+  ctaLabel="Get the Prep Kit"
+>
+<p>
+    A doula is a trained, non-medical support person who helps a mom (and you) before, during,
+    and after birth. A doula doesn't deliver the baby or replace the dad. She brings comfort
+    techniques, information, and calm, so you can both get through labor with less fear and more
+    support.
+  </p>
+  <p>
+    A lot of dads hear "doula" and quietly wonder if it means they're being benched. It doesn't.
+    The best way to think about it: you know her better than anyone in the room. The doula knows
+    birth better than anyone who isn't a doctor or nurse. Together, that's a strong team.
+  </p>
+
+  <h2>What a doula actually does</h2>
+  <ul>
+    <li><strong>Before the birth:</strong> meets with you a couple of times, helps you think through your <a href="/blog/how-to-write-a-birth-plan-dad">birth plan</a>, and answers the questions you didn't know to ask.</li>
+    <li><strong>During labor:</strong> stays with you continuously. Massage, counter pressure, positions, breathing, cool cloths, and a steady voice.</li>
+    <li><strong>In the room:</strong> helps you understand what's happening so you can ask the care team better questions.</li>
+    <li><strong>After birth:</strong> often helps with the first feed and checks in at home in the following weeks.</li>
+  </ul>
+
+  <BlogOffer
+    heading="Get the free Birth Plan Template"
+    body="Whether or not you hire a doula, you'll both need one page of preferences the whole team can follow. Fill it out together this week."
+    href="/birth-plan-template"
+    label="Send me the template"
+  />
+
+  <h2>What a doula doesn't do</h2>
+  <p>
+    A doula doesn't do clinical tasks like checking the baby's heart rate or doing exams, and
+    she doesn't make medical decisions or speak for your partner. Her care team handles the
+    medicine. Your partner makes the choices. The doula's job is support and information.
+  </p>
+
+  <h2>Is a doula worth it?</h2>
+  <p>
+    Research reviews of continuous support during labor have linked it to shorter labors, less
+    use of pain medication, fewer C-sections, and parents who feel better about their birth
+    experience. That doesn't mean every birth needs one, and it doesn't guarantee anything. But
+    it's a real reason, not just a trend.
+  </p>
+  <p>A doula might be a great fit if:</p>
+  <ul>
+    <li>She wants a low-intervention birth and wants hands-on help to get there</li>
+    <li>Either of you feels anxious about labor, or a past birth was hard</li>
+    <li>You'll be the only support person and want backup for a long labor</li>
+    <li>You want someone with experience helping you both understand what's happening</li>
+  </ul>
+  <p>
+    It might matter less if she has a planned C-section, strong family support who'll be there,
+    or simply doesn't want another person in the room. Her call.
+  </p>
+
+  <BlogOffer
+    heading="So... what does a doula do?"
+    body="We asked this exact question on one of our earliest episodes. If you're on the fence, give it a listen together."
+    href="/podcast#so-what-does-a-doula-do"
+    label="Listen to the episode"
+  />
+
+  <h2>How a doula makes you better at your job</h2>
+  <p>
+    Here's the part nobody tells dads. Labor can go on for many hours. You will get tired, hungry,
+    and unsure if what you're doing is helping. A doula can show you exactly where to press on
+    her lower back, tell you when a new position might help, and cover for you while you eat
+    something or step into the hall. You come back steadier, and steady is the whole job.
+  </p>
+
+  <h2>What it costs and how to pay</h2>
+  <p>
+    Prices vary a lot by city and experience. When you compare, ask what's included: how many
+    prenatal visits, how long she's on call, whether she has a backup doula, and whether
+    postpartum visits are part of the package. Some insurance plans and state Medicaid programs
+    now cover doula care, and HSA or FSA funds may help, so call your insurance before deciding
+    it's out of budget.
+  </p>
+
+
+  <h2>Birth doula vs. postpartum doula</h2>
+  <p>
+    Most people mean a birth doula when they say "doula." But a postpartum doula can be just as
+    valuable, especially if you don't have family nearby.
+  </p>
+  <ul>
+    <li><strong>A birth doula</strong> supports you both in the weeks before the birth and through labor, then usually checks in once or twice after.</li>
+    <li><strong>A postpartum doula</strong> comes to your home in the weeks after birth. Think feeding support, newborn care tips, a load of laundry, a meal, and a few hours where you both get to sleep or shower.</li>
+  </ul>
+  <p>
+    If your budget only covers one, think about where you'll be most stretched. For a lot of
+    couples, especially with twins or after a C-section, it's the first weeks at home.
+  </p>
+
+  <h2>What a doula does in a C-section or a complicated birth</h2>
+  <p>
+    Some dads think a doula is only for an unmedicated birth. Not true. Mike and Abigail's first
+    birth turned into an emergency C-section in about 90 seconds. In moments like that, having
+    someone who understands what's happening can help you both stay calm, ask the right questions,
+    and know what to expect in recovery. Policies vary on who can be in the OR, so ask your
+    hospital ahead of time.
+  </p>
+
+  <h2>How to split the work with a doula in the room</h2>
+  <p>
+    Before labor, sit down with your partner and your doula and decide who does what. A simple
+    split that works for a lot of couples:
+  </p>
+  <ul>
+    <li><strong>You:</strong> emotional anchor, holding her hand, talking to her, logistics, updates to family, decisions with her.</li>
+    <li><strong>Doula:</strong> comfort techniques, position changes, explaining what's happening, coaching you on what helps.</li>
+    <li><strong>Both:</strong> making sure she has water, ice chips, and whatever she asks for.</li>
+  </ul>
+  <p>
+    When you know your lane, you stop wondering if you're in the way.
+  </p>
+
+  <h2>If a doula isn't in the budget</h2>
+  <p>
+    You can still bring a lot of what a doula offers. Take a birth class together. Learn a few
+    comfort techniques like counter pressure and slow breathing. Know her preferences cold. And
+    make a plan with the <a href="/birth-plan-template">free Birth Plan Template</a>. The
+    <a href="/kit">Dudela Prep Kit</a> goes further, with a Birth Support Brief and a plan for the
+    first 72 hours home, so you walk in knowing your job either way.
+  </p>
+
+  <h2>Questions to ask when you interview a doula</h2>
+  <ul>
+    <li>How many births have you supported, and at our hospital?</li>
+    <li>How do you work with partners in the room?</li>
+    <li>What happens if two of your clients go into labor at once?</li>
+    <li>How do you support us if we end up with an induction or a C-section?</li>
+    <li>What does postpartum support look like?</li>
+  </ul>
+  <p>
+    Interview at least two together. Pay attention to how she treats you, not just your partner.
+    You want someone who makes you both feel calmer when she walks in the room. Then read our
+    guide to <a href="/blog/what-should-a-dad-do-during-labor">what a dad should do during labor</a>
+    so you know your half of the team.
+  </p>
+
+  <BlogOffer
+    heading="Want help making this plan fit your family?"
+    body="Book a Game Plan Call: one hour on Google Meet with John or Mike. Bring your plan and your questions, leave with your next three moves. The Prep Kit is included, and kit owners pay $97."
+    href="/call"
+    label="Book a Game Plan Call"
+  />
+</BlogPostLayout>

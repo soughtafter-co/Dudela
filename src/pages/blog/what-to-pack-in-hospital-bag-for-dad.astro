@@ -1,0 +1,186 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("what-to-pack-in-hospital-bag-for-dad");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Hospital"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Pack the bag. Then make the plan."
+  ctaBody="The Dudela Prep Kit is a 31-page plan you and your partner work through together, including the Hospital Logistics sheet and the Birth Support Brief. Your first useful hour starts tonight."
+  ctaHref="/kit"
+  ctaLabel="Get the Prep Kit"
+>
+<p>
+    A dad's hospital bag needs two days of comfortable clothes, your own pillow, a long phone
+    charger, snacks and water, toiletries, and the paperwork the hospital asks for. Pack it like
+    you're staying too, because you are. Most couples have bags ready by about 36 weeks.
+  </p>
+  <p>
+    Nobody tells you this part. The hospital takes great care of her and the baby. You are on
+    your own. We've both done this, John with twins born at 34 weeks and Mike with an emergency
+    C-section, and Mike and Abigail just packed again for baby number two. Here's what actually
+    earns a spot.
+  </p>
+
+  <h2>Your bag: the dad essentials</h2>
+  <ul>
+    <li><strong>Two days of clothes.</strong> Sweatpants, a hoodie, a T-shirt you don't mind getting spit up on, and slides or easy shoes.</li>
+    <li><strong>Your own pillow.</strong> Abigail and Mike both bring their own now. Hospital pillows are thin, and there are never enough.</li>
+    <li><strong>Something to sleep on.</strong> The couch in the recovery room is famously bad. Mike packs a sleeping pad this time. Nobody is laughing at him at 3 AM.</li>
+    <li><strong>A long phone charger and a battery pack.</strong> The outlet is never next to the chair.</li>
+    <li><strong>Toiletries.</strong> Toothbrush, deodorant, any medication you take daily, glasses or contacts.</li>
+    <li><strong>A water bottle and real snacks.</strong> More on this below.</li>
+    <li><strong>Cash or a card</strong> for parking, vending machines, and the coffee cart.</li>
+  </ul>
+
+  <BlogOffer
+    heading="Get the free Hospital Bag Checklist"
+    body="Three bags on one page: hers, baby's, and yours, plus the paperwork and your actual job once you're in the room. Print it, check it off, done."
+    href="/hospital-bag-checklist"
+    label="Send me the checklist"
+  />
+
+  <h2>Snacks are a dad job</h2>
+  <p>
+    Mike and Abigail did a Target run for hospital snacks before baby number two. That wasn't
+    just for him. After Abigail's C-section with Riley, the anesthesia left her nauseous and she
+    wanted nothing to eat. Mike, on the other hand, ate like a king. Both things happen. Pack
+    things that are easy on the stomach for her (crackers, broth, ginger chews) and things that
+    keep you upright for a long shift. Labor can run long, and the cafeteria won't be open at 2 AM.
+  </p>
+
+  <BlogOffer
+    heading="Hear Abigail's list"
+    body="One week before her induction, Abigail walked us through what she's packing this time, what she'd tell every dad in the delivery room, and why holding her hand is enough."
+    href="/podcast#what-moms-need-from-dads-before-baby-arrives-with-abigail"
+    label="Listen to the episode"
+  />
+
+  <h2>Pack for both kinds of birth</h2>
+  <p>
+    The first time, Abigail packed for the vaginal birth she planned. Then the plan changed in
+    about 90 seconds and she needed C-section recovery gear they didn't have. John and Viv, who
+    had just been through a C-section themselves, showed up with a Target bag of everything she
+    needed. She still talks about it.
+  </p>
+  <p>
+    So this time they packed for both. Even if you're planning a vaginal birth, throw in a few
+    things that help after surgery:
+  </p>
+  <ul>
+    <li>High-waisted underwear and loose pants that don't sit on a low incision</li>
+    <li>A small pillow to hold against her belly for the car ride home</li>
+    <li>Slip-on shoes, because bending over is hard for a while</li>
+  </ul>
+  <p>
+    It takes up almost no room, and if you never need it, great.
+  </p>
+
+  <h2>What to grab for her and the baby</h2>
+  <p>
+    Her bag is hers. Ask what she wants in it and how you can help, then know where everything
+    is. A few things she may want you to own: her phone charger, lip balm, a robe or her own
+    pajamas, a nursing bra or pump if she's planning to pump, and a going-home outfit that fits
+    her now, not before pregnancy.
+  </p>
+  <p>
+    For the baby, keep it short. A going-home outfit, a hat, a swaddle, and a properly installed
+    car seat. Most hospitals won't let you leave without the car seat, so install it weeks ahead
+    and get it checked if you can. The hospital usually covers diapers and wipes while you're
+    there.
+  </p>
+  <p>
+    One more from our <a href="/podcast#do-this-before-the-baby-comes">Do This Before the Baby
+    Comes</a> episode: take home everything the hospital will give you. The extra diapers, the
+    recovery supplies, the nasal aspirator. Ask the nurses what you can bring home. You'll use it.
+  </p>
+
+  <h2>Documents and logistics</h2>
+  <ul>
+    <li>Photo ID and insurance cards for both of you</li>
+    <li>Any pre-registration paperwork the hospital sent</li>
+    <li>Her birth preferences, one page, a few copies</li>
+    <li>The route to the hospital, where to park, and which entrance to use at night</li>
+    <li>A short list of who gets a text update and when</li>
+  </ul>
+  <p>
+    That last one matters more than it looks. Mike's role at Riley's birth turned into
+    communications: telling family where the waiting room was and sending quick updates so
+    Abigail didn't have to. Decide before the day who hears what and when. If you need help with
+    those conversations, our <a href="/blog/how-to-write-a-birth-plan-dad">birth plan guide</a>
+    covers it.
+  </p>
+
+
+  <h2>The night-before checklist</h2>
+  <p>
+    The bag is only half of it. The other half is the stuff that can't live in a bag. Run through
+    this once around 36 weeks and again whenever plans change:
+  </p>
+  <ul>
+    <li><strong>The car seat is installed</strong> and you've practiced buckling a stuffed animal into it.</li>
+    <li><strong>The gas tank is at least half full.</strong> Labor doesn't wait for a gas station.</li>
+    <li><strong>You know the route,</strong> a backup route, and where to park at 2 AM.</li>
+    <li><strong>You have a backup driver</strong> in case you're at work or out of town.</li>
+    <li><strong>Pets and older kids are covered.</strong> Who's coming over, and do they have a key?</li>
+    <li><strong>Your boss knows</strong> you might disappear without much notice.</li>
+    <li><strong>The care team's number</strong> is saved in your phone, along with when she's been told to call.</li>
+  </ul>
+
+  <h2>What not to pack</h2>
+  <p>
+    You don't need a laptop to "get some work done." You won't. You don't need a full outfit
+    change for every day, a stack of baby clothes in three sizes, or anything you'd be upset to
+    lose. Valuables stay home. And skip anything with a strong smell. Cologne, strong food, and
+    scented lotions can bother her more than you'd think in labor.
+  </p>
+
+  <h2>How long will you actually be there?</h2>
+  <p>
+    It depends on the birth and the hospital, so ask her care team what's typical where you are.
+    In general, plan for a day or two after a vaginal birth and a few days after a C-section, plus
+    however long labor takes. If the baby needs extra care, it can be longer. That's why two days
+    of clothes and a way to sleep matter more than anything else in your bag. When John's twins
+    went to the NICU, "a couple of days" turned into a month of back and forth.
+  </p>
+
+  <h2>Where the Prep Kit comes in</h2>
+  <p>
+    A packed bag gets you through the front door. A plan gets you through the next 72 hours. The
+    <a href="/kit">Dudela Prep Kit</a> includes a Hospital Logistics sheet (numbers, entrance,
+    route, backup driver, the bag) and a Birth Support Brief that captures what matters to her and
+    what she wants from you when it gets hard. You fill them out together in about an hour, and
+    then you both know the plan instead of one of you carrying it in her head.
+  </p>
+
+  <h2>Your actual job once you're in the room</h2>
+  <p>
+    The bag gets you there. The job is simpler than you think. Abigail put it this way: if Mike
+    does nothing else but stand beside her and hold her hand, that's enough. Stay calm, handle
+    the logistics, keep track of what the care team says, and save your own big emotions for a
+    walk down the hall later. For more on the room itself, read
+    <a href="/blog/what-should-a-dad-do-during-labor">what a dad should do during labor</a>.
+  </p>
+  <p>
+    Pack the bag this week. Then snap a picture and tag us
+    <a href="https://www.instagram.com/the_dudela_official/">@the_dudela_official</a>. We want to
+    see what made the cut.
+  </p>
+
+  <BlogOffer
+    heading="Want help making this plan fit your family?"
+    body="Book a Game Plan Call: one hour on Google Meet with John or Mike. Bring your plan and your questions, leave with your next three moves. The Prep Kit is included, and kit owners pay $97."
+    href="/call"
+    label="Book a Game Plan Call"
+  />
+</BlogPostLayout>
