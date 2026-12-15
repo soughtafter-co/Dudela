@@ -826,3 +826,10 @@ export function relatedPosts(slug, n = 3) {
     .slice(0, n)
     .map((x) => x.p);
 }
+
+// What readers see as the date. Posts from 2026 show just the year (the
+// launch batch all landed in Dec 2026, and a wall of identical months read
+// as noise). From January 2027 on, posts show month and year.
+export function displayDate(post) {
+  return post.isoMonth < "2027-01" ? post.isoMonth.slice(0, 4) : post.date;
+}

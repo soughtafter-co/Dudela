@@ -1,5 +1,5 @@
 ---
-import { relatedPosts } from "../data/blogPosts.js";
+import { relatedPosts, displayDate } from "../data/blogPosts.js";
 // Shared shell for every /blog/[slug] post. Mirrors the hero pattern used
 // on /podcast and /prepare (eyebrow + h1 + hero-sub on a dark section) so a
 // blog post reads like the rest of the site instead of a bolted-on
@@ -22,9 +22,9 @@ export interface Props {
   ctaBody: string;
   ctaHref: string;
   ctaLabel: string;
-  // The month is no longer shown on the page (Dec 2026: John found a
-  // wall of identical dates distracting). It stays in the schema and
-  // og tags so search engines still get the true publish date.
+  // Visible date comes from displayDate(): just the year for 2026 posts,
+  // month and year from Jan 2027 on. The true month always stays in the
+  // schema and og tags.
   // SEO/AEO: image is the post's hero photo (root-relative path, e.g.
   // "/images/blog/receipts-budget.jpg"), used for og:image and the
   // BlogPosting JSON-LD. isoMonth is "September 2026" as ISO-8601
@@ -85,7 +85,7 @@ const related = relatedPosts(slug);
       <p class="eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
       <p class="hero-sub">{dek}</p>
-      <p class="meta">{readTime}</p>
+      <p class="meta">{displayDate({ isoMonth, date })} · {readTime}</p>
     </div>
   </section>
 
