@@ -1,5 +1,4 @@
 import type { APIContext } from "astro";
-import { getGoogleAccessToken, appendSheetRow, GOOGLE_SCOPES } from "../../lib/google";
 import { sendLoopsEvent } from "../../lib/loops";
 import { sendEmail } from "../../lib/email";
 
@@ -14,20 +13,24 @@ export const prerender = false;
 // that sponsor inquiries need to stay separate from consumer newsletter
 // subscriptions rather than sharing a list or a tag.
 //
-// Required Cloudflare secrets: same as lead-magnet.ts/turn-application.ts —
-// GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY,
-// GOOGLE_SHEET_ID, LOOPS_API_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL,
+// Required Cloudflare secrets: LOOPS_API_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL,
 // NOTIFY_EMAIL (optional, defaults to dude@thedudelaco.com).
 //
 // 2026-12-09: /partners now takes guest pitches as well as sponsor
 // inquiries (inquiryType: guest | sponsor | other), plus a sponsor package
-// and "how did you find us". Rows go to the "Podcast Inquiries" tab of
-// GOOGLE_SHEET_ID. The Sheets append API can't create a tab, so add one
-// named exactly "Podcast Inquiries" with this header row:
-// Timestamp, Type, Name, Email, Organization, Website, Package,
-// Topic / Idea, How they found us, Found detail, Timing, Source.
-// Until the tab exists the sheet write fails quietly (try/catch below);
-// the Loops event and both emails still fire.
+// and "how did you find us".
+//
+// 2026-12-15: rows now go to John and Mike's "Dudela Podcast Guests" Google
+// Sheet through a small Apps Script web app bound to that sheet (code and
+// setup steps in scripts/guest-sheet-apps-script.gs). The script writes the
+// raw row to a Submissions tab and adds a "New" row to the Scoring tab, so
+// every pitch is waiting to be scored without anyone copying it over. This
+// replaces the old append to a "Podcast Inquiries" tab of GOOGLE_SHEET_ID,
+// which failed quietly whenever that tab was missing.
+// Extra Cloudflare secrets: GUEST_SHEET_WEBHOOK_URL (the web app /exec URL)
+// and GUEST_SHEET_WEBHOOK_TOKEN (must match TOKEN in the script's
+// properties). If they aren't set, the sheet step is skipped and the Loops
+// event and both emails still fire.
 
 function typeLabel(t: string) {
   if (t === "guest") return "guest";
@@ -143,28 +146,36 @@ export async function POST({ request, locals }: APIContext) {
 
   const errors: string[] = [];
 
-  try {
-    const accessToken = await getGoogleAccessToken(env, [GOOGLE_SCOPES.sheets]);
-    await appendSheetRow(accessToken, env.GOOGLE_SHEET_ID, "Podcast Inquiries!A:L", [
-      new Date().toISOString(),
-      typeLabel(inquiryType),
-      name,
-      email,
-      company,
-      website,
-      pkg,
-      placement,
-      howFound,
-      foundDetail,
-      timing,
-      source,
-    ]);
-  } catch (err) {
-    // Expected until the "Podcast Inquiries" tab exists in the sheet — see
-    // the file-level note above. Logged, not fatal: the event + both emails
-    // below still fire.
-    console.error("Partner inquiry sheet log failed:", err);
-    errors.push("sheet");
+  if (env.GUEST_SHEET_WEBHOOK_URL) {
+    try {
+      const res = await fetch(env.GUEST_SHEET_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          token: env.GUEST_SHEET_WEBHOOK_TOKEN || "",
+          timestamp: new Date().toISOString(),
+          type: typeLabel(inquiryType),
+          name,
+          email,
+          organization: company,
+          website,
+          package: pkg,
+          topic: placement,
+          howFound,
+          foundDetail,
+          timing,
+          source,
+        }),
+      });
+      const out = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!res.ok || !out?.ok) throw new Error(`Guest sheet webhook: ${res.status} ${out?.error || ""}`);
+    } catch (err) {
+      // Logged, not fatal: the event + both emails below still fire.
+      console.error("Partner inquiry sheet log failed:", err);
+      errors.push("sheet");
+    }
+  } else {
+    errors.push("sheet-not-configured");
   }
 
   try {
