@@ -115,7 +115,7 @@ export const blogPosts = [
   "title": "How to Split Night Shifts With a Newborn (So You Both Get Some Sleep)",
   "dek": "Two shifts beat two zombies. Here's how to split the night, what your job is at 2 AM, and how to make the plan before you're too tired to make one.",
   "description": "How to split night shifts with a newborn: a simple two-shift schedule, the dad's job at 2 AM when she's breastfeeding, safe sleep basics, and how to stick to it.",
-  "stageId": "sleep-regression",
+  "stageId": "first-night",
   "image": "/images/blog/covers/how-to-split-night-shifts-with-a-newborn.jpg",
   "readTime": "5 min read",
   "faqs": [
@@ -149,7 +149,7 @@ export const blogPosts = [
   "title": "How to Plan Paternity Leave: A Step-by-Step Guide for Dads",
   "dek": "Most dads wing it and wish they hadn't. Here's how to figure out what you can take, when to take it, and how to talk to your boss without making it weird.",
   "description": "How to plan paternity leave: what leave you can take (FMLA and state paid leave), when to ask, how to time it around the birth, and how to come back without checking out.",
-  "stageId": "return-work",
+  "stageId": "12wk",
   "image": "/images/blog/covers/how-to-plan-paternity-leave.jpg",
   "readTime": "5 min read",
   "faqs": [
@@ -792,4 +792,37 @@ export const blogPosts = [
 
 export function getBlogPost(slug) {
   return blogPosts.find((p) => p.slug === slug) || null;
+}
+
+// Reader-facing groups for /blog and "Keep reading" links, in life order.
+// Each roadmap stageId belongs to exactly one group.
+export const blogGroups = [
+  { id: "trying", label: "Trying to conceive", stages: ["ttc"] },
+  { id: "pregnancy", label: "Pregnancy", stages: ["8wk", "12wk", "shower", "third-tri"] },
+  { id: "birth", label: "Birth and the hospital", stages: ["hospital"] },
+  { id: "first-weeks", label: "The first weeks home", stages: ["first-night", "sleep-regression"] },
+  { id: "first-year", label: "The first year", stages: ["3mo", "return-work", "6mo", "first-birthday"] },
+];
+
+export function groupFor(post) {
+  return blogGroups.find((g) => g.stages.includes(post.stageId)) || blogGroups[1];
+}
+
+// Up to `n` other posts to read next: same stage first, then same group,
+// then the neighbouring groups, so every post links forward and back.
+export function relatedPosts(slug, n = 3) {
+  const post = getBlogPost(slug);
+  if (!post) return [];
+  const g = blogGroups.indexOf(groupFor(post));
+  const rank = (p) => {
+    if (p.stageId === post.stageId) return 0;
+    const pg = blogGroups.indexOf(groupFor(p));
+    return pg === g ? 1 : 1 + Math.abs(pg - g) + (pg < g ? 0.5 : 0);
+  };
+  return blogPosts
+    .filter((p) => p.slug !== slug)
+    .map((p, i) => ({ p, r: rank(p), i }))
+    .sort((a, b) => a.r - b.r || a.i - b.i)
+    .slice(0, n)
+    .map((x) => x.p);
 }

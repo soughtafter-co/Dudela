@@ -2,7 +2,13 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
-import { blogPosts } from "../../data/blogPosts.js";
+import { blogPosts, blogGroups, groupFor } from "../../data/blogPosts.js";
+
+// Group posts by where the reader is (trying, pregnancy, birth, first
+// weeks, first year), newest first within each group as in blogPosts.js.
+const groups = blogGroups
+  .map((g) => ({ ...g, posts: blogPosts.filter((p) => groupFor(p).id === g.id) }))
+  .filter((g) => g.posts.length > 0);
 ---
 <BaseLayout title="The Dudela Blog — Practical Guides for Expecting and First-Time Dads" description="Everything we've learned about fatherhood, written down. Real numbers, real stories, no vague advice.">
   <Nav />
@@ -18,20 +24,33 @@ import { blogPosts } from "../../data/blogPosts.js";
     </div>
   </section>
 
-  <section class="posts section-light">
-    <div class="container">
-      <div class="post-grid">
-        {blogPosts.map((post) => (
-          <a href={`/blog/${post.slug}`} class="post-card">
-            <p class="post-meta">{post.date} · {post.readTime}</p>
-            <h2>{post.title}</h2>
-            <p class="post-dek">{post.dek}</p>
-            <span class="post-link">Read the post →</span>
-          </a>
-        ))}
-      </div>
+  <nav class="jump section-light" aria-label="Jump to a stage">
+    <div class="container jump-inner">
+      <span class="jump-label">Where are you?</span>
+      {groups.map((g) => <a href={`#${g.id}`}>{g.label}</a>)}
     </div>
-  </section>
+  </nav>
+
+  {groups.map((g) => (
+    <section class="posts section-light" id={g.id}>
+      <div class="container">
+        <h2 class="group-title">{g.label}</h2>
+        <div class="post-grid">
+          {g.posts.map((post) => (
+            <a href={`/blog/${post.slug}`} class="post-card">
+              <img class="post-cover" src={post.image} alt="" width="1200" height="630" loading="lazy" />
+              <div class="post-text">
+                <p class="post-meta">{post.date} · {post.readTime}</p>
+                <h3>{post.title}</h3>
+                <p class="post-dek">{post.dek}</p>
+                <span class="post-link">Read the post →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
 
   <Footer />
 </BaseLayout>
@@ -65,13 +84,22 @@ import { blogPosts } from "../../data/blogPosts.js";
     background: var(--bg-light-raised);
     border: 1px solid var(--cream-300);
     border-radius: var(--radius-md);
-    padding: 2rem;
+    overflow: hidden;
     transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
   }
   .post-card:hover {
     transform: translateY(-2px);
     border-color: var(--clay-500);
   }
+  .post-cover { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; }
+  .post-text { padding: 1.5rem 1.75rem 1.75rem; }
+  .jump { padding: var(--space-5, 2rem) 0 0; }
+  .jump-inner { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; align-items: baseline; }
+  .jump-label { font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8rem; color: var(--text-on-light-muted); }
+  .jump a { color: var(--rust-600); font-weight: 500; text-decoration: none; }
+  .jump a:hover { text-decoration: underline; }
+  .posts + .posts { padding-top: 0; }
+  .group-title { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0 0 1.25rem; }
   .post-meta {
     font-family: var(--font-label);
     font-size: 0.8rem;
@@ -80,7 +108,7 @@ import { blogPosts } from "../../data/blogPosts.js";
     color: var(--text-on-light-muted);
     margin: 0 0 0.75rem;
   }
-  .post-card h2 {
+  .post-card h3 {
     font-family: var(--font-display);
     font-size: clamp(1.3rem, 2.6vw, 1.7rem);
     margin: 0 0 0.75rem;
@@ -97,7 +125,7 @@ import { blogPosts } from "../../data/blogPosts.js";
   }
   @media (min-width: 900px) {
     .post-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 </style>
