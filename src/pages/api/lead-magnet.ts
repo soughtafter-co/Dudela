@@ -217,6 +217,9 @@ export async function POST({ request, locals }: APIContext) {
     magnet = "babysense-free-guide";
   }
   const source = (body.source || "").trim();
+  // Optional due date on any freebie form (field name "due_date", YYYY-MM-DD).
+  const rawDue = (body.due_date || "").trim();
+  const dueDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDue) ? rawDue : undefined;
 
   if (!email || !email.includes("@")) {
     return new Response(JSON.stringify({ ok: false, error: "A valid email is required." }), {
@@ -242,7 +245,7 @@ export async function POST({ request, locals }: APIContext) {
   }
 
   try {
-    const result = await sendLoopsEvent(env, { email, name, magnet, source });
+    const result = await sendLoopsEvent(env, { email, name, magnet, source, dueDate });
     if (!result) errors.push("loops");
   } catch (err) {
     console.error("Lead magnet Loops event failed:", err);
