@@ -2,7 +2,7 @@
  * Dudela Podcast Guests: receives /partners form submissions.
  *
  * Paste this into the "Dudela Podcast Guests" sheet (Extensions > Apps Script),
- * set a TOKEN script property, deploy as a web app, and put the /exec URL and
+ * run setup() once (it creates the TOKEN), deploy as a web app, and put the /exec URL and
  * the same token into Cloudflare as GUEST_SHEET_WEBHOOK_URL and
  * GUEST_SHEET_WEBHOOK_TOKEN. src/pages/api/partner-inquiry.ts posts here.
  *
@@ -76,4 +76,14 @@ function clean_(v) {
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Run once from the editor (pick "setup" in the function menu, then Run).
+// Creates the shared TOKEN if it doesn't exist yet and prints it in the
+// Execution log, ready to paste into Cloudflare as GUEST_SHEET_WEBHOOK_TOKEN.
+function setup() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('TOKEN')) props.setProperty('TOKEN', Utilities.getUuid() + Utilities.getUuid());
+  SpreadsheetApp.getActiveSpreadsheet(); // asks for Sheets access now, not on the first submission
+  Logger.log('GUEST_SHEET_WEBHOOK_TOKEN = ' + props.getProperty('TOKEN'));
 }
