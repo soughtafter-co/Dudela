@@ -15,7 +15,7 @@ export const blogPosts = [
   "description": "What to pack in a hospital bag for dad: clothes, pillow, snacks, chargers, documents, and what to bring for her recovery, from two dads who've done it.",
   "stageId": "hospital",
   "image": "/images/blog/covers/what-to-pack-in-hospital-bag-for-dad.jpg",
-  "readTime": "4 min read",
+  "readTime": "6 min read",
   "faqs": [
     {
       "q": "What should a dad pack in his hospital bag?",
@@ -32,6 +32,10 @@ export const blogPosts = [
     {
       "q": "Should we pack for a C-section even if we're planning a vaginal birth?",
       "a": "It's worth packing a few things for both. Recovery after a C-section is different, so high-waisted underwear, loose clothes that don't sit on the incision, and a small pillow to hold against her belly in the car can make a big difference if plans change."
+    },
+    {
+      "q": "What should dads wear to the hospital for the birth?",
+      "a": "Comfortable layers. Hospital rooms swing between hot and cold, and you may be there for a day or more. Sweatpants, a T-shirt, a hoodie, and easy shoes are perfect. Bring a second set in case of spills."
     }
   ],
   "date": "December 2026",
@@ -45,7 +49,7 @@ export const blogPosts = [
   "description": "How to write a birth plan as a couple: what to decide together, how to keep it to one page, the dad's role in the delivery room, and what to do when plans change.",
   "stageId": "third-tri",
   "image": "/images/blog/covers/how-to-write-a-birth-plan-dad.jpg",
-  "readTime": "4 min read",
+  "readTime": "5 min read",
   "faqs": [
     {
       "q": "What should be included in a birth plan?",
@@ -62,6 +66,10 @@ export const blogPosts = [
     {
       "q": "What if the birth plan doesn't go as planned?",
       "a": "Plans change often, and that isn't failure. Decide ahead of time what matters most to her if things change, ask the care team questions so she understands each option, and keep the focus on a healthy mom and baby."
+    },
+    {
+      "q": "When should you write a birth plan?",
+      "a": "Most couples start around the end of the second trimester or early third trimester, then bring it to a prenatal visit to talk it through with her OB or midwife. That leaves time to adjust it before the due date."
     }
   ],
   "date": "December 2026",
@@ -75,7 +83,7 @@ export const blogPosts = [
   "description": "What does a doula do? A dad's guide to birth and postpartum doulas, how they work with you in the delivery room, what they cost, and questions to ask.",
   "stageId": "third-tri",
   "image": "/images/blog/covers/what-does-a-doula-do.jpg",
-  "readTime": "4 min read",
+  "readTime": "5 min read",
   "faqs": [
     {
       "q": "What does a doula do during labor?",
@@ -92,6 +100,10 @@ export const blogPosts = [
     {
       "q": "What's the difference between a birth doula and a postpartum doula?",
       "a": "A birth doula supports you before and during labor. A postpartum doula helps at home after the baby comes, with feeding support, newborn care, light household help, and giving both parents a chance to rest."
+    },
+    {
+      "q": "When should we hire a doula?",
+      "a": "Many couples start looking in the second trimester, since popular doulas book up. Interviewing a few around 20 to 28 weeks gives you time to build a relationship before the birth."
     }
   ],
   "date": "December 2026",
@@ -105,7 +117,7 @@ export const blogPosts = [
   "description": "How to split night shifts with a newborn: a simple two-shift schedule, the dad's job at 2 AM when she's breastfeeding, safe sleep basics, and how to stick to it.",
   "stageId": "sleep-regression",
   "image": "/images/blog/covers/how-to-split-night-shifts-with-a-newborn.jpg",
-  "readTime": "4 min read",
+  "readTime": "5 min read",
   "faqs": [
     {
       "q": "How do you split night shifts with a newborn?",
@@ -122,6 +134,10 @@ export const blogPosts = [
     {
       "q": "When do newborns start sleeping longer at night?",
       "a": "It varies a lot. Newborns wake to eat around the clock in the first weeks, and longer stretches come gradually over the first few months. Ask your pediatrician what's right for your baby, especially about feeding at night."
+    },
+    {
+      "q": "What if one parent can't sleep during their off shift?",
+      "a": "Make the off shift as easy to sleep through as possible: a different room if you can, earplugs, a white noise machine, and phones on do not disturb. If sleep stays hard for weeks even when you get the chance, talk to a doctor."
     }
   ],
   "date": "December 2026",
@@ -135,7 +151,7 @@ export const blogPosts = [
   "description": "How to plan paternity leave: what leave you can take (FMLA and state paid leave), when to ask, how to time it around the birth, and how to come back without checking out.",
   "stageId": "return-work",
   "image": "/images/blog/covers/how-to-plan-paternity-leave.jpg",
-  "readTime": "4 min read",
+  "readTime": "5 min read",
   "faqs": [
     {
       "q": "How much paternity leave can a dad take?",
@@ -152,6 +168,10 @@ export const blogPosts = [
     {
       "q": "Does FMLA leave have to be taken right after birth?",
       "a": "No. Under FMLA, leave to bond with a new child can be taken any time within the first 12 months after birth, though your employer may need to approve taking it in pieces."
+    },
+    {
+      "q": "Can I take paternity leave if my company doesn't offer it?",
+      "a": "Possibly. If you qualify for FMLA, you can take unpaid, job-protected leave even without a company policy, and your state may offer paid family leave. You may also be able to use vacation or sick time. Ask HR what applies to you."
     }
   ],
   "date": "December 2026",
@@ -165,7 +185,7 @@ export const blogPosts = [
   "description": "What to do the first week home with a newborn: how dads can set up the house, protect her recovery, handle visitors, feeding and nights, and know when to call the doctor.",
   "stageId": "first-night",
   "image": "/images/blog/covers/first-week-home-with-a-newborn.jpg",
-  "readTime": "4 min read",
+  "readTime": "6 min read",
   "faqs": [
     {
       "q": "What should a dad do the first week home with a newborn?",
@@ -182,6 +202,10 @@ export const blogPosts = [
     {
       "q": "When should we call the doctor in the first week?",
       "a": "Call your pediatrician or her care team whenever something feels off. Before you leave the hospital, ask for the list of warning signs for both mom and baby, and keep it somewhere you can see it."
+    },
+    {
+      "q": "How do I help my wife recover after birth?",
+      "a": "Take everything you can off her plate: meals, dishes, laundry, visitors, and baby care other than feeding. Bring water and food without being asked, help her keep track of medications and follow-up appointments, and follow her care team's recovery instructions."
     }
   ],
   "date": "December 2026",
@@ -195,7 +219,7 @@ export const blogPosts = [
   "description": "How to prepare to be a dad emotionally: naming the fear, talking with your partner and other dads, deciding what kind of dad you want to be, and building support now.",
   "stageId": "8wk",
   "image": "/images/blog/covers/how-to-prepare-to-be-a-dad-emotionally.jpg",
-  "readTime": "4 min read",
+  "readTime": "5 min read",
   "faqs": [
     {
       "q": "Is it normal to be scared of becoming a dad?",
@@ -212,6 +236,10 @@ export const blogPosts = [
     {
       "q": "What if I don't feel connected to the baby during pregnancy?",
       "a": "That's common for dads. The connection often grows after birth through everyday care like holding, changing, and soothing. Being involved during the pregnancy helps, but you're not behind if it takes time."
+    },
+    {
+      "q": "How do I talk to my partner about my fears about becoming a dad?",
+      "a": "Pick a calm moment, start with what you're excited about, then name one or two specific worries. Ask how she's feeling too. You're not looking for her to fix it. You're letting her in so neither of you carries it alone."
     }
   ],
   "date": "December 2026",
@@ -242,6 +270,14 @@ export const blogPosts = [
     {
       "q": "What if I have to travel for work with a newborn at home?",
       "a": "Talk about it early, plan extra help while you're gone, keep travel short where you can, and stay connected with video calls. When you're back, take over so she gets real time off."
+    },
+    {
+      "q": "How long does it take to adjust to work after having a baby?",
+      "a": "Most dads say the first two to four weeks are the hardest. Sleep, new routines, and the emotional shift all take time. Plan a lighter first week if you can, and check in with your partner regularly about what's working."
+    },
+    {
+      "q": "What do I do if I can't focus at work after the baby?",
+      "a": "It's normal to be distracted and tired. Prioritize the few things that matter most each day, use breaks to check in at home so you're not worrying, and protect your sleep. If you feel low or anxious most days for weeks, talk to a doctor."
     }
   ],
   "date": "December 2026",
@@ -255,7 +291,7 @@ export const blogPosts = [
   "description": "How to be a good dad when you didn't have a good father: naming what you want to change, finding other examples, repairing when you slip, and getting support.",
   "stageId": "12wk",
   "image": "/images/blog/covers/how-to-be-a-good-dad-when-you-didnt-have-one.jpg",
-  "readTime": "4 min read",
+  "readTime": "5 min read",
   "faqs": [
     {
       "q": "Can you be a good dad if you didn't have a good father?",
@@ -272,6 +308,10 @@ export const blogPosts = [
     {
       "q": "Should I apologize to my kids when I mess up?",
       "a": "Yes. A short, honest apology teaches your kid that mistakes can be repaired. It's one of the most powerful things a dad who didn't grow up with it can do."
+    },
+    {
+      "q": "Does having a bad father make you a bad father?",
+      "a": "No. Your childhood shapes your defaults, but it doesn't decide your future. Dads who reflect on their past, learn new skills, and get support often become exactly the kind of father they wished they'd had."
     }
   ],
   "date": "December 2026",
@@ -302,6 +342,14 @@ export const blogPosts = [
     {
       "q": "What do I do if my parents ignore our boundaries?",
       "a": "Restate the boundary calmly and privately, and follow through, for example by ending a visit early. Back your partner up every time. Consistency matters more than winning the argument."
+    },
+    {
+      "q": "How do I tell my mom she can't come to the hospital?",
+      "a": "Tell her early, warmly, and clearly, and make it about what your partner needs. For example: we want you to meet the baby so much, and we're keeping the hospital just us. We'll call you as soon as we're home and ready."
+    },
+    {
+      "q": "What if my partner and my parents don't get along?",
+      "a": "Your job is to back your partner. Handle your own parents directly, keep her out of the middle, and set clear limits on visits and advice. Show your parents respect, but make it clear your new family comes first."
     }
   ],
   "date": "December 2026",
@@ -332,6 +380,14 @@ export const blogPosts = [
     {
       "q": "What should we do after the baby shower?",
       "a": "Write thank-you notes together, return or exchange duplicates, and wash, assemble, and organize the gear before the baby comes, especially the car seat."
+    },
+    {
+      "q": "What does a dad buy for a baby shower?",
+      "a": "If you're the dad-to-be, you usually don't bring a gift, but a small gift or note for your partner goes a long way. If you're a guest, buy from the registry, or bring something practical like diapers or a meal gift card."
+    },
+    {
+      "q": "When should the baby shower be?",
+      "a": "Many showers happen somewhere around 28 to 34 weeks, early enough that she's comfortable and you have time to organize the gear. It's up to you and the host."
     }
   ],
   "date": "December 2026",
@@ -362,6 +418,10 @@ export const blogPosts = [
     {
       "q": "How soon do I need to add the baby to my health insurance?",
       "a": "Most plans give you a short window after birth, often 30 days. Check your plan's rules before the due date so you don't miss it."
+    },
+    {
+      "q": "Should we start a college fund when the baby is born?",
+      "a": "Only after the basics are covered: an emergency fund, insurance, and your own retirement savings. If you have room after that, a 529 plan is a common option. Talk to a financial professional for advice about your situation."
     }
   ],
   "date": "December 2026",
@@ -392,6 +452,10 @@ export const blogPosts = [
     {
       "q": "What can a man do to improve his fertility?",
       "a": "General health habits help: not smoking, limiting alcohol, staying active, keeping a healthy weight, and getting good sleep. Talk to your doctor about any medications or supplements, and about getting checked."
+    },
+    {
+      "q": "Is it normal for men to feel sad when trying to conceive takes a long time?",
+      "a": "Yes. Many men feel sad, frustrated, guilty, or helpless during a long stretch of trying, even if they don't show it. Talking about it with your partner and someone you trust helps, and a counselor can help if it's weighing on you."
     }
   ],
   "date": "December 2026",
@@ -422,6 +486,10 @@ export const blogPosts = [
     {
       "q": "When should we get couples counseling after a baby?",
       "a": "If you're stuck in the same fight, feel disconnected for weeks, or either of you is struggling with mood, a counselor can help. Getting help early is much easier than waiting."
+    },
+    {
+      "q": "How soon after a baby should we go on a date?",
+      "a": "Whenever you both feel ready. Some couples go out for an hour in the first month, others wait a few months. Start small, like a walk or a coffee while a grandparent watches the baby, and build from there."
     }
   ],
   "date": "December 2026",
@@ -452,6 +520,14 @@ export const blogPosts = [
     {
       "q": "How can dads help most with twins?",
       "a": "Be fully hands on from day one. With twins there's no such thing as a helper. Own whole feeds if they take bottles, take night shifts, run the house, and make sure your partner gets real breaks."
+    },
+    {
+      "q": "Are twins usually born early?",
+      "a": "Twins are more likely than single babies to be born early, so it's smart to have your hospital bag, car seats, and leave plans ready sooner. Her care team will tell you what to expect for your pregnancy."
+    },
+    {
+      "q": "How many diapers do twins use?",
+      "a": "A lot. Newborns often go through around 8 to 12 diapers a day each, so twins can easily use 20 or more a day early on. Stock up before the birth."
     }
   ],
   "date": "December 2026",
@@ -482,6 +558,10 @@ export const blogPosts = [
     {
       "q": "How do I stop gaining weight after having a baby?",
       "a": "Sleep loss and stress make it easy to snack and skip workouts. Keep easy healthy food in the house, limit alcohol, walk every day, and fit in short workouts. Talk to your doctor if you have health concerns."
+    },
+    {
+      "q": "Can I work out with my baby?",
+      "a": "Yes, in safe ways. Stroller walks, carrying the baby in a carrier on walks, and floor exercises with the baby next to you during tummy time all work. Avoid anything that could put the baby at risk, and follow the carrier's safety instructions."
     }
   ],
   "date": "December 2026",
