@@ -75,7 +75,7 @@ export async function POST({ request, locals }: APIContext) {
   }
 
   try {
-    await sendLoopsPurchaseEvent(env, { email, name: name || undefined, product: "spit-up-society", source: "free-join" });
+    await sendLoopsPurchaseEvent(env, { email, name: name || undefined, product: "spit-up-society", source: "free-join", dueDate: dueDate || undefined });
   } catch (err) {
     console.error("Free member Loops event failed:", err);
   }
