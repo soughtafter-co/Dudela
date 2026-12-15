@@ -1,0 +1,92 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("how-new-dads-can-stay-fit");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Health"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Get the free Dad Challenges"
+  ctaBody="Small, specific things to do this week. Twelve small wins, one a week, to help you be the steady dad your family needs."
+  ctaHref="/dad-challenges"
+  ctaLabel="Send me the challenges"
+>
+<p>
+    New dads can stay fit with no time by going short and consistent: 15 to 20 minutes of simple
+    strength work at home a few times a week, a daily walk with the stroller, and protecting what
+    sleep you can. Plan it with your partner so it doesn't cost her rest. Your health is part of
+    showing up for your family, not a break from it.
+  </p>
+
+  <h2>Why it matters more now</h2>
+  <p>
+    You're about to lift, carry, rock, and bounce a growing kid for years. Your patience lives in
+    your body too. When you're sleeping badly, eating junk, and not moving, the short fuse gets
+    shorter. Taking care of yourself is how you stay steady for them.
+  </p>
+
+  <h2>Short beats perfect</h2>
+  <p>
+    The hour-long gym session might not be happening for a while. That's fine. A 15-minute
+    workout you actually do beats the hour you keep skipping. Try a simple circuit at home:
+  </p>
+  <ul>
+    <li>Squats (or goblet squats holding something heavy)</li>
+    <li>Push-ups</li>
+    <li>Lunges</li>
+    <li>Rows with a dumbbell or backpack</li>
+    <li>A plank</li>
+  </ul>
+  <p>
+    Three rounds. Done during a nap. Add weight or reps when it gets easy.
+  </p>
+
+  <h2>Walk with the baby</h2>
+  <p>
+    The stroller is a workout tool. A daily walk gets you moving, gets the baby fresh air, and
+    gives your partner a break at home. On weekends, make it longer. Later, a baby carrier or a
+    hiking backpack adds load.
+  </p>
+
+  <BlogOffer
+    heading="Deadlifts to diapers"
+    body="John and Mike on a realistic dad fitness plan when time is the one thing you don't have."
+    href="/podcast#deadlifts-to-diapers-your-dad-fitness-plan"
+    label="Listen to the episode"
+  />
+
+  <h2>Make it fair</h2>
+  <p>
+    Your workout can't come out of her rest. Agree on a time together. Early morning before she's
+    up? Lunch break? After bedtime? And make sure she gets the same time for herself, whether
+    it's a workout, a nap, or a coffee alone.
+  </p>
+
+  <h2>The boring basics</h2>
+  <ul>
+    <li><strong>Sleep.</strong> Protect your block. A <a href="/blog/how-to-split-night-shifts-with-a-newborn">night shift plan</a> helps.</li>
+    <li><strong>Food.</strong> Keep easy, healthy food in the house so the 2 AM snack isn't chips.</li>
+    <li><strong>Drinks.</strong> Alcohol makes the bad sleep worse.</li>
+    <li><strong>Your back.</strong> Lift the car seat with your legs. Seriously.</li>
+  </ul>
+
+  <h2>It's about your mind too</h2>
+  <p>
+    Exercise is one of the best things you can do for your mood when you're stressed and short on
+    sleep. But it isn't a fix for everything. If you're low or irritable for weeks, read about
+    <a href="/blog/postpartum-depression-in-dads">postpartum depression in dads</a> and talk to
+    someone.
+  </p>
+  <p>
+    Start this week with one walk and one 15-minute workout. That's a win.
+  </p>
+</BlogPostLayout>

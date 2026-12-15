@@ -1,0 +1,84 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("going-back-to-work-after-baby-dad");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Work"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Get the free Return-to-Work Guide"
+  ctaBody="Two weeks before, the handoff, your first week back, and what to watch for. Five questions to ask her before you go, so you're not guessing what she needs."
+  ctaHref="/return-to-work-guide"
+  ctaLabel="Send me the guide"
+>
+<p>
+    Going back to work after the baby goes best when you plan it with your partner two weeks
+    ahead: what her day will look like, which jobs stay yours, and how you'll stay connected.
+    Then protect the first 30 minutes after you walk in the door. That's when she needs you most,
+    and when work tries hardest to follow you home.
+  </p>
+
+  <h2>Two weeks before: have the handoff talk</h2>
+  <p>
+    Don't wait for the Sunday night before. Sit down and ask her:
+  </p>
+  <ul>
+    <li>What part of the day are you most worried about once I'm back?</li>
+    <li>What can I own before I leave in the morning?</li>
+    <li>What do you need when I get home?</li>
+    <li>How often do you want me to check in during the day?</li>
+    <li>What would make you feel like we're still a team?</li>
+  </ul>
+  <p>
+    Then do a dry run of a workday morning. You'll find the problems before they matter.
+  </p>
+
+  <h2>The first week back</h2>
+  <ul>
+    <li><strong>Plan a lighter week</strong> if you can. Skip the big meetings, travel, and late nights.</li>
+    <li><strong>Check in midday</strong> with a text or call that's about her, not just the baby.</li>
+    <li><strong>Use the drive home</strong> to switch off. Leave work in the car.</li>
+    <li><strong>Own the first 30 minutes</strong> when you walk in. Take the baby so she can shower, eat, or just sit.</li>
+  </ul>
+
+  <BlogOffer
+    heading="Traveling dad: work trips and dad guilt"
+    body="What happens when work takes you away from home, and how to handle the guilt and the logistics."
+    href="/podcast#traveling-dad-work-trips-dad-guilt-and-growth"
+    label="Listen to the episode"
+  />
+
+  <h2>Keep score less, talk more</h2>
+  <p>
+    When you're both exhausted, it's easy to start keeping score. "I worked all day." "I was home
+    with the baby all day." Nobody wins that game. In our episode on
+    <a href="/podcast#decide-who-you-re-going-to-let-down">deciding who you're going to let down</a>,
+    we talked about how keeping score breeds resentment. Talk about what each of you needs
+    instead of who did more.
+  </p>
+
+  <h2>Set boundaries with work</h2>
+  <p>
+    You can't be everything to everyone. Decide what you're willing to let slide at work for
+    this season and say so. Turn off notifications at dinner. Don't open the laptop at night
+    unless you agreed to it. Your job will survive. This season with your kid won't come back.
+  </p>
+
+  <h2>Watch for the signs</h2>
+  <p>
+    The transition is hard on both of you. If she seems more than tired, or you notice yourself
+    working longer to avoid home, pay attention. Read about
+    <a href="/blog/postpartum-depression-in-dads">postpartum depression in dads</a> and the signs
+    to watch in both of you. If you haven't taken leave yet, start with
+    <a href="/blog/how-to-plan-paternity-leave">how to plan paternity leave</a>.
+  </p>
+</BlogPostLayout>

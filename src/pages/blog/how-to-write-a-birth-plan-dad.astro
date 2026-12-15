@@ -1,0 +1,106 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("how-to-write-a-birth-plan-dad");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Birth"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Get the free Birth Plan Template"
+  ctaBody="One page a nurse will actually read, the choices to decide together at home, and default answers for a C-section, induction, or the NICU. Fill it out together this week."
+  ctaHref="/birth-plan-template"
+  ctaLabel="Send me the template"
+>
+<p>
+    To write a birth plan, sit down together a few weeks before the due date, talk through what
+    matters most to her during labor, after birth, and if plans change, and fit it on one page.
+    Then review it with her care team. The dad's job is to know the plan well enough to speak up
+    for it, and to stay steady when it changes.
+  </p>
+
+  <h2>Why bother if plans change anyway</h2>
+  <p>
+    Mike's wife Abigail had every detail of their first birth mapped out. Then the OB called an
+    emergency C-section, and everything changed in about 90 seconds. You might think that proves
+    birth plans are pointless. It's the opposite.
+  </p>
+  <p>
+    The plan wasn't useful because it came true. It was useful because they had already talked
+    about what mattered. When the room got loud, Mike knew what Abigail wanted, asked the
+    questions that needed answers, and kept family back until she was ready. A birth plan isn't
+    a script. It's a conversation you have before the room gets loud.
+  </p>
+
+  <h2>What to decide together</h2>
+  <p>
+    Do this at the kitchen table, not mid-contraction. Ask her what she's thinking, and listen
+    more than you talk. These are her decisions about her body. Your part is helping her think
+    them through and remembering them later.
+  </p>
+  <ul>
+    <li><strong>Who's in the room</strong> and who waits at home until you call.</li>
+    <li><strong>Pain relief.</strong> Her current thinking on an epidural or other options, and whether she wants to be offered them or ask for them.</li>
+    <li><strong>Labor.</strong> Moving around, music, lights, how much coaching she wants (and how much she doesn't).</li>
+    <li><strong>Right after birth.</strong> Skin to skin, who cuts the cord, feeding plans, photos.</li>
+    <li><strong>Visitors and updates.</strong> Who hears what, when, and who visits the hospital versus waits until you're home.</li>
+  </ul>
+
+  <h2>If things change</h2>
+  <p>
+    This is the section most plans skip, and it's the one that helped Mike most. Talk through
+    the "what ifs" now so neither of you has to think clearly for the first time under pressure:
+  </p>
+  <ul>
+    <li><strong>If it's a C-section:</strong> does she want you there, a clear drape, the baby on her chest as soon as possible, you to go with the baby if needed?</li>
+    <li><strong>If it's an induction:</strong> what questions does she want answered before agreeing to each step?</li>
+    <li><strong>If the baby goes to the NICU:</strong> John's twins were born at 34 weeks and spent a month there. Decide now who stays with mom and who goes with the baby.</li>
+  </ul>
+  <p>
+    A simple tool for any decision in the room is to ask the care team about the benefits, the
+    risks, the alternatives, and what happens if you wait a little. Then give her a moment to
+    decide. Asking those questions is part of the job. Making the medical call is not.
+  </p>
+
+  <BlogOffer
+    heading="Hear it from Abigail"
+    body="A week before her second birth, Abigail talked about the anxiety of the unknown after an emergency C-section, holding plans loosely, and what she needed from Mike in the OR."
+    href="/podcast#what-moms-need-from-dads-before-baby-arrives-with-abigail"
+    label="Listen to the episode"
+  />
+
+  <h2>Keep it to one page</h2>
+  <p>
+    Nurses change shifts. Doctors are moving fast. A clear page of bullet points is much more
+    likely to be read than five pages of paragraphs. Put her name and the baby's name if you
+    have one at the top, then the short list of what matters most. Bring a few copies in the
+    <a href="/blog/what-to-pack-in-hospital-bag-for-dad">hospital bag</a>, and go over it with
+    her OB or midwife at a prenatal visit so nothing on it is a surprise.
+  </p>
+
+  <h2>Your job in the room</h2>
+  <p>
+    Abigail said it best. Holding her hand, looking at her, and telling her "you're okay, we got
+    this," even when you don't know, made the whole world feel like it was going to be okay.
+    The plan gets you ready. The job is being calm.
+  </p>
+  <ul>
+    <li><strong>Be the steady one.</strong> If you need to feel it, feel it later. John had his moment walking the hospital halls after Viv and the girls were settled.</li>
+    <li><strong>If you feel faint, sit down.</strong> Tell a nurse. Nobody needs a fourth patient.</li>
+    <li><strong>Own communication.</strong> Mike told family where the waiting room was and sent the updates so Abigail didn't have to.</li>
+  </ul>
+  <p>
+    For the whole labor-day playbook, read
+    <a href="/blog/what-should-a-dad-do-during-labor">what a dad should do during labor</a>.
+    If you're thinking about bringing in extra support, we also wrote about
+    <a href="/blog/what-does-a-doula-do">what a doula does</a>.
+  </p>
+</BlogPostLayout>

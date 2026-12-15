@@ -1,0 +1,86 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("how-to-keep-your-marriage-strong-after-a-baby");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Partnership"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Be the partner she needs"
+  ctaBody="The Dudela Prep Kit includes the conversations that saved our marriages, word for word, including what not to say in the first six weeks."
+  ctaHref="/kit"
+  ctaLabel="See the Prep Kit"
+>
+<p>
+    To keep your marriage strong after a baby, stop keeping score, split the work clearly, talk
+    every day about how you're both doing (not just about the baby), and protect regular time
+    together. Most couples struggle in the first year. The ones who come through it closer are the
+    ones who treat it as a team problem, not a contest.
+  </p>
+
+  <h2>Expect it to be hard</h2>
+  <p>
+    Sleep loss, a recovering body, a new person who needs everything, and less time together all
+    hit at once. That's not a sign something is wrong with your marriage. It's a sign you just had
+    a baby. Knowing that ahead of time helps you take the bad nights less personally.
+  </p>
+
+  <h2>Stop keeping score</h2>
+  <p>
+    "I did the dishes." "I fed the baby four times." Nobody wins that game, and it breeds
+    resentment fast. In our episode on
+    <a href="/podcast#decide-who-you-re-going-to-let-down">deciding who you're going to let
+    down</a>, we talked about how keeping score quietly wrecks a marriage. Instead, make a list of
+    the recurring jobs, split them, and check in once a week on what's working.
+  </p>
+
+  <h2>Check in every day</h2>
+  <p>
+    Ten minutes. Phones down. Not "did you call the pediatrician," but "how are you actually
+    doing?" Ask what she needs: support, space, solutions, or just a snack. Then tell her how
+    you're doing too. Going quiet doesn't protect her. It just leaves her guessing.
+  </p>
+
+  <BlogOffer
+    heading="Why every parent needs time away together"
+    body="John and Mike on date nights, getaways, and why time away from the kids makes you better parents."
+    href="/podcast#why-every-parent-needs-time-away-together"
+    label="Listen to the episode"
+  />
+
+  <h2>Protect time together</h2>
+  <p>
+    It doesn't have to be a trip. Early on, it might be eating dinner together after bedtime
+    or a walk with the stroller. When you're ready, line up a grandparent or sitter and get out
+    of the house for a couple of hours. Plan it on the calendar, or it won't happen.
+  </p>
+
+  <h2>Be patient about intimacy</h2>
+  <p>
+    Her body is recovering, she's exhausted, and she may be touched out from feeding all day.
+    Follow her lead and her care team's guidance on timing. Connection comes back faster when she
+    doesn't feel pressured. Holding her hand, a real hug, and taking things off her plate count.
+  </p>
+
+  <h2>Know when to get help</h2>
+  <p>
+    If you're stuck in the same fight, feeling far apart for weeks, or either of you seems more
+    than tired, get help. A couples counselor is a smart investment, not a last resort. And watch
+    for signs of
+    <a href="/blog/postpartum-depression-in-dads">postpartum depression in both of you</a>.
+  </p>
+  <p>
+    The goal isn't to get back to who you were before. It's to build something new together.
+    For the early weeks, start with
+    <a href="/blog/how-to-support-your-pregnant-wife">how to support your partner</a>.
+  </p>
+</BlogPostLayout>

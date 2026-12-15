@@ -1,0 +1,78 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("what-should-a-dad-do-for-the-baby-shower");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Pregnancy"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Get the free Baby Shower Checklist"
+  ctaBody="Before, during, and after the shower, whether you're hosting, co-hosting, or just showing up. Plus the four things that matter more than any gift."
+  ctaHref="/baby-shower-checklist"
+  ctaLabel="Send me the checklist"
+>
+<p>
+    A dad's job for the baby shower is to take work off her plate: help build the registry, show
+    up ready to help if you're there, and own everything afterward, from thank-you notes to
+    assembling the gear. Even if it's not your party, the shower is a great chance to show her
+    you're all in.
+  </p>
+
+  <h2>Before the shower: the registry</h2>
+  <p>
+    Don't let the registry be her project. Build it together. Take the research-heavy items off
+    her plate: car seat, stroller, crib or bassinet, monitor. Read the reviews, check safety
+    info, and bring her the top two options. And set a budget for what you'll need to buy
+    yourselves after the shower, because the gaps are real. Our post on
+    <a href="/blog/cost-of-a-baby">what a baby actually costs</a> helps here.
+  </p>
+  <p>
+    If someone else is hosting, ask the host what you can do. Pick up the cake, set up chairs,
+    handle the playlist. Small, concrete jobs.
+  </p>
+
+  <h2>At the shower</h2>
+  <ul>
+    <li><strong>Be the host, even if you're not.</strong> Greet people, refill drinks, introduce friends who don't know each other.</li>
+    <li><strong>Keep the gift list.</strong> Write down who gave what as gifts are opened. Thank-you notes will thank you.</li>
+    <li><strong>Watch her energy.</strong> Pregnant and on her feet for three hours is a lot. Get her a chair and a plate of food.</li>
+    <li><strong>Take photos.</strong> Of her, with people she loves. She'll want them later.</li>
+  </ul>
+
+  <BlogOffer
+    heading="What moms actually need from dads"
+    body="The small things that make the biggest difference, straight from the moms."
+    href="/podcast#what-moms-actually-need-from-dads"
+    label="Listen to the episode"
+  />
+
+  <h2>After the shower: this part is yours</h2>
+  <ul>
+    <li>Load everything into the car and get it home.</li>
+    <li>Write thank-you notes together, or take half of them.</li>
+    <li>Return or exchange duplicates.</li>
+    <li>Wash baby clothes and sheets.</li>
+    <li>Assemble the crib, stroller, and swing. Install the car seat and get it checked.</li>
+    <li>Organize it all so you know where everything lives before the baby comes.</li>
+  </ul>
+  <p>
+    This is the part people forget. She'll remember who did it.
+  </p>
+
+  <h2>The things that matter more than gifts</h2>
+  <p>
+    The shower is one afternoon. What matters more is what it says about the next few months:
+    that you're paying attention, you're taking things off her plate, and you're getting ready
+    with her, not just watching. If you want more ways to show up, read
+    <a href="/blog/how-to-support-your-pregnant-wife">how to support your pregnant wife</a>.
+  </p>
+</BlogPostLayout>

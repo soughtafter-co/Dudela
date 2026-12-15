@@ -1,0 +1,88 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("setting-boundaries-with-in-laws-after-baby");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Family"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Be the partner she needs"
+  ctaBody="The Dudela Prep Kit walks you both through the conversations that matter before the baby comes, including visitors, family, and who handles what."
+  ctaHref="/kit"
+  ctaLabel="See the Prep Kit"
+>
+<p>
+    To set boundaries with in-laws after a baby, agree on the rules as a couple first, then have
+    each partner talk to their own parents, early and kindly. Be specific about visits, holding
+    the baby, and advice, and back each other up when it gets tested. Your job is to protect your
+    new family, starting with her.
+  </p>
+
+  <h2>Decide together first</h2>
+  <p>
+    Before you talk to anyone's parents, the two of you need to be on the same page. Talk through:
+  </p>
+  <ul>
+    <li>Who visits the hospital, and who waits until you're home?</li>
+    <li>How long and how often are visits in the first weeks?</li>
+    <li>Who can hold the baby, and do they need to wash hands or be vaccinated?</li>
+    <li>Does anyone stay over? For how long?</li>
+    <li>How do you want to handle advice you didn't ask for?</li>
+  </ul>
+  <p>
+    Her recovery and comfort come first. She just gave birth. Your mom's feelings matter, but
+    they're not the priority this week.
+  </p>
+
+  <h2>You handle your family</h2>
+  <p>
+    The simplest rule we know: each partner talks to their own parents. Your mom will hear it
+    better from you. And it keeps your partner from being the one who "kept the baby from us."
+    Abigail and Mike planned this out for baby number two: family hears once they're actually
+    in labor, and visits wait until they're ready. Abigail said having family sitting in the
+    waiting room added a pressure she didn't need.
+  </p>
+
+  <BlogOffer
+    heading="Parents, in-laws, and protecting your new family"
+    body="Part two of our Family Matters series: how to honor your parents while putting your new family first."
+    href="/podcast#family-matters-parents-in-laws-and-protecting-your-new-family"
+    label="Listen to the episode"
+  />
+
+  <h2>How to say it</h2>
+  <p>
+    Lead with love, then be clear. Something like: "We can't wait for you to meet the baby. We're
+    keeping the first few days just us so she can recover. We'll text you as soon as we're ready
+    for visitors." That's kind, specific, and doesn't leave room for negotiation.
+  </p>
+  <p>
+    Say it before the baby comes, not in the hospital hallway. Nobody handles surprises well when
+    they've been waiting nine months.
+  </p>
+
+  <h2>When the boundary gets tested</h2>
+  <p>
+    It will. Someone will show up unannounced, or overstay, or give advice that contradicts your
+    pediatrician. Stay calm, restate it privately, and follow through. "We love having you here.
+    She needs to rest now, so let's call it for today." Back your partner up every single time,
+    especially in front of your own family.
+  </p>
+
+  <h2>Use the help that helps</h2>
+  <p>
+    Boundaries aren't about keeping people out. They're about letting the right help in. A
+    grandparent who drops off dinner, does the dishes, and leaves is a gift. Give family real
+    jobs, and they'll feel included instead of shut out. For more on that first stretch, read
+    <a href="/blog/first-week-home-with-a-newborn">the first week home with a newborn</a>.
+  </p>
+</BlogPostLayout>

@@ -1,0 +1,106 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("how-to-split-night-shifts-with-a-newborn");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Sleep"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Get the free Sleep Survival Guide"
+  ctaBody="How to stay steady on broken sleep: the night-shift plan, what to say at 3 AM, and how to protect your head and your marriage when you're both exhausted."
+  ctaHref="/sleep-guide"
+  ctaLabel="Send me the guide"
+>
+<p>
+    The simplest way to split night shifts with a newborn is two blocks: one parent covers the
+    first half of the night, the other covers the second, so each of you gets one protected
+    stretch of real sleep. A good starting point is 9 PM to 2 AM and 2 AM to 7 AM. Decide it
+    before the baby comes home, because at 3 AM nobody negotiates well.
+  </p>
+
+  <h2>Why "we'll both just get up" doesn't work</h2>
+  <p>
+    A lot of couples start by both getting up for every wake-up. It feels like teamwork. It
+    isn't. After a week you have two exhausted people and nobody with enough left to make a good
+    decision. The goal isn't to suffer equally. It's for someone in the house to be rested at
+    all times.
+  </p>
+  <p>
+    John and Viv came home from the NICU with twins. There was no room for guessing. What saved
+    them wasn't a gadget. It was a plan they both ran the same way, without arguing about it in
+    the hallway.
+  </p>
+
+  <h2>A simple two-shift schedule</h2>
+  <ul>
+    <li><strong>Shift one (about 9 PM to 2 AM):</strong> one parent is on. The other goes to bed early, earplugs in, door closed.</li>
+    <li><strong>Shift two (about 2 AM to 7 AM):</strong> swap. The first parent sleeps until morning.</li>
+    <li><strong>The morning:</strong> whoever didn't take the last shift takes the first early wake-up so the other gets one more stretch.</li>
+  </ul>
+  <p>
+    Adjust for your life. If you go back to work first, maybe you take the early shift and she
+    sleeps in. If one of you handles short sleep better, that person takes the longer block.
+    Write it down and stick it on the fridge.
+  </p>
+
+  <h2>If she's breastfeeding: your job at 2 AM</h2>
+  <p>
+    Breastfeeding doesn't take you off the night shift. It changes the job. Be the one who
+    handles everything except the feed:
+  </p>
+  <ul>
+    <li><strong>Get the baby.</strong> She shouldn't have to get out of bed for a pickup.</li>
+    <li><strong>Diaper, then deliver.</strong> Changing first wakes the baby up enough to eat well.</li>
+    <li><strong>Bring the supplies.</strong> Water, a snack, a burp cloth, her phone charger. Every time, without being asked.</li>
+    <li><strong>Burp and resettle.</strong> Take the baby back after the feed so she can go straight back to sleep.</li>
+  </ul>
+  <p>
+    If she pumps, or you use some formula, you can own entire feeds. Ask her which ones help
+    most. For many couples, dad taking the late-evening bottle lets her get the first long block
+    of sleep of the night. And if she's pumping, learn to clean and assemble the pump parts.
+    Mike says he's the fastest pump-putter-together west of the Mississippi. Abigail doesn't
+    argue.
+  </p>
+
+  <BlogOffer
+    heading="Finding your rhythm"
+    body="We talked about how a new dad finds a rhythm that works for the whole house, nights included."
+    href="/podcast#finding-your-rhythm-as-a-new-dad"
+    label="Listen to the episode"
+  />
+
+  <h2>Safe sleep, every shift</h2>
+  <p>
+    Exhausted parents make mistakes, so agree on the rules while you're rested. The American
+    Academy of Pediatrics recommends babies sleep on their backs, alone, on a firm, flat surface
+    like a crib or bassinet with a fitted sheet, and no blankets, pillows, bumpers, or toys. The
+    big one for tired dads: don't fall asleep holding the baby on a couch or recliner. If you
+    feel yourself nodding off, put the baby down in the crib or wake your partner. Our
+    <a href="/sleep">newborn sleep page</a> covers the basics in more detail.
+  </p>
+
+  <h2>Protect your head, too</h2>
+  <p>
+    Sleep loss hits your mood, your patience, and your marriage. Some short temper is normal.
+    But if low mood, irritability, or feeling numb lasts most days for two weeks or more, that's
+    worth taking seriously, for her and for you. We wrote about
+    <a href="/blog/postpartum-depression-in-dads">postpartum depression in dads</a> because
+    nobody told us it was a thing.
+  </p>
+
+  <h2>Once the baby is older</h2>
+  <p>
+    Around four months, a lot of families start working on longer stretches of sleep. We used
+    the <a href="/blog/sitback-method">SITBACK method</a> with our twins, and it changed our
+    nights. Until then, the shift plan is how you survive. Make it tonight.
+  </p>
+</BlogPostLayout>

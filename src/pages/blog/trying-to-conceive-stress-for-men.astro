@@ -1,0 +1,89 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("trying-to-conceive-stress-for-men");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Trying"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Get the free Dad Prep Guide"
+  ctaBody="15 things to do before the baby arrives, including the emotional and money moves you can start while you're still trying."
+  ctaHref="/guide"
+  ctaLabel="Send me the guide"
+>
+<p>
+    Trying to conceive can be stressful for men too, and the best thing you can do is say so.
+    Talk with your partner about how it's going for both of you, keep the relationship about more
+    than the calendar, take care of your own health, and get checked yourself if it's taking a
+    while. You're in this together, so act like it.
+  </p>
+
+  <h2>Trying is supposed to be the fun part</h2>
+  <p>
+    That's what everybody jokes about. Then months go by. Sex starts running on an app's
+    schedule. Every negative test lands on her harder than she lets on, and you're not sure what
+    to say. We called our episode about this
+    <a href="/podcast#trying-should-be-the-fun-part-right">Trying should be the fun part,
+    right?</a> for a reason. For a lot of couples, it isn't.
+  </p>
+
+  <h2>Don't make her carry it alone</h2>
+  <ul>
+    <li><strong>Learn the basics.</strong> Know her cycle, the fertile window, and what tests she's using. She shouldn't have to explain it every month.</li>
+    <li><strong>Be there on test day.</strong> Whatever the result, be in the room, not on your phone.</li>
+    <li><strong>Ask, don't fix.</strong> "How are you feeling about this month?" goes a lot further than "It'll happen."</li>
+    <li><strong>Share the appointments.</strong> If you're seeing doctors, go with her.</li>
+  </ul>
+
+  <h2>Take care of your side of it</h2>
+  <p>
+    Fertility isn't just her issue. Male factors play a part in a large share of couples'
+    fertility struggles. A semen analysis is a simple, common first test, and getting one early
+    can save months of guessing. Meanwhile, the boring basics help your overall health: sleep,
+    less alcohol, no smoking, staying active. Talk to your doctor about anything specific.
+  </p>
+
+  <BlogOffer
+    heading="Trying should be the fun part, right?"
+    body="John and Mike get honest about the trying stage, the pressure, and how to stay a team."
+    href="/podcast#trying-should-be-the-fun-part-right"
+    label="Listen to the episode"
+  />
+
+  <h2>Keep it about the two of you</h2>
+  <p>
+    When everything turns into timing and tests, plan things that have nothing to do with a baby.
+    A dinner, a trip, a hobby you do together. You were a couple before you were trying, and
+    you'll need that relationship when the baby does come. We talked about this in
+    <a href="/podcast#why-every-parent-needs-time-away-together">why every parent needs time away
+    together</a>.
+  </p>
+
+  <h2>Talk to someone</h2>
+  <p>
+    A lot of men keep this completely quiet. That can make it heavier. Find one person, a friend,
+    a brother, a therapist, who you can be honest with. If you notice low mood, irritability, or
+    pulling away for weeks at a time, take it seriously.
+  </p>
+
+  <h2>When to see a doctor</h2>
+  <p>
+    A common guideline is to see a doctor after a year of trying if she's under 35, or after six
+    months if she's 35 or older. Go sooner if either of you has a known health issue. Ask your
+    own doctor what's right for you both.
+  </p>
+  <p>
+    When you do get that positive test, start with
+    <a href="/blog/how-to-prepare-to-be-a-dad-emotionally">how to prepare to be a dad
+    emotionally</a>.
+  </p>
+</BlogPostLayout>

@@ -1,0 +1,107 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("how-to-plan-paternity-leave");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Work"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Get the free Return-to-Work Guide"
+  ctaBody="Your leave ends. Then what? Five questions to ask her before you go back, your first week back, and the boundaries that keep work from taking over the house."
+  ctaHref="/return-to-work-guide"
+  ctaLabel="Send me the guide"
+>
+<p>
+    To plan paternity leave, find out what you're eligible for (your company policy, the federal
+    FMLA, and your state's paid leave program), talk with your partner about when you'll be
+    needed most, then tell your boss early with a clear plan for your work. Most dads take the
+    first couple of weeks right after the birth and save some leave for later if they can.
+  </p>
+  <p>
+    Here's the thing nobody tells you. The leave you take matters, but so does how you use it.
+    This guide covers both.
+  </p>
+
+  <h2>Step 1: Find out what you can actually take</h2>
+  <p>Look in three places:</p>
+  <ul>
+    <li><strong>Your company policy.</strong> Search your handbook or ask HR for the parental leave policy. Ask whether it's paid, how many weeks, and whether you can split it up.</li>
+    <li><strong>FMLA.</strong> The federal Family and Medical Leave Act gives eligible employees up to 12 weeks of unpaid, job-protected leave to bond with a new baby. Generally you qualify if your employer has 50 or more employees nearby and you've worked there at least a year (and 1,250 hours).</li>
+    <li><strong>Your state.</strong> A growing list of states offers paid family leave you pay into through your paycheck. Colorado, where we live, has FAMLI. California, New York, Washington, Massachusetts, New Jersey, and others have their own programs. Search your state's name plus "paid family leave."</li>
+  </ul>
+  <p>
+    Rules change and every situation is different, so confirm the details with HR and your
+    state program before you lock anything in.
+  </p>
+
+  <h2>Step 2: Decide when you'll be needed most</h2>
+  <p>
+    Sit down with your partner and ask: when will she need you most? For most couples, the first
+    two weeks are non-negotiable. She's recovering from birth, possibly surgery, and nobody is
+    sleeping. But there are other pressure points:
+  </p>
+  <ul>
+    <li>When the grandparents or other help go home</li>
+    <li>When she goes back to work and the childcare plan starts</li>
+    <li>If the baby spends time in the NICU, you may want to save leave for when the baby comes home</li>
+  </ul>
+  <p>
+    That last one is personal for John. The twins spent a month in the NICU after being born at
+    34 weeks. Leave that starts the day of birth can run out before the baby is even home.
+  </p>
+
+  <h2>Step 3: Talk to your boss early, with a plan</h2>
+  <p>
+    Most dads tell their manager early in the second trimester, once you're both ready to share
+    the news. FMLA asks for at least 30 days notice when you can see the leave coming, but more
+    is better. Go in with:
+  </p>
+  <ul>
+    <li>Your due date and the dates you're planning to be out (with the note that babies don't read calendars)</li>
+    <li>Who covers what while you're gone</li>
+    <li>How reachable you'll be, which should be "not very"</li>
+  </ul>
+  <p>
+    You're not asking for a favor. You're showing them you've thought about the team.
+  </p>
+
+  <BlogOffer
+    heading="How to balance work and a newborn"
+    body="John and Mike on keeping your job and your family both intact in the first year, without losing your mind."
+    href="/podcast#how-to-balance-work-and-a-newborn-without-losing-your-mind"
+    label="Listen to the episode"
+  />
+
+  <h2>Step 4: Set yourself up before the baby comes</h2>
+  <ul>
+    <li>Write a handoff doc for your coworkers and set an out-of-office message ahead of time.</li>
+    <li>Turn off work notifications on your phone. You will be tempted.</li>
+    <li>Check your benefits: adding the baby to your health insurance usually has a short window after birth, often 30 days.</li>
+    <li>Fill out any state paid leave paperwork early. Some programs take a while to pay out.</li>
+  </ul>
+
+  <h2>Step 5: Use the leave like it matters</h2>
+  <p>
+    Paternity leave isn't vacation, and it isn't "helping." Own real jobs: the
+    <a href="/blog/how-to-split-night-shifts-with-a-newborn">night shift</a>, meals, laundry,
+    visitors, appointments. Learn to do everything except breastfeed. The dads who come back from
+    leave most connected to their kids are the ones who did the work, not the ones who watched.
+  </p>
+
+  <h2>Step 6: Plan the return before it happens</h2>
+  <p>
+    The hardest part of leave is the end of it. Two weeks before you go back, talk with your
+    partner about what she'll need from you during the work week. Do a dry run of the morning.
+    Plan a lighter first week if you can. Then read our post on
+    <a href="/blog/going-back-to-work-after-baby-dad">going back to work after the baby</a>.
+  </p>
+</BlogPostLayout>

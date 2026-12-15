@@ -1,0 +1,98 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("first-year-with-twins");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Twins"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Get the free Sleep Survival Guide"
+  ctaBody="How to stay steady on broken sleep: the night-shift plan, what to say at 3 AM, and how to protect your head and your marriage. Twice as useful with twins."
+  ctaHref="/sleep-guide"
+  ctaLabel="Send me the guide"
+>
+<p>
+    The first year with twins is hard, mostly because of sleep and feeding: two babies means
+    twice the feeds and twice the wake-ups. Many twins also arrive early, so the year can start in
+    the NICU. What gets you through is a shared plan, keeping the babies on the same schedule, and
+    accepting every bit of help offered.
+  </p>
+  <p>
+    This one's personal. John's wife Viv had a high-risk twin pregnancy. Lolli and Genevieve were
+    born at 34 weeks and spent a month in the NICU. Here's what we learned.
+  </p>
+
+  <h2>It might start in the NICU</h2>
+  <p>
+    Many twins arrive early. If yours go to the NICU, you'll become part of a team overnight.
+    Ask the nurses to teach you everything: feeding, changing around the wires, taking
+    temperatures. Take turns being there so one of you is always resting. And accept the meals.
+    You won't have time to cook.
+  </p>
+  <p>
+    Also, think about your leave. If the babies are in the hospital for weeks, you may want to save
+    some of it for when they come home. Read
+    <a href="/blog/how-to-plan-paternity-leave">how to plan paternity leave</a> before the due date.
+  </p>
+
+  <h2>One schedule for two babies</h2>
+  <p>
+    The thing most twin parents swear by: when one eats, they both eat. When one sleeps, they both
+    go down. It isn't always possible, but it's the difference between some sleep and none.
+    Check with your pediatrician, especially if your babies were early.
+  </p>
+
+  <h2>There are no helpers with twins</h2>
+  <p>
+    With one baby, dads sometimes get away with "helping." With twins, that's not an option.
+    You're both on, all the time. Own whole feeds if they take bottles. Take a real
+    <a href="/blog/how-to-split-night-shifts-with-a-newborn">night shift</a>. Run the house. Clean
+    the pump parts. Make sure she gets a real break every day.
+  </p>
+
+  <BlogOffer
+    heading="Surviving twins"
+    body="John on what the first year with twins actually looks like, the hard parts and the good ones."
+    href="/podcast#surviving-twins-what-the-first-year-actually-looks-like"
+    label="Listen to the episode"
+  />
+
+  <h2>The sleep that changed everything</h2>
+  <p>
+    We came home from the NICU with two babies and zero margin for guessing. What changed our
+    nights, once the girls were old enough, was the
+    <a href="/blog/sitback-method">SITBACK method</a> from Taking Cara Babies. The real win wasn't
+    the method itself. It was having one plan that both of us ran the same way, without arguing
+    in the hallway at 2 AM.
+  </p>
+
+  <h2>Say yes to help</h2>
+  <p>
+    Grandparents, friends, neighbors, a postpartum doula if you can afford one. Say yes. Give
+    people specific jobs: a meal, a load of laundry, holding a baby while you shower. Twin parents
+    who try to do it all alone burn out fast.
+  </p>
+
+  <h2>Watch your head</h2>
+  <p>
+    Twin parents are under a lot of stress, and the NICU can leave a mark. If you or your partner
+    feel low, anxious, or numb for weeks, talk to someone. Read about
+    <a href="/blog/postpartum-depression-in-dads">postpartum depression in dads</a>. It's more
+    common than people think.
+  </p>
+
+  <h2>It gets better, and it's worth it</h2>
+  <p>
+    The first year is a blur. Then one day they're laughing at each other across the room, and
+    you realize you made it. Twice.
+  </p>
+</BlogPostLayout>

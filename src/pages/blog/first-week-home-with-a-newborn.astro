@@ -1,0 +1,102 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("first-week-home-with-a-newborn");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="First Days Home"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Get the First Days Home Playbook"
+  ctaBody="The Dudela Prep Kit includes our hour-by-hour plan for the first 72 hours home, built after we got it wrong ourselves. Work through it together in about an hour."
+  ctaHref="/kit"
+  ctaLabel="See the Prep Kit"
+>
+<p>
+    The first week home with a newborn comes down to three jobs for dad: protect her recovery,
+    run the house, and learn the baby. If you handle meals, dishes, laundry, visitors, and a real
+    share of the nights, she can focus on healing and feeding. Most of the stress in week one
+    comes from things you can set up before you ever leave the hospital.
+  </p>
+
+  <h2>Before you come home: set up the house</h2>
+  <p>
+    Mike and Abigail recorded our <a href="/podcast#do-this-before-the-baby-comes">Do This Before
+    the Baby Comes</a> episode at 36 weeks with baby number two. Their list, the second time
+    around:
+  </p>
+  <ul>
+    <li><strong>The four-week Costco run.</strong> Diapers, wipes, paper towels, toilet paper, coffee. Enough that nobody has to leave the house for a month.</li>
+    <li><strong>Freezer meals.</strong> Even five or six dinners is a gift to your future self.</li>
+    <li><strong>Three changing stations.</strong> One upstairs, one downstairs, one in the car. Stocked.</li>
+    <li><strong>Learn where everything lives.</strong> She probably nested and organized the whole house. If you have to ask where the burp cloths are at 3 AM, that's one more thing on her plate.</li>
+    <li><strong>Clean the house now.</strong> As Mike put it, you don't want to be cleaning toilets with a newborn in your arms.</li>
+  </ul>
+
+  <h2>Leaving the hospital</h2>
+  <p>
+    Take home everything the hospital will give you. Ask the nurses about extra diapers,
+    recovery supplies, and anything else you can bring home. Before you go, ask for the warning
+    signs list for her and for the baby, and the dates of the first pediatrician visit and her
+    follow-up. Put it all in one place, ideally on the fridge.
+  </p>
+  <p>
+    And have the car seat installed long before this day. You'll want to drive home at about
+    half the speed limit anyway.
+  </p>
+
+  <h2>Days one to seven: what to own</h2>
+  <ul>
+    <li><strong>Her recovery.</strong> Whether it was a vaginal birth or a C-section, she's healing. Bring water and food without being asked. Keep her meds on schedule. Handle anything that involves stairs or lifting.</li>
+    <li><strong>Feeding support.</strong> If she's breastfeeding, get the baby, bring the baby, and bring the supplies. If she's pumping, own the pump parts and bottles. Mike did this with Riley, and Abigail still brings it up.</li>
+    <li><strong>The nights.</strong> Make a <a href="/blog/how-to-split-night-shifts-with-a-newborn">night shift plan</a> before the first night, not during it.</li>
+    <li><strong>The house.</strong> Dishes, laundry, trash, dog, groceries. All yours this week.</li>
+    <li><strong>The baby.</strong> Diapers, swaddling, soothing, skin to skin. You learn by doing reps, so do a lot of them.</li>
+  </ul>
+
+  <BlogOffer
+    heading="Do this before the baby comes"
+    body="Mike and Abigail, 36 weeks into baby number two, on everything they set up before the hospital so the first week home is easier."
+    href="/podcast#do-this-before-the-baby-comes"
+    label="Listen to the episode"
+  />
+
+  <h2>Be the gatekeeper</h2>
+  <p>
+    Everybody wants to meet the baby. Not everybody should, at least not this week. Decide your
+    visitor rules together before the birth, then let dad be the one who says them out loud.
+    Abigail's advice was to communicate expectations kindly and early, so nobody is surprised
+    and she doesn't have to be the bad guy. A good rule of thumb: visitors who come should leave
+    with your trash, not a list of things they need from you.
+  </p>
+  <p>
+    If family is the hard part, our post on
+    <a href="/blog/setting-boundaries-with-in-laws-after-baby">setting boundaries with in-laws</a>
+    goes deeper.
+  </p>
+
+  <h2>What to let go</h2>
+  <p>
+    The house will be messy. Thank-you notes can wait. You don't need to post the baby. You
+    don't need to figure out a schedule in week one. A fed baby, a healing mom, and two adults
+    who are still talking to each other is a great first week.
+  </p>
+
+  <h2>Watch her, and watch yourself</h2>
+  <p>
+    The baby blues are common in the first couple of weeks. Low mood or anxiety that lasts
+    longer or gets worse is worth calling her provider about. The same goes for you. Dads can
+    struggle too, and it often looks like irritability or burying yourself in tasks. Read
+    <a href="/blog/postpartum-depression-in-dads">do dads get postpartum depression</a> before
+    you need it. If anything about her recovery or the baby feels off, call. That's what the
+    care team is there for.
+  </p>
+</BlogPostLayout>

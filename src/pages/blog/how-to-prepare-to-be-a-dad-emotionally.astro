@@ -1,0 +1,105 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("how-to-prepare-to-be-a-dad-emotionally");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Mindset"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Get the free Dad Prep Guide"
+  ctaBody="15 things every dad should do before the baby arrives, across five areas: emotional, financial, partnership, advocacy, and identity. Conversation starters included."
+  ctaHref="/guide"
+  ctaLabel="Send me the guide"
+>
+<p>
+    To prepare to be a dad emotionally, start by naming what you're actually afraid of and saying
+    it out loud to your partner or another dad. Then decide what kind of dad you want to be, and
+    turn the biggest unknowns into small, practical steps. You don't have to know everything. You
+    do need somewhere honest to start.
+  </p>
+  <p>
+    Here's what nobody tells you: almost every expecting dad says he's excited, and almost every
+    one is also quietly terrified. Both are true. Here are seven things that helped us.
+  </p>
+
+  <h2>1. Name the fear</h2>
+  <p>
+    Vague fear is the worst kind. Get specific. Is it money? The birth going sideways? Losing
+    yourself? Being like your own dad? Write down the top three. A fear with a name is something
+    you can actually work on. A fear without one just turns into a bad mood.
+  </p>
+
+  <h2>2. Say it out loud to her</h2>
+  <p>
+    A lot of dads hide their worries because she's the one carrying the baby. But when you go
+    quiet, she feels the distance and doesn't know why. Try: "I'm really excited, and I'm also
+    nervous about some stuff. Can I tell you?" That one sentence brings you closer, not further
+    apart. We wrote more about this in
+    <a href="/blog/emotional-side-of-fatherhood">the emotional side of fatherhood</a>.
+  </p>
+
+  <h2>3. Find one dad who's a few steps ahead</h2>
+  <p>
+    Your partner shouldn't be your only outlet. Find one guy who's been through it recently and
+    ask him the real questions. What surprised you? What do you wish you'd done? Most dads are
+    happy to tell you, they're just never asked. That's a big part of why John and Mike started
+    Dudela, and why the free Spit-Up Society exists.
+  </p>
+
+  <h2>4. Decide what kind of dad you want to be</h2>
+  <p>
+    If you don't decide, sleep deprivation will decide for you. Think about the dad you had, the
+    traits you want to keep, and the ones you want to leave behind. Write a few sentences about
+    the dad you want your kid to describe in 20 years. If your own dad wasn't around, read
+    <a href="/blog/how-to-be-a-good-dad-when-you-didnt-have-one">how to be a good dad when you
+    didn't have one</a>.
+  </p>
+
+  <BlogOffer
+    heading="Pregame for fatherhood"
+    body="What should you actually focus on before the baby arrives? John and Mike break it down."
+    href="/podcast#what-should-i-focus-on-right-now-pregame-for-fatherhood-before-baby-arrives"
+    label="Listen to the episode"
+  />
+
+  <h2>5. Shrink the unknowns</h2>
+  <p>
+    A lot of fear is just not knowing what's coming. So learn some of it. Take a birth class
+    together. Read about labor. Practice a swaddle on a stuffed animal. Make a
+    <a href="/blog/how-to-write-a-birth-plan-dad">birth plan</a>. Every practical thing you learn
+    takes a little air out of the fear.
+  </p>
+
+  <h2>6. Get your body ready for broken sleep</h2>
+  <p>
+    Your patience lives in your body. If you're running on bad sleep, junk food, and no
+    exercise before the baby comes, it only gets harder after. Build a couple of simple habits
+    now: a regular bedtime, a short workout you can do at home, less drinking. Future you, at
+    3 AM, will be grateful.
+  </p>
+
+  <h2>7. Know the signs that it's more than nerves</h2>
+  <p>
+    Worry is normal. But about 1 in 10 dads experience depression during the pregnancy or in the
+    first year, and anxiety is common too. If low mood, irritability, or worry lasts most days
+    for two weeks or more, talk to someone. Read
+    <a href="/blog/postpartum-depression-in-dads">do dads get postpartum depression</a> now, while
+    things are calm.
+  </p>
+
+  <h2>Start with one thing</h2>
+  <p>
+    You don't need to do all seven this week. Pick one. Tonight, tell your partner one thing
+    you're nervous about. That's real progress. When you're ready for the whole plan, the free
+    Dad Prep Guide below walks you through the rest.
+  </p>
+</BlogPostLayout>

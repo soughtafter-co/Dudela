@@ -1,0 +1,91 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("how-to-be-a-good-dad-when-you-didnt-have-one");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Identity"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Decide what kind of dad you want to be"
+  ctaBody="The Dudela Prep Kit includes the short exercise we wish we'd done first: deciding who you want to be before sleep deprivation decides for you."
+  ctaHref="/kit"
+  ctaLabel="See the Prep Kit"
+>
+<p>
+    You can absolutely be a good dad without having had one. Start by naming exactly what you
+    want to do differently, find other dads to learn from, and get good at repair: when you slip
+    into old patterns, own it and apologize. Being a good dad isn't inherited. It's decided, and
+    then practiced.
+  </p>
+
+  <h2>Name what you want to change</h2>
+  <p>
+    "I don't want to be like my dad" isn't a plan. Get specific. Was he absent? Angry? Checked
+    out? Hard to please? Write down the two or three things you most want to do differently.
+    Then write what you'll do instead. "I won't yell" becomes "When I'm angry, I'll step out of
+    the room for a minute before I respond."
+  </p>
+
+  <h2>Keep what was good</h2>
+  <p>
+    Even dads who got a lot wrong usually got something right. Maybe he worked hard, or was
+    funny, or showed up to games. In our episode
+    <a href="/podcast#you-are-becoming-your-dad-and-that-is-okay">You Are Becoming Your Dad, and
+    That is Okay</a>, we talked about the traits worth keeping and the ones to leave behind. It's
+    not all or nothing.
+  </p>
+
+  <BlogOffer
+    heading="Becoming the dad you never had"
+    body="John and Mike on breaking the pattern, building something different, and where to look for examples."
+    href="/podcast#becoming-the-dad-you-never-had"
+    label="Listen to the episode"
+  />
+
+  <h2>Find other examples</h2>
+  <p>
+    You don't need one perfect mentor. Find a few dads you respect, at work, at church, in your
+    family, in your friend group, and watch how they handle things. Ask them questions. Most dads
+    have never been asked "how did you figure this out?" and are glad to answer. That's a big part
+    of why we started Dudela.
+  </p>
+
+  <h2>Know your triggers</h2>
+  <p>
+    Old patterns come back when you're tired, stressed, or scared, which describes most of the
+    first year. Your fuse gets short when life gets heavy. Know your warning signs: the tight
+    chest, the sharp tone, wanting to leave. Have a plan for what you do next, and tell your
+    partner about it so she can help.
+  </p>
+
+  <h2>Get good at repair</h2>
+  <p>
+    You will mess up. Every dad does. The difference is what happens next. Saying "I'm sorry I
+    yelled. That wasn't okay. I'm working on it" to your partner or your kid changes everything.
+    A lot of us never heard our dads apologize. Your kid will, and that breaks the cycle more than
+    being perfect ever could.
+  </p>
+
+  <h2>Get help if it's heavy</h2>
+  <p>
+    If your childhood still hurts, or becoming a dad brings up more than you expected, talk to a
+    therapist. That isn't weakness. It's doing the work so your kid doesn't have to. Read
+    <a href="/blog/how-to-prepare-to-be-a-dad-emotionally">how to prepare to be a dad
+    emotionally</a> for where to start.
+  </p>
+
+  <h2>Be the same dad every time</h2>
+  <p>
+    The best thing you can give your family is being the same steady dad every time you walk
+    through the door. Not perfect. Steady. That's something you can decide today.
+  </p>
+</BlogPostLayout>
