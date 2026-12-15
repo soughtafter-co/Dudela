@@ -1,0 +1,146 @@
+[
+ {
+  "slug": "what-to-pack-in-hospital-bag-for-dad",
+  "eyebrow": "Hospital",
+  "cover": "What should a dad pack in the <em>hospital bag?</em>",
+  "icon": "<path d='M22 38h56a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V44a6 6 0 0 1 6-6z'/><path d='M38 38v-8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v8'/><path d='M16 54h68'/><path class='a' d='M44 66h12M50 60v12'/>"
+ },
+ {
+  "slug": "how-to-write-a-birth-plan-dad",
+  "eyebrow": "Birth",
+  "cover": "How to write a <em>birth plan</em> together",
+  "icon": "<rect x='24' y='20' width='52' height='66' rx='5'/><path d='M40 20v-4h20v4'/><rect x='38' y='14' width='24' height='10' rx='3'/><path class='a' d='M36 50l8 8 16-18'/><path d='M36 72h28'/>"
+ },
+ {
+  "slug": "what-does-a-doula-do",
+  "eyebrow": "Birth",
+  "cover": "What does a <em>doula</em> do, and is it worth it?",
+  "icon": "<path class='a' d='M50 46c-4-8-18-8-18 2 0 8 18 18 18 18s18-10 18-18c0-10-14-10-18-2z'/><path d='M14 70c8 0 14 4 20 8h20a5 5 0 0 0 0-10H42'/><path d='M54 78l22-10a5 5 0 0 1 6 8L58 88H30l-16-6'/>"
+ },
+ {
+  "slug": "how-to-split-night-shifts-with-a-newborn",
+  "eyebrow": "Sleep",
+  "cover": "How to split <em>night shifts</em> with a newborn",
+  "icon": "<path d='M62 22a30 30 0 1 0 18 40 24 24 0 0 1-18-40z'/><path class='a' d='M30 24v10M25 29h10M76 28v6M73 31h6'/>"
+ },
+ {
+  "slug": "how-to-plan-paternity-leave",
+  "eyebrow": "Work",
+  "cover": "How to plan <em>paternity leave</em>",
+  "icon": "<rect x='18' y='24' width='64' height='58' rx='6'/><path d='M18 40h64M34 16v14M66 16v14'/><path class='a' d='M36 60l8 8 18-16'/>"
+ },
+ {
+  "slug": "first-week-home-with-a-newborn",
+  "eyebrow": "First Days Home",
+  "cover": "The <em>first week home</em> with a newborn",
+  "icon": "<path d='M16 50L50 22l34 28'/><path d='M24 44v38h52V44'/><path class='a' d='M50 72c-3-6-14-6-14 2 0 6 14 12 14 12'/><path class='a' d='M50 72c3-6 14-6 14 2 0 6-14 12-14 12'/>"
+ },
+ {
+  "slug": "how-to-prepare-to-be-a-dad-emotionally",
+  "eyebrow": "Mindset",
+  "cover": "How to prepare to be a dad <em>emotionally</em>",
+  "icon": "<circle cx='50' cy='50' r='34'/><path class='a' d='M62 38l-8 16-16 8 8-16z'/><path d='M50 16v6M50 78v6M16 50h6M78 50h6'/>"
+ },
+ {
+  "slug": "going-back-to-work-after-baby-dad",
+  "eyebrow": "Work",
+  "cover": "Going <em>back to work</em> after the baby",
+  "icon": "<rect x='16' y='34' width='68' height='46' rx='6'/><path d='M38 34v-8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v8'/><path d='M16 54h68'/><rect class='a' x='44' y='50' width='12' height='8' rx='2'/>"
+ },
+ {
+  "slug": "how-to-be-a-good-dad-when-you-didnt-have-one",
+  "eyebrow": "Identity",
+  "cover": "How to be a good dad when you <em>didn't have one</em>",
+  "icon": "<circle cx='38' cy='24' r='9'/><path d='M24 84V52a14 14 0 0 1 28 0v32'/><circle class='a' cx='68' cy='48' r='7'/><path class='a' d='M58 84V68a10 10 0 0 1 20 0v16'/><path d='M52 60l8 4'/>"
+ },
+ {
+  "slug": "setting-boundaries-with-in-laws-after-baby",
+  "eyebrow": "Family",
+  "cover": "Setting <em>boundaries</em> with in-laws after the baby",
+  "icon": "<path d='M50 14l30 10v22c0 20-14 34-30 40-16-6-30-20-30-40V24z'/><path class='a' d='M50 64c-3-6-14-6-14 2'/><path class='a' d='M50 64c3-6 14-6 14 2M36 66c0 6 14 12 14 12s14-6 14-12'/>"
+ },
+ {
+  "slug": "what-should-a-dad-do-for-the-baby-shower",
+  "eyebrow": "Pregnancy",
+  "cover": "What should a dad do for the <em>baby shower?</em>",
+  "icon": "<rect x='18' y='42' width='64' height='40' rx='4'/><rect x='14' y='30' width='72' height='12' rx='3'/><path d='M50 30v52'/><path class='a' d='M50 30c-6-12-20-12-18-2 2 6 18 2 18 2zM50 30c6-12 20-12 18-2-2 6-18 2-18 2z'/>"
+ },
+ {
+  "slug": "how-to-get-finances-ready-for-a-baby",
+  "eyebrow": "Money",
+  "cover": "Getting your <em>finances</em> ready for a baby",
+  "icon": "<ellipse cx='42' cy='30' rx='22' ry='8'/><path d='M20 30v14c0 4 10 8 22 8s22-4 22-8V30'/><path d='M20 44v14c0 4 10 8 22 8'/><circle class='a' cx='64' cy='64' r='18'/><path class='a' d='M64 56v16M59 60h8a3 3 0 0 1 0 6h-6a3 3 0 0 0 0 6h8'/>"
+ },
+ {
+  "slug": "trying-to-conceive-stress-for-men",
+  "eyebrow": "Trying",
+  "cover": "Trying to conceive: <em>handling the stress</em>",
+  "icon": "<path d='M28 16h44M28 84h44'/><path d='M32 16c0 22 36 22 36 34S32 62 32 84'/><path d='M68 16c0 22-36 22-36 34s36 12 36 34'/><path class='a' d='M40 76c4-6 16-6 20 0z'/>"
+ },
+ {
+  "slug": "how-to-keep-your-marriage-strong-after-a-baby",
+  "eyebrow": "Partnership",
+  "cover": "Keeping your <em>marriage</em> strong after a baby",
+  "icon": "<circle cx='38' cy='56' r='20'/><circle class='a' cx='62' cy='56' r='20'/><path d='M32 26l6-8 6 8'/>"
+ },
+ {
+  "slug": "first-year-with-twins",
+  "eyebrow": "Twins",
+  "cover": "The first year with <em>twins</em>",
+  "icon": "<circle cx='34' cy='50' r='16'/><circle class='a' cx='66' cy='50' r='16'/><path d='M28 48h.1M40 48h.1M60 48h.1M72 48h.1' stroke-width='5'/><path d='M30 56c2 3 6 3 8 0'/><path class='a' d='M62 56c2 3 6 3 8 0'/><path d='M34 34c0-4 4-6 6-4'/><path class='a' d='M66 34c0-4 4-6 6-4'/>"
+ },
+ {
+  "slug": "how-new-dads-can-stay-fit",
+  "eyebrow": "Health",
+  "cover": "How new dads can <em>stay fit</em> with no time",
+  "icon": "<path d='M30 50h40'/><rect x='18' y='34' width='12' height='32' rx='3'/><rect x='70' y='34' width='12' height='32' rx='3'/><path class='a' d='M10 42v16M90 42v16'/>"
+ },
+ {
+  "slug": "postpartum-depression-in-dads",
+  "eyebrow": "Mental Health",
+  "cover": "Do dads get <em>postpartum depression?</em>",
+  "icon": "<circle class='a' cx='64' cy='36' r='12'/><path class='a' d='M64 16v-4M82 20l3-3M86 36h4'/><path d='M30 78h40a14 14 0 0 0 0-28 20 20 0 0 0-38 4 12 12 0 0 0-2 24z'/>"
+ },
+ {
+  "slug": "how-to-support-your-pregnant-wife",
+  "eyebrow": "Partnership",
+  "cover": "How to <em>support</em> your pregnant wife",
+  "icon": "<path d='M50 80S16 60 16 38a16 16 0 0 1 34-6 16 16 0 0 1 34 6c0 22-34 42-34 42z'/><path class='a' d='M34 40a8 8 0 0 1 8-8'/>"
+ },
+ {
+  "slug": "what-should-a-dad-do-during-labor",
+  "eyebrow": "Birth",
+  "cover": "What should a dad do <em>during labor?</em>",
+  "icon": "<circle cx='50' cy='56' r='28'/><path d='M44 16h12M50 16v12M72 32l5-5'/><path class='a' d='M50 56V40M50 56l10 6'/>"
+ },
+ {
+  "slug": "first-time-dad-guide",
+  "eyebrow": "First Time Dad",
+  "cover": "21 things I wish I knew as a <em>first time dad</em>",
+  "icon": "<path d='M28 86V16'/><path d='M28 20h44l-10 14 10 14H28'/><path class='a' d='M20 86h16'/>"
+ },
+ {
+  "slug": "cost-of-a-baby",
+  "eyebrow": "Money",
+  "cover": "How much is a baby <em>actually</em> going to cost?",
+  "icon": "<path d='M26 14h48v72l-8-6-8 6-8-6-8 6-8-6-8 6z'/><path d='M36 30h28M36 42h20'/><path class='a' d='M50 54v18M45 58h8a3 3 0 0 1 0 6h-6a3 3 0 0 0 0 6h8'/>"
+ },
+ {
+  "slug": "emotional-side-of-fatherhood",
+  "eyebrow": "Mindset",
+  "cover": "The <em>emotional side</em> of fatherhood",
+  "icon": "<path d='M18 26a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H44L28 80V66h-2a8 8 0 0 1-8-8z'/><path class='a' d='M50 52c-3-6-12-6-12 1 0 5 12 10 12 10s12-5 12-10c0-7-9-7-12-1z'/>"
+ },
+ {
+  "slug": "sitback-method",
+  "eyebrow": "Sleep",
+  "cover": "The <em>SITBACK</em> method for baby sleep",
+  "icon": "<path d='M18 30v52M82 30v52M18 46h64M18 74h64'/><path d='M32 46v28M44 46v28M56 46v28M68 46v28'/><path class='a' d='M58 14h10l-10 12h10'/>"
+ },
+ {
+  "slug": "power-100-list",
+  "eyebrow": "Mindset",
+  "cover": "The <em>Power 100</em> list",
+  "icon": "<path class='a' d='M18 28l5 5 9-10M18 52l5 5 9-10M18 76l5 5 9-10'/><path d='M44 28h38M44 52h38M44 76h38'/>"
+ }
+]
