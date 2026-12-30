@@ -73,13 +73,34 @@ const PRODUCTS: Record<
   // email the approved sponsor the matching link, e.g.
   // https://thedudelaco.com/api/create-checkout-session?product=sponsor-single
   "sponsor-single": {
-    priceData: { name: "The Dudela Podcast: Single Episode Sponsorship", unitAmountCents: 25000 },
+    priceData: { name: "The Dudela Podcast: One Episode Sponsorship", unitAmountCents: 30000 },
     returnPath: "/partners",
     thankYouPath: "/partners/thank-you",
     mode: "payment",
   },
-  "sponsor-four": {
-    priceData: { name: "The Dudela Podcast: 4-Episode Sponsorship", unitAmountCents: 80000 },
+  // The six-episode package ($1,500) is paid in two halves: one link to start,
+  // the same link again after episode 3.
+  "sponsor-six-half": {
+    priceData: { name: "The Dudela Podcast: 6-Episode Sponsorship (half of $1,500)", unitAmountCents: 75000 },
+    returnPath: "/partners",
+    thankYouPath: "/partners/thank-you",
+    mode: "payment",
+  },
+  "sponsor-video": {
+    priceData: { name: "Dudela: Short Video for Your Ads (90-day ad rights)", unitAmountCents: 20000 },
+    returnPath: "/partners",
+    thankYouPath: "/partners/thank-you",
+    mode: "payment",
+  },
+  "sponsor-newsletter": {
+    priceData: { name: "Dudela Newsletter: Sponsored Feature", unitAmountCents: 7500 },
+    returnPath: "/partners",
+    thankYouPath: "/partners/thank-you",
+    mode: "payment",
+  },
+  // Old prices, only for the brands quoted them by email on Dec 30 2026.
+  "sponsor-single-250": {
+    priceData: { name: "The Dudela Podcast: Single Episode Sponsorship", unitAmountCents: 25000 },
     returnPath: "/partners",
     thankYouPath: "/partners/thank-you",
     mode: "payment",
