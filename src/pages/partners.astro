@@ -1,48 +1,66 @@
 ---
+// /partners: the "work with us" page for brands. Rebuilt Dec 30 2026 (John:
+// easy to use, made for scrolling, us on real phones, built to be found).
+// Order matters: six episodes is the featured offer, then the two small ones.
+// Prices also live in api/create-checkout-session.ts and api/stripe-webhook.ts.
+// The $75 newsletter spot is not sold here until the list is bigger.
+// Numbers: update STATS from Podbean and change the "as of" date with them.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 
-// 2026-09-26: swapped exact per-platform follower counts (small, and not
-// the actual selling point) for the number that matters — lifetime podcast
-// downloads. 22.7K all-time per Podbean dashboard, Dec 11 2026; update as it grows. Channels below
-// are described qualitatively on purpose, not with a stale exact count
-// that needs re-checking every time someone visits this page.
-const channels = [
-  { label: "Podcast", detail: "New episode every other week — real conversations, not scripted content." },
-  { label: "Newsletter", detail: "Every other Tuesday, straight to dads who opted in directly. No purchased list." },
-  { label: "Instagram + TikTok", detail: "Growing weekly. Small list, high engagement — the audience skips generic parenting content on sight." },
+const STATS = {
+  allTime: "22,700",
+  allTimeAsOf: "December 2026",
+  perEpisode: "350",
+  perEpisodeAsOf: "October 2026",
+};
+
+const PACKAGES = [
+  { name: "Own Your Category", price: "$1,500" },
+  { name: "One Episode", price: "$300" },
+  { name: "A Video for Your Ads", price: "$200" },
 ];
 
-// 2026-12-09: sponsor packages agreed by John and Mike. Per-episode price
-// drops with commitment; every package includes exactly one guest interview.
-const packages = [
+const steps = [
+  { h: "You tell us about the product", p: "If we don't already own it, you send us one." },
+  { h: "We use it at home", p: "If we wouldn't tell a buddy to buy it, we'll say so and stop there." },
+  { h: "John or Mike films it", p: "Talking to camera, like a friend would. 30 to 45 seconds, shot vertical." },
+  { h: "You approve it, then you pay", p: "One round of changes is included. Then the finished file is yours to run as an ad for 90 days." },
+];
+
+const faqs = [
   {
-    name: "Single Episode",
-    price: "$250",
-    per: "1 episode",
-    featured: false,
-    includes: ["Guest interview (labeled sponsored)", "60-second ad read in that episode", "1 newsletter mention"],
+    q: "What does it cost to sponsor The Dudela Podcast?",
+    a: "One episode is $300. Six episodes over about three months is $1,500, which is $250 an episode, and you're the only sponsor in your category for the run. A single video for your own ads is $200.",
   },
   {
-    name: "4-Episode Run",
-    price: "$800",
-    per: "$200 per episode",
-    featured: true,
-    includes: ["Guest interview (labeled sponsored)", "Ad reads in 4 consecutive episodes", "2 newsletter mentions"],
+    q: "How many people listen?",
+    a: `The show has ${STATS.allTime} downloads all time (${STATS.allTimeAsOf}). A new episode gets about ${STATS.perEpisode} in its first month (${STATS.perEpisodeAsOf}). It's a small show with a very specific listener: a guy with a baby on the way or a new one at home.`,
   },
   {
-    name: "Presenting Sponsor",
-    price: "$1,500",
-    per: "10 episodes, $150 per episode",
-    featured: false,
-    includes: [
-      "Guest interview (labeled sponsored)",
-      "Ad reads in 10 episodes",
-      "3 newsletter mentions",
-      "1 social post",
-      "Only sponsor in your category for the run",
-    ],
+    q: "Why sponsor a smaller show?",
+    a: "Because you get more than a download count. In the six-episode deal nobody else in your category is on the show, John and Mike read the ad themselves, you get an interview, and you leave with a video you can run as your own ad.",
+  },
+  {
+    q: "What if it doesn't work?",
+    a: "The six-episode deal is paid in two halves: $750 to start and $750 after episode three. If it isn't working, stop there and you don't owe the second half.",
+  },
+  {
+    q: "How will I know if it's working?",
+    a: "You get your own code or link, and we send you a short results report after episode three.",
+  },
+  {
+    q: "What is a UGC video, and is that what this is?",
+    a: "UGC stands for user-generated content. It means a real person made the video instead of an ad agency. Yes, that's what this is: a real dad using your product, made for you to run as your own ad.",
+  },
+  {
+    q: "Will you make a video about a product you haven't used?",
+    a: "No. Send us one and we'll use it first. In the six-episode deal, if your product can't be shown on camera, we'll cut the video from your guest interview.",
+  },
+  {
+    q: "Do you label sponsored content?",
+    a: "Every time. Sponsored episodes, interviews and newsletter features are all marked as sponsored.",
   },
 ];
 
@@ -52,219 +70,259 @@ const foundOptions = [
   "TikTok",
   "Newsletter",
   "Google search",
+  "You emailed me",
   "Referred by someone",
   "Podcast guest booking site or publicist",
   "Other",
 ];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      name: "Dudela sponsorship and creator videos",
+      serviceType: "Podcast sponsorship and UGC video production",
+      provider: { "@id": "https://thedudelaco.com/#org" },
+      url: "https://thedudelaco.com/partners",
+      audience: { "@type": "BusinessAudience", name: "Baby, family and dad brands" },
+      offers: [
+        { "@type": "Offer", name: "Six-episode podcast sponsorship", price: "1500", priceCurrency: "USD" },
+        { "@type": "Offer", name: "One-episode podcast sponsorship", price: "300", priceCurrency: "USD" },
+        { "@type": "Offer", name: "UGC video of a real dad using your product", price: "200", priceCurrency: "USD" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
 ---
 <BaseLayout
-  title="Be on the Show or Sponsor Dudela"
-  description="Pitch yourself as a guest on The Dudela Podcast, or sponsor an episode. Podcast and newsletter placements for brands that actually fit expecting and new dads."
+  title="Sponsor a Podcast for New Dads, or Get a Dad UGC Video | Dudela"
+  description="Reach expecting and first-time dads. Sponsor The Dudela Podcast from $300 an episode, or get a $200 video of a real dad using your product to run as your own ad."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <Nav />
 
   <section class="hero section-dark">
-    <div class="container">
-      <p class="eyebrow">Be on the Show &middot; Sponsor Dudela</p>
-      <h1>Reach dads at the exact moment they're paying attention.</h1>
-      <p class="hero-sub">
-        Dudela is a fatherhood preparation brand for expecting and first-time dads. Have a story
-        dads need to hear, or a product that belongs in that conversation? Start here.
-      </p>
-      <div class="hero-ctas">
-        <a href="#inquiry" class="btn btn-primary">Pitch yourself as a guest</a>
-        <a href="#packages" class="btn btn-ghost">See sponsor packages</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="who section-light">
-    <div class="container who-grid">
-      <div>
-        <p class="eyebrow">Who We Serve</p>
-        <h2>Thousands of dads, at the exact moment they're paying attention.</h2>
-        <p class="body-text">
-          Dudela reaches expecting and first-time dads through a free prep guide, a paid Prep
-          Kit, 1-hour Game Plan Calls, a free members community, and 1:1 coaching, plus a podcast with over
-          <strong>22,000+ lifetime downloads</strong> and social content that all point back to
-          the same thing: practical help for guys who want to show up steady for their families.
-          The audience skips past generic parenting content because it's built by two dads who've
-          actually been through it, not a brand voice.
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">For brands &middot; Work with Dudela</p>
+        <h1>Get your brand in front of <em>new&nbsp;dads.</em></h1>
+        <p class="hero-sub">
+          Sponsor our podcast for expecting and first-time dads. Or get a video of a real dad using
+          your product, made for your ads.
         </p>
+        <div class="hero-ctas">
+          <a href="#offers" class="btn btn-primary">See prices</a>
+          <a href="#inquiry" class="guest-link" data-type="guest">Or be a guest on the show</a>
+        </div>
       </div>
-      <div class="channel-list">
-        {channels.map((c) => (
-          <div class="channel-item">
-            <span class="channel-label">{c.label}</span>
-            <span class="channel-detail">{c.detail}</span>
+      <div class="hero-phones">
+        <figure class="phone phone-back">
+          <div class="screen">
+            <img src="/images/partners/john-to-camera.webp" alt="John talking to camera in a vertical video, laid out as a social ad" width="720" height="1280" />
+            <div class="ad-top" aria-hidden="true"><span class="ad-dot"></span><span><b>Your brand</b><i>Sponsored</i></span></div>
+            <div class="ad-cta" aria-hidden="true"><span>Shop now</span><span>&rsaquo;</span></div>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="founders section-dark">
-    <div class="container founders-grid">
-      <div class="founder-card">
-        <img src="/images/founder-john.jpg" alt="John Mulhern" class="founder-photo" />
-        <h3>John Mulhern</h3>
-        <p>
-          Co-founder. His wife Viv had a high-risk twin pregnancy and a month in the NICU after
-          their daughters were born at 34 weeks. That's the credibility Dudela is built on, not a
-          marketing angle.
-        </p>
-      </div>
-      <div class="founder-card">
-        <img src="/images/founder-mike.jpg" alt="Mike Colander" class="founder-photo" />
-        <h3>Mike Colander</h3>
-        <p>
-          Co-founder. His wife Abigail's fully mapped-out birth plan changed in ninety seconds
-          with an emergency C-section. He runs production and most of the on-camera content.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="opportunities section-light" id="packages">
-    <div class="container">
-      <p class="eyebrow">Sponsor Packages</p>
-      <h2>Start with one episode. Stay if it works.</h2>
-      <div class="opportunities-grid">
-        {packages.map((p) => (
-          <div class={`opportunity-card${p.featured ? " featured" : ""}`}>
-            <p class="package-name">{p.name}</p>
-            <p class="package-price">{p.price}</p>
-            <p class="package-per">{p.per}</p>
-            <ul class="package-list">
-              {p.includes.map((item) => <li>{item}</li>)}
-            </ul>
-            <a href="#inquiry" class="btn btn-primary package-cta" data-package={p.name}>Choose this</a>
+          <figcaption>Example: a video as your ad</figcaption>
+        </figure>
+        <figure class="phone phone-front">
+          <div class="screen">
+            <video data-loop src="/videos/partners-podcast-clip.mp4" poster="/images/partners/podcast-clip-poster.jpg" muted loop playsinline preload="none" width="480" height="854" aria-label="Silent clip of John and Mike recording The Dudela Podcast"></video>
           </div>
-        ))}
+          <figcaption>The podcast</figcaption>
+        </figure>
       </div>
-      <p class="body-text package-note">
-        Every sponsored episode is clearly labeled as sponsored. A sponsor gets one guest interview
-        per package; longer packages add ad reads, not more interviews.
-      </p>
     </div>
   </section>
 
-  <section class="guest section-light">
+  <section class="stats" aria-label="The show in numbers">
+    <div class="container stats-row">
+      <div><b>{STATS.allTime}</b><span>podcast downloads all time</span></div>
+      <div><b>Every 2 weeks</b><span>a new episode, on Tuesdays</span></div>
+      <div><b>Made for new dads</b><span>and guys with a baby on the way</span></div>
+    </div>
+  </section>
+
+  <section class="offers section-light" id="offers">
     <div class="container">
-      <p class="eyebrow">Be a Guest</p>
-      <h2>Have a story dads need to hear?</h2>
-      <p class="body-text">
-        Guest spots are free and earned. We look for dads with real stories and experts who can
-        help expecting and new dads show up steady: mental health, partnership, money, sleep, the
-        first weeks home. Tell us who you are and what you'd talk about in the form below.
-      </p>
+      <p class="eyebrow">Three ways to work with us</p>
+      <h2>Own your category, or start small.</h2>
+
+      <article class="featured">
+        <div class="featured-main">
+          <p class="tag">Best deal</p>
+          <h3>Own Your Category</h3>
+          <p class="price"><b>$1,500</b><span>6 episodes over about 3 months</span></p>
+          <p class="lede">For the whole run, you're the only brand of your kind on the show.</p>
+          <a href="#inquiry" class="btn btn-primary" data-package="Own Your Category">Check if my category is open</a>
+          <p class="small">$750 to start, $750 after episode 3. Not working? Stop there and skip the second half.</p>
+        </div>
+        <ul class="checks">
+          <li><b>All 6 episodes.</b> John and Mike read your ad in each one.</li>
+          <li><b>One interview.</b> Come on the show and tell your story.</li>
+          <li><b>One video for your ads.</b> A real dad using your product. Run it for 90 days.</li>
+          <li><b>Proof.</b> Your own code or link, and a results report after episode 3.</li>
+          <li><b>Free extra.</b> A feature in 3 of our newsletters.</li>
+          <li class="math">Six single episodes and a video would be $2,000. <b>You save $500.</b></li>
+        </ul>
+      </article>
+
+      <div class="small-offers">
+        <article class="card">
+          <h3>One Episode</h3>
+          <p class="price"><b>$300</b><span>try the podcast</span></p>
+          <ul class="checks">
+            <li>A 60-second ad, read by John and Mike</li>
+            <li>A guest interview in the same episode</li>
+            <li>One newsletter mention</li>
+          </ul>
+          <a href="#inquiry" class="btn btn-dark" data-package="One Episode">Sponsor one episode</a>
+        </article>
+        <article class="card">
+          <h3>A Video for Your Ads</h3>
+          <p class="price"><b>$200</b><span>you may know it as UGC</span></p>
+          <ul class="checks">
+            <li>A real dad using your product, 30 to 45 seconds</li>
+            <li>Yours to run as your own ad for 90 days</li>
+            <li>You approve it before you pay</li>
+          </ul>
+          <a href="#inquiry" class="btn btn-dark" data-package="A Video for Your Ads">Get a video</a>
+          <a href="#video" class="more">How it works &darr;</a>
+        </article>
+      </div>
+      <p class="small note">Everything sponsored is clearly labeled as sponsored. In the six-episode deal, we make your video after the second payment.</p>
     </div>
   </section>
 
-  <section class="fit section-dark">
-    <div class="container fit-grid">
+  <section class="video section-dark" id="video">
+    <div class="container video-grid">
+      <figure class="phone phone-solo">
+        <div class="screen" data-player>
+          <video src="/videos/babysense-intro.mp4" poster="/images/partners/john-to-camera.webp" playsinline preload="none" width="720" height="1280" aria-label="John's 47-second video for BabySense families"></video>
+          <button type="button" class="play" aria-label="Play John's 47-second video, with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg></button>
+        </div>
+        <figcaption>John's hello to BabySense families. We're a BabySense affiliate, and it's the monitor in his house. Tap to play, 47 sec.</figcaption>
+      </figure>
       <div>
-        <p class="eyebrow">What Makes a Good Fit</p>
-        <h2>We turn down more than we take.</h2>
-        <p class="body-text">
-          We say yes to products and services that actually help expecting and new dads, brands
-          we'd recommend even without a partnership attached, and people who want a real
-          conversation instead of a script. Any paid placement is disclosed clearly to the audience,
-          every time. We say no to anything generic, anything that asks us to
-          fake enthusiasm, and anything aimed at parents broadly instead of the dads specifically.
+        <p class="eyebrow">The $200 video</p>
+        <h2>We make it. You run it as <em>your</em> ad.</h2>
+        <p class="body">
+          It's a short video of a real dad using your product. It isn't a post on our page. You get
+          the finished file and put it in your own Instagram, Facebook or TikTok ads.
         </p>
+        <ol class="steps">
+          {steps.map((s) => <li><b>{s.h}</b><span>{s.p}</span></li>)}
+        </ol>
+        <p class="source">
+          Why a real dad? In a 2026 survey of 1,000 U.S. parents, 70% said they prefer creator content
+          that feels natural over polished production.
+          <a href="https://www.moonbug.com/news/we-talk-about-mom-guilt-but-dads-may-be-feeling-it-even-more-new-research-suggests" target="_blank" rel="noopener">Moonbug</a>
+        </p>
+        <a href="#inquiry" class="btn btn-primary" data-package="A Video for Your Ads">Get a video, $200</a>
       </div>
+    </div>
+  </section>
+
+  <section class="about section-light">
+    <div class="container about-grid">
+      <img src="/images/partners/john-and-mike-studio.webp" alt="John and Mike sitting in the studio where they record The Dudela Podcast" width="1080" height="1130" loading="lazy" />
       <div>
-        <p class="eyebrow">Work You Can Look At</p>
-        <p class="body-text">
-          We don't have past sponsor placements to point to yet, this page exists because we're
-          opening that up. What we can show you is the real thing: the
-          <a href="/podcast">podcast</a>, the <a href="/guide">free guide</a>, and the accounts
-          linked in the footer below. Judge the fit off of that, not a pitch deck.
+        <p class="eyebrow">Who you'd be working with</p>
+        <h2>Two dads. No sales team.</h2>
+        <p class="body">
+          John's twins came at 34 weeks and spent a month in the NICU. Mike and Abigail's birth plan
+          turned into an emergency C-section in about ninety seconds. We started Dudela because nobody
+          had handed us a plan.
         </p>
+        <p class="body">
+          Now dads listen while they figure out car seats, night shifts and what to pack for the
+          hospital. That's when a good product actually helps.
+        </p>
+        <div class="fit">
+          <p><b>We say yes to</b> things we'd tell a buddy to buy, even if nobody paid us.</p>
+          <p><b>We say no to</b> scripts we don't believe and products we won't use.</p>
+        </div>
+        <a href="/podcast" class="more">Listen to the show first &rarr;</a>
       </div>
+    </div>
+  </section>
+
+  <section class="faq section-sage" id="faq">
+    <div class="container faq-inner">
+      <h2>What brands ask us</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
     </div>
   </section>
 
   <section class="inquiry section-light" id="inquiry">
     <div class="container inquiry-inner">
-      <p class="eyebrow">Get In Touch</p>
-      <h2>Tell us what you have in mind.</h2>
-      <p class="body-text inquiry-sub">
-        This goes straight to John and Mike, not a shared inbox. We read every one and reply
-        personally, usually within a couple of days.
+      <h2 id="inquiry-title">Tell us about your brand.</h2>
+      <p class="body inquiry-sub">
+        This goes straight to John and Mike. We read every one and usually reply within a couple of days.
       </p>
 
       <form class="inquiry-form" id="partner-form">
         <input type="hidden" name="source" value="/partners" />
-        <label class="form-full">
-          I'm reaching out about
-          <select name="inquiryType" id="inquiry-type" required>
-            <option value="guest">Being a guest on the podcast</option>
-            <option value="sponsor">Sponsoring the podcast</option>
-            <option value="other">Something else (partnership, press, collab)</option>
-          </select>
-        </label>
-        <div class="form-row">
-          <label>
-            Name
-            <input type="text" name="name" required />
-          </label>
-          <label>
-            Email
-            <input type="email" name="email" required />
-          </label>
-        </div>
-        <div class="form-row">
-          <label>
-            Company or organization <span class="optional">(optional)</span>
-            <input type="text" name="company" />
-          </label>
-          <label>
-            Website or social link
-            <input type="text" name="website" placeholder="yoursite.com or @handle" />
-          </label>
-        </div>
-        <label class="form-full" id="package-field" style="display:none;">
-          Package
+        <fieldset class="types">
+          <legend>I'm here to</legend>
+          <label><input type="radio" name="inquiryType" value="sponsor" checked /><span>Work with you as a brand</span></label>
+          <label><input type="radio" name="inquiryType" value="guest" /><span>Be a guest</span></label>
+          <label><input type="radio" name="inquiryType" value="other" /><span>Something else</span></label>
+        </fieldset>
+        <p class="guest-note" id="guest-note" hidden>
+          Guest spots are free and earned. We look for dads with real stories, and experts who can help
+          new dads with things like mental health, money, sleep and the first weeks home.
+        </p>
+        <label id="package-field">
+          What are you interested in?
           <select name="package">
             <option value="Not sure yet">Not sure yet</option>
-            {packages.map((p) => <option value={p.name}>{p.name} ({p.price})</option>)}
+            {PACKAGES.map((p) => <option value={p.name}>{p.name} ({p.price})</option>)}
           </select>
         </label>
-        <label class="form-full">
-          <span id="topic-label">What would you talk about on the show?</span>
-          <textarea name="placement" rows="4" required placeholder="Your story, your expertise, or your product. A few sentences is plenty."></textarea>
+        <div class="form-row">
+          <label>Name<input type="text" name="name" autocomplete="name" required /></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+        </div>
+        <div class="form-row">
+          <label>Company <span class="optional">(optional)</span><input type="text" name="company" autocomplete="organization" /></label>
+          <label>Website or social link <span class="optional">(optional)</span><input type="text" name="website" placeholder="yoursite.com or @handle" /></label>
+        </div>
+        <label>
+          <span id="topic-label">What's your product, and why does it fit new dads?</span>
+          <textarea name="placement" rows="4" required placeholder="A few sentences is plenty."></textarea>
         </label>
         <div class="form-row">
           <label>
-            How did you find Dudela?
+            How did you find us?
             <select name="howFound" required>
               <option value="" disabled selected>Choose one</option>
               {foundOptions.map((o) => <option value={o}>{o}</option>)}
             </select>
           </label>
-          <label>
-            Timing <span class="optional">(optional)</span>
-            <input type="text" name="timing" placeholder="e.g. flexible, or a launch date" />
-          </label>
+          <label>Timing <span class="optional">(optional)</span><input type="text" name="timing" placeholder="Flexible, or a launch date" /></label>
         </div>
-        <label class="form-full">
-          Anything else? <span class="optional">(optional)</span>
-          <input type="text" name="foundDetail" placeholder="Who referred you, past podcast appearances, etc." />
-        </label>
-        <button type="submit" class="btn btn-primary inquiry-submit">Send</button>
-        <p id="partner-form-status" class="form-status"></p>
+        <button type="submit" class="btn btn-primary inquiry-submit">Send it to John and Mike</button>
+        <p id="partner-form-status" class="form-status" role="status"></p>
       </form>
 
       <div id="partner-form-confirm" class="inquiry-confirm" style="display:none;">
         <p class="confirm-headline">Got it.</p>
-        <p class="body-text">
-          John or Mike will personally read this and reply within a couple of days.
-        </p>
+        <p class="body">John or Mike will read this and reply within a couple of days.</p>
       </div>
     </div>
   </section>
+
+  <div class="sticky" id="sticky-cta"><a href="#offers" class="btn btn-primary">See prices</a><a href="#inquiry" class="btn btn-dark">Get in touch</a></div>
 
   <Footer />
 </BaseLayout>
@@ -273,31 +331,61 @@ const foundOptions = [
   const form = document.getElementById("partner-form") as HTMLFormElement | null;
   const status = document.getElementById("partner-form-status") as HTMLParagraphElement | null;
   const confirm = document.getElementById("partner-form-confirm") as HTMLDivElement | null;
-  const typeSelect = document.getElementById("inquiry-type") as HTMLSelectElement | null;
   const packageField = document.getElementById("package-field") as HTMLElement | null;
+  const guestNote = document.getElementById("guest-note") as HTMLElement | null;
   const topicLabel = document.getElementById("topic-label") as HTMLElement | null;
-  const topicCopy: Record<string, string> = {
-    guest: "What would you talk about on the show?",
-    sponsor: "What's your product, and why does it fit expecting and new dads?",
-    other: "What did you have in mind?",
+  const title = document.getElementById("inquiry-title") as HTMLElement | null;
+  const copy: Record<string, [string, string]> = {
+    guest: ["What would you talk about on the show?", "Tell us your story."],
+    sponsor: ["What's your product, and why does it fit new dads?", "Tell us about your brand."],
+    other: ["What did you have in mind?", "Tell us what you have in mind."],
   };
-  const syncType = () => {
-    const t = typeSelect?.value || "guest";
-    if (packageField) packageField.style.display = t === "sponsor" ? "flex" : "none";
-    if (topicLabel) topicLabel.textContent = topicCopy[t] || topicCopy.other;
+  const radios = form ? [...form.querySelectorAll<HTMLInputElement>('input[name="inquiryType"]')] : [];
+  const setType = (t: string) => {
+    radios.forEach((r) => (r.checked = r.value === t));
+    if (packageField) packageField.style.display = t === "sponsor" ? "" : "none";
+    if (guestNote) guestNote.hidden = t !== "guest";
+    if (topicLabel) topicLabel.textContent = copy[t][0];
+    if (title) title.textContent = copy[t][1];
   };
-  typeSelect?.addEventListener("change", syncType);
-  // "Choose this" on a package card preselects the sponsor path and that package.
-  document.querySelectorAll<HTMLAnchorElement>("a[data-package]").forEach((a) => {
+  radios.forEach((r) => r.addEventListener("change", () => setType(r.value)));
+  // Offer buttons open the form with that offer picked.
+  document.querySelectorAll<HTMLAnchorElement>("a[data-package], a[data-type]").forEach((a) => {
     a.addEventListener("click", () => {
-      if (typeSelect) typeSelect.value = "sponsor";
+      setType(a.dataset.type || "sponsor");
       const pkg = form?.querySelector('select[name="package"]') as HTMLSelectElement | null;
-      if (pkg) pkg.value = a.dataset.package || "Not sure yet";
-      syncType();
+      if (pkg && a.dataset.package) pkg.value = a.dataset.package;
     });
   });
-  if (location.hash === "#sponsor" && typeSelect) typeSelect.value = "sponsor";
-  syncType();
+  if (location.hash === "#guest") {
+    setType("guest");
+    document.getElementById("inquiry")?.scrollIntoView();
+  }
+
+  // Silent podcast loop: plays only while on screen, never for reduced motion.
+  const loop = document.querySelector<HTMLVideoElement>("video[data-loop]");
+  if (loop && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    new IntersectionObserver(([e]) => (e.isIntersecting ? loop.play().catch(() => {}) : loop.pause()), { threshold: 0.25 }).observe(loop);
+  }
+  document.querySelectorAll<HTMLElement>("[data-player]").forEach((box) => {
+    const video = box.querySelector("video")!;
+    box.querySelector("button")!.addEventListener("click", () => {
+      box.classList.add("playing");
+      video.controls = true;
+      video.play().catch(() => box.classList.remove("playing"));
+    });
+  });
+
+  // Phone-only bar: shows after the hero, hides over the offers and the form.
+  const sticky = document.getElementById("sticky-cta");
+  const hideOver = [".hero", ".offers", ".inquiry", "footer"].map((q) => document.querySelector(q)).filter(Boolean) as Element[];
+  const seen = new Set<Element>();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+    sticky?.classList.toggle("show", seen.size === 0);
+  });
+  hideOver.forEach((el) => io.observe(el));
+
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = form.querySelector("button[type=submit]") as HTMLButtonElement;
@@ -322,277 +410,154 @@ const foundOptions = [
 </script>
 
 <style>
-  .page-hero,
-  .hero {
-    padding: 9rem 0 3.5rem;
-  }
-  .hero h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4.5vw, 3.2rem);
-    max-width: 20ch;
-    margin: 0.5rem 0 1rem;
-  }
-  .hero-sub {
-    color: var(--text-on-dark-muted);
-    max-width: 52ch;
-  }
-  .who {
-    padding: var(--space-6) 0;
-  }
-  .who-grid {
-    display: grid;
-    gap: 2rem;
-  }
-  .who h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    margin: 0.5rem 0 1rem;
-    max-width: 28ch;
-  }
-  .body-text {
-    color: var(--text-on-light-muted);
-    max-width: 60ch;
-  }
-  .founders .body-text,
-  .fit .body-text {
-    color: var(--text-on-dark-muted);
-  }
-  .channel-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-  }
-  .channel-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 1.1rem 1.25rem;
-    border: 1px solid var(--border-light);
-    border-left: 3px solid var(--rust-600);
-    border-radius: var(--radius-md);
-  }
-  .channel-label {
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    color: var(--rust-600);
-  }
-  .channel-detail {
-    font-size: 0.9rem;
-    color: var(--text-on-light-muted);
-    line-height: 1.5;
-  }
-  .founders {
-    padding: var(--space-6) 0;
-  }
-  .founders-grid {
-    display: grid;
-    gap: 2rem;
-  }
-  .founder-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-  .founder-photo {
-    width: 100%;
-    max-width: 220px;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--radius-md);
-  }
-  .founder-card h3 {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    margin: 0;
-    color: var(--cream-100);
-  }
-  .opportunities {
-    padding: var(--space-6) 0;
-  }
-  .opportunities h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    max-width: 32ch;
-    margin: 0.5rem 0 2rem;
-  }
-  .opportunities-grid {
-    display: grid;
-    gap: 1.5rem;
-  }
-  .opportunity-card {
-    padding: 1.5rem;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-md);
-  }
-  .opportunity-card h3 {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    margin: 0 0 0.5rem;
-  }
-  .opportunity-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .opportunity-card.featured {
-    border: 2px solid var(--rust-600);
-  }
-  .package-name {
-    font-family: var(--font-label);
-    font-size: 0.85rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--rust-600);
-    margin: 0;
-  }
-  .package-price {
-    font-family: var(--font-display);
-    font-size: 2.4rem;
-    line-height: 1;
-    margin: 0;
-  }
-  .package-per {
-    color: var(--text-on-light-muted);
-    font-size: 0.9rem;
-    margin: 0;
-  }
-  .package-list {
-    margin: 0.75rem 0 1.25rem;
-    padding-left: 1.1rem;
-    color: var(--text-on-light-muted);
-    line-height: 1.6;
-    flex: 1;
-  }
-  .package-cta {
-    align-self: flex-start;
-  }
-  .package-note {
-    margin-top: 1.5rem;
-  }
-  .hero-ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-  }
-  .guest {
-    padding: 0 0 var(--space-6);
-  }
-  .guest h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    margin: 0.5rem 0 1rem;
-  }
-  .inquiry-form select {
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-light);
-    background: var(--white);
-    color: var(--text-on-light);
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-  }
-  .fit {
-    padding: var(--space-6) 0;
-  }
-  .fit h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    margin: 0.5rem 0 1rem;
-  }
-  .fit-grid {
-    display: grid;
-    gap: 2.5rem;
-  }
-  .fit a {
-    color: var(--amber-500);
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .inquiry {
-    padding: var(--space-6) 0 var(--space-7);
-  }
-  .inquiry-inner {
-    max-width: 640px;
-  }
-  .inquiry h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    margin: 0.5rem 0 1rem;
-  }
-  .inquiry-sub {
-    margin-bottom: 2rem;
-  }
-  .inquiry-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-  }
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.1rem;
-  }
-  @media (min-width: 640px) {
-    .form-row {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .inquiry-form label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    font-family: var(--font-label);
-    font-size: 0.85rem;
-    color: var(--text-on-light-muted);
-  }
-  .optional {
-    opacity: 0.6;
-    font-weight: 400;
-  }
-  .inquiry-form input,
-  .inquiry-form textarea {
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-light);
-    background: var(--white);
-    color: var(--text-on-light);
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    resize: vertical;
-  }
-  .inquiry-submit {
-    align-self: flex-start;
-    margin-top: 0.5rem;
-  }
-  .form-status {
-    color: var(--text-on-light-muted);
-    font-size: 0.9rem;
-    min-height: 1.2em;
-  }
-  .inquiry-confirm {
-    margin-top: 1rem;
-  }
-  .confirm-headline {
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    color: var(--rust-600);
-    margin: 0 0 0.75rem;
-  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; }
+  h1 em, h2 em { color: var(--amber-500); }
+  h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin: 0.4rem 0 1.25rem; max-width: 18ch; }
+  .offers, .video, .about, .faq, .inquiry { padding: clamp(4rem, 9vw, 7rem) 0; }
+  section[id] { scroll-margin-top: 4.5rem; }
+  .body { color: var(--text-on-light-muted); max-width: 54ch; margin: 0 0 1rem; }
+  .section-dark .body { color: var(--text-on-dark-muted); }
+  .btn { justify-content: center; min-height: 48px; }
+  .btn-dark { background: var(--forest-800); color: var(--cream-100); }
+  .btn-dark:hover { background: var(--forest-600); transform: translateY(-1px); }
+  .more { display: inline-block; font-weight: 600; padding: 0.6rem 0; text-decoration: underline; text-decoration-color: var(--amber-500); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .small { font-size: 0.88rem; line-height: 1.5; }
 
-  @media (min-width: 900px) {
-    .who-grid {
-      grid-template-columns: 1.2fr 1fr;
-      align-items: start;
-    }
-    .founders-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .opportunities-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .fit-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  /* Hero */
+  .hero { padding: 6.25rem 0 3rem; overflow: hidden; }
+  .hero-grid { display: grid; gap: 1.75rem; align-items: center; }
+  .hero h1 { font-size: clamp(2.9rem, 8vw, 5rem); line-height: 1; margin: 0.4rem 0 1rem; max-width: 12ch; }
+  .hero-sub { color: var(--text-on-dark-muted); font-size: 1.1rem; max-width: 44ch; margin: 0; }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
+  .guest-link { padding: 0.75rem 0; font-size: 0.95rem; text-underline-offset: 4px; color: var(--text-on-dark-muted); }
+  .hero-phones { display: flex; justify-content: center; }
+
+  /* Phones */
+  .phone { margin: 0; width: 210px; flex-shrink: 0; }
+  .screen { position: relative; aspect-ratio: 9 / 17.5; border-radius: 2.1rem; overflow: hidden; border: 7px solid #0a0c08; background: #0a0c08; box-shadow: 0 0 0 1.5px #4b5444, 0 30px 60px -20px rgba(0, 0, 0, 0.65); }
+  .screen::before { content: ""; position: absolute; z-index: 3; top: 8px; left: 50%; width: 30%; height: 16px; border-radius: 99px; background: #0a0c08; transform: translateX(-50%); pointer-events: none; }
+  .screen img, .screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .screen video[data-loop] { object-position: 100% 50%; }
+  .phone figcaption { text-align: center; font-size: 0.82rem; line-height: 1.45; margin-top: 0.9rem; color: var(--text-on-dark-muted); }
+  .phone-back { margin-right: -3rem; margin-top: 2.5rem; transform: rotate(-4deg); }
+  .phone-back figcaption { padding-right: 3rem; }
+  .phone-front { position: relative; z-index: 2; transform: rotate(3deg); }
+  .phone-solo { width: min(280px, 76vw); margin: 0 auto; }
+  .ad-top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 0.5rem; padding: 2.1rem 0.8rem 1.4rem; background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.45) 65%, transparent); color: #fff; font-size: 0.78rem; line-height: 1.2; }
+  .ad-top b, .ad-top i { display: block; font-style: normal; }
+  .ad-top i { opacity: 0.85; font-size: 0.7rem; }
+  .ad-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--amber-500); border: 2px solid #fff; }
+  .ad-cta { position: absolute; z-index: 2; left: 0.7rem; right: 0.7rem; bottom: 1.4rem; display: flex; justify-content: space-between; padding: 0.55rem 0.8rem; border-radius: 0.6rem; background: #fff; color: #14150f; font-size: 0.82rem; font-weight: 600; }
+  .play { position: absolute; z-index: 2; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; border: 0; background: var(--amber-500); cursor: pointer; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+  .play svg { width: 34px; fill: var(--black); }
+  .playing .play { display: none; }
+
+  /* Stats */
+  .stats { background: var(--amber-500); color: var(--black); }
+  .stats-row { display: grid; gap: 0; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .stats-row div { padding: 1rem 0; border-bottom: 1px solid rgba(20, 21, 15, 0.22); }
+  .stats-row div:last-child { border: 0; }
+  .stats-row b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 2.1rem; line-height: 1.1; }
+  .stats-row span { font-size: 0.95rem; }
+
+  /* Offers */
+  .featured { background: var(--forest-800); color: var(--cream-100); border-radius: 20px; padding: clamp(1.5rem, 4vw, 3rem); display: grid; gap: 2rem; }
+  .featured h3 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0.75rem 0 0.75rem; }
+  .featured .small { color: var(--text-on-dark-muted); margin: 1rem 0 0; max-width: 38ch; }
+  .tag { display: inline-block; margin: 0; padding: 0.3rem 0.8rem; border-radius: 99px; background: var(--amber-500); color: var(--black); font-size: 0.82rem; font-weight: 600; }
+  .lede { font-size: 1.1rem; margin: 0 0 1.5rem; max-width: 30ch; }
+  .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.75rem; margin: 0 0 1.1rem; }
+  .price b { font-family: var(--font-display); font-weight: 400; font-size: 3.4rem; line-height: 1; }
+  .price span { opacity: 0.8; }
+  .checks { list-style: none; margin: 0; padding: 0; }
+  .checks li { position: relative; padding: 0.7rem 0 0.7rem 2rem; line-height: 1.45; }
+  .checks li::before { content: ""; position: absolute; left: 0.25rem; top: 1rem; width: 0.95rem; height: 0.5rem; border-left: 2.5px solid var(--amber-500); border-bottom: 2.5px solid var(--amber-500); transform: rotate(-45deg); }
+  .featured .checks li { border-bottom: 1px solid var(--forest-600); }
+  .featured .checks li.math { border: 0; padding: 1.1rem 0 0; }
+  .checks li.math::before { content: none; }
+  .math b { color: var(--amber-500); }
+  .small-offers { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+  .card { background: var(--white); border: 1px solid var(--border-light); border-radius: 20px; padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; }
+  .card h3 { font-size: 2rem; margin: 0 0 0.75rem; }
+  .card .checks { flex: 1; margin-bottom: 1.5rem; }
+  .card .more { text-align: center; margin-top: 0.4rem; }
+  .note { color: var(--text-on-light-muted); margin: 1.5rem 0 0; }
+
+  /* Video */
+  .video-grid { display: grid; gap: 3rem; align-items: center; }
+  .steps { list-style: none; counter-reset: s; margin: 2rem 0; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 1.5rem 3.4rem; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--forest-600); font-weight: 600; }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 1.1rem; top: 2.5rem; bottom: 0.3rem; width: 1px; background: var(--forest-500); }
+  .steps b { display: block; font-size: 1.1rem; }
+  .steps span { color: var(--text-on-dark-muted); }
+  .source { font-size: 0.9rem; color: var(--text-on-dark-muted); max-width: 54ch; margin: 0 0 1.75rem; }
+
+  /* About */
+  .about-grid { display: grid; gap: 2.5rem; align-items: center; }
+  .about img { width: 100%; height: auto; border-radius: 20px; }
+  .fit { margin: 1.5rem 0 0.75rem; }
+  .fit p { margin: 0; padding: 1rem 0; border-top: 1px solid var(--border-light); max-width: 54ch; }
+
+  /* FAQ */
+  .faq-inner { max-width: 820px; }
+  .faq details { border-top: 1px solid var(--sage-300); }
+  .faq details:last-child { border-bottom: 1px solid var(--sage-300); }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 0; font-weight: 600; font-size: 1.08rem; line-height: 1.35; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 1.6rem; line-height: 1; color: var(--rust-600); font-weight: 400; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { margin: 0; padding: 0 2rem 1.4rem 0; max-width: 62ch; }
+
+  /* Form */
+  .inquiry-inner { max-width: 720px; }
+  .inquiry-sub { margin-bottom: 1.75rem; }
+  .inquiry-form { display: flex; flex-direction: column; gap: 1.1rem; }
+  .form-row { display: grid; gap: 1.1rem; }
+  .inquiry-form > label, .form-row label { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.95rem; font-weight: 500; }
+  .form-row label { justify-content: flex-end; }
+  .form-row label:has(.optional) { display: block; }
+  .form-row label:has(.optional) input { margin-top: 0.4rem; width: 100%; }
+  .optional { color: var(--text-on-light-muted); font-weight: 400; }
+  .inquiry-form input[type="text"], .inquiry-form input[type="email"], .inquiry-form textarea, .inquiry-form select { width: 100%; min-height: 50px; padding: 0.8rem 1rem; border: 1px solid #a9a08a; border-radius: 10px; background: var(--white); color: var(--text-on-light); font: inherit; font-size: 1rem; }
+  .inquiry-form textarea { resize: vertical; }
+  .inquiry-form :is(input, textarea, select):focus-visible, summary:focus-visible, .types input:focus-visible + span { outline: 2px solid var(--amber-500); outline-offset: 2px; }
+  .types { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .types legend { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.5rem; padding: 0; }
+  .types label { position: relative; }
+  .types input { position: absolute; opacity: 0; inset: 0; }
+  .types span { display: block; padding: 0.7rem 1.1rem; border: 1px solid #a9a08a; border-radius: 99px; background: var(--white); cursor: pointer; font-size: 0.98rem; }
+  .types input:checked + span { background: var(--forest-800); border-color: var(--forest-800); color: var(--cream-100); }
+  .guest-note { margin: 0; color: var(--text-on-light-muted); }
+  .inquiry-submit { margin-top: 0.5rem; }
+  .form-status { min-height: 1.4em; margin: 0; }
+  .confirm-headline { font-family: var(--font-display); font-size: 2.2rem; margin: 1rem 0 0.5rem; }
+
+  /* Phone-only bar */
+  .sticky { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: var(--bg-light); border-top: 1px solid var(--border-light); transform: translateY(110%); visibility: hidden; transition: transform 0.3s var(--ease-out), visibility 0.3s; }
+  .sticky.show { transform: none; visibility: visible; }
+  .sticky .btn { padding: 0.7rem 0.5rem; }
+
+  @media (max-width: 420px) {
+    .phone:not(.phone-solo) { width: 180px; }
+    .featured .btn, .card .btn, .inquiry-submit { width: 100%; }
   }
+  @media (min-width: 700px) {
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+    .stats-row div { border: 0; padding: 1.25rem 1.5rem 1.25rem 0; }
+    .form-row { grid-template-columns: 1fr 1fr; }
+    .small-offers { grid-template-columns: 1fr 1fr; }
+    .sticky { display: none; }
+    .inquiry-submit { align-self: flex-start; }
+  }
+  @media (min-width: 960px) {
+    .hero { padding: 9rem 0 5rem; }
+    .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 3rem; }
+    .phone { width: 260px; }
+    .phone-solo { width: 310px; }
+    .featured { grid-template-columns: 1fr 1.1fr; gap: 3.5rem; align-items: center; }
+    .video-grid { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; }
+    .about-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sticky { transition: none; } }
 </style>
