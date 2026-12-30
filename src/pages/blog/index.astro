@@ -27,7 +27,7 @@ const groups = blogGroups
   <nav class="jump section-light" aria-label="Jump to a stage">
     <div class="container jump-inner">
       <span class="jump-label">Where are you?</span>
-      {groups.map((g) => <a href={`#${g.id}`}>{g.label}</a>)}
+      {groups.filter((g) => g.id !== "brands").map((g) => <a href={`#${g.id}`}>{g.label}</a>)}
     </div>
   </nav>
 

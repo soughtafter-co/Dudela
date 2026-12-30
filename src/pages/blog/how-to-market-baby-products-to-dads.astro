@@ -1,0 +1,68 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("how-to-market-baby-products-to-dads");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="For brands"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading={"Want two real dads to talk about your product?"}
+  ctaBody={"Sponsor The Dudela Podcast from $300 an episode, or get a $200 video of one of us using your product, made for your own ads."}
+  ctaHref="/partners"
+  ctaLabel={"See how to work with us"}
+>
+<p>To market baby products to dads, show a dad who is good at taking care of his kid, tell him plainly what your product does, and put the message somewhere he already goes for help. Skip the joke about the guy who can't work a diaper.</p>
+<p>We're John and Mike. We host The Dudela Podcast for expecting and first-time dads, so we're the people these ads are aimed at. Here's what we'd tell a brand over coffee, with the research to back it up.</p>
+<h2>Dads are doing the work now</h2>
+<p>In 2016, American fathers spent about eight hours a week on child care. That's roughly triple what fathers did in 1965, according to <a rel="noopener" href="https://www.pewresearch.org/short-reads/2019/06/12/fathers-day-facts/">Pew Research Center</a>. Moms still do more, about 14 hours. But the guy who never changes a diaper is a bad picture of your customer.</p>
+<p>It matters to him, too. In a 2015 Pew survey, 57% of fathers said being a parent is extremely important to their identity. For mothers it was 58%. That's basically the same number.</p>
+<p>So when your ad talks only to mom, you're leaving out someone who uses the product, has opinions about it, and may be the one ordering it at 3 a.m.</p>
+<h2>Drop the clueless-dad joke</h2>
+<p>You know the ad. Dad puts the diaper on backward. Mom sighs and fixes it. It's meant to be friendly, but it tells him this product isn't for him.</p>
+<p>Researchers at the University of Florida tested two ads on expecting and first-time fathers ages 25 to 40. One showed a warm, nurturing dad. <a rel="noopener" href="https://news.ufl.edu/2022/06/dadvertisements">The nurturing ad left men feeling better</a> about the ad and about the brand behind it.</p>
+<p>There was a catch worth knowing. Men who were more anxious about becoming fathers reacted less warmly, and some saw the dad in the ad as weak. The study only used two ads, so don't treat it as a law. But it lines up with what we'd tell you: show a dad who cares and knows what he's doing.</p>
+<p>You can still be funny. Make the joke about the situation, like the car seat, the blowout, or the 4 a.m. bottle. Don't make it about him being useless.</p>
+<h2>Know what he's worried about</h2>
+<p>A lot of new dads aren't sure they're doing a good job. In that same Pew survey, 39% of fathers said they were doing a very good job raising their kids, compared with 51% of mothers.</p>
+<p>He compares himself, too. In a 2026 survey of 1,000 U.S. parents by the kids' media company <a rel="noopener" href="https://www.moonbug.com/news/we-talk-about-mom-guilt-but-dads-may-be-feeling-it-even-more-new-research-suggests">Moonbug</a>, 53% of dads said they compare themselves with other parents online. For moms it was 37%.</p>
+<p>That gives you a choice. You can poke at the worry, or you can help with it. Help wins. "Here's how to set this up before the baby comes" is a better ad than "Don't be the dad who forgot."</p>
+<h2>Tell him what it does</h2>
+<p>This part is easy to get right:</p>
+<ul>
+<li><strong>Say what problem it solves.</strong> "Holds six bottles and fits under a stroller" beats "designed for modern families."</li>
+<li><strong>Show it being used.</strong> One hand, a baby on the other arm, a normal kitchen.</li>
+<li><strong>Lead with quality, then price.</strong> In the Moonbug survey, 68% of parents said quality and durability matter when they buy, and 59% said price.</li>
+<li><strong>Tell him how long setup takes.</strong> If it takes ten minutes, say ten minutes.</li>
+<li><strong>Don't just make it black and call it tactical.</strong> Some guys love that. But a color isn't a reason to buy.</li>
+</ul>
+<h2>Use real dads, not actors</h2>
+<p>Seventy percent of parents in the Moonbug survey said they prefer creator content that feels natural over something polished. You don't need a film crew. You need a dad who has used the thing and can talk about it for 30 seconds.</p>
+<p>Brands call this a UGC video. UGC stands for user-generated content. We explain how it works and what to pay in <a href="/blog/dad-ugc-video">What is a dad UGC video?</a></p>
+<p>One rule: he has to have really used it. The <a rel="noopener" href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking">Federal Trade Commission</a> says someone can't talk about their experience with a product they haven't tried. It also says a paid connection has to be clearly disclosed.</p>
+<h2>Show up before the baby does</h2>
+<p>Think about when a dad needs what you sell. A hospital bag, a car seat, and a carrier are all decisions he can make before the birth. Sleep gear and bottles get a second look in the first few weeks, when nobody is sleeping.</p>
+<p>Then go where he's already looking for answers:</p>
+<ol>
+<li><strong>Podcasts for dads.</strong> He picked the show himself, and he already knows the host's voice. Here's <a href="/blog/podcasts-for-dads-that-take-sponsors">a list of dad shows that take sponsors</a>.</li>
+<li><strong>Search.</strong> Dads type real questions, like "what should a dad pack for the hospital." Answer one well and mention your product where it fits.</li>
+<li><strong>Short video ads.</strong> Put a real dad in the first second so he knows it's for him.</li>
+<li><strong>Childbirth classes and hospitals.</strong> He's in the room, and he's paying attention.</li>
+</ol>
+<h2>A quick check before you run it</h2>
+<p>Read your ad and ask:</p>
+<ul>
+<li>Is the dad good at something in it?</li>
+<li>Would it still work if you took out the joke?</li>
+<li>Does it say what the product does in the first few seconds?</li>
+<li>Would a guy send it to a buddy who's expecting?</li>
+</ul>
+<p>If you get four yeses, run it.</p>
+</BlogPostLayout>

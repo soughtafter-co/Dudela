@@ -142,5 +142,35 @@
   "eyebrow": "Mindset",
   "cover": "The <em>Power 100</em> list",
   "icon": "<path class='a' d='M18 28l5 5 9-10M18 52l5 5 9-10M18 76l5 5 9-10'/><path d='M44 28h38M44 52h38M44 76h38'/>"
+ },
+ {
+  "slug": "how-to-market-baby-products-to-dads",
+  "eyebrow": "For Brands",
+  "cover": "How do you market <em>baby products</em> to dads?",
+  "icon": "<path d='M20 42v18h12l28 16V26L32 42z'/><path class='a' d='M70 40c6 6 6 16 0 22M78 32c11 11 11 27 0 38'/><path d='M34 60l5 20h10l-5-15'/>"
+ },
+ {
+  "slug": "dad-ugc-video",
+  "eyebrow": "For Brands",
+  "cover": "What is a <em>dad UGC video</em>, and what should you pay?",
+  "icon": "<rect x='30' y='12' width='40' height='76' rx='7'/><path class='a' d='M44 40l16 10-16 10z'/><path d='M45 80h10'/>"
+ },
+ {
+  "slug": "how-much-does-it-cost-to-sponsor-a-small-podcast",
+  "eyebrow": "For Brands",
+  "cover": "How much does it cost to sponsor a <em>small podcast?</em>",
+  "icon": "<rect x='38' y='14' width='24' height='42' rx='12'/><path d='M26 46c0 32 48 32 48 0M50 70v16M36 86h28'/><path class='a' d='M50 24v22M55 29c-9-5-13 4-5 6s5 11-5 6'/>"
+ },
+ {
+  "slug": "how-to-sponsor-a-parenting-podcast",
+  "eyebrow": "For Brands",
+  "cover": "How to sponsor a parenting podcast: <em>what to ask</em> first",
+  "icon": "<rect x='22' y='16' width='56' height='70' rx='6'/><path class='a' d='M32 34l4 4 7-8M32 52l4 4 7-8M32 70l4 4 7-8'/><path d='M52 35h16M52 53h16M52 71h16'/>"
+ },
+ {
+  "slug": "podcasts-for-dads-that-take-sponsors",
+  "eyebrow": "For Brands",
+  "cover": "Which <em>podcasts for dads</em> take sponsors?",
+  "icon": "<path d='M20 58v-8a30 30 0 0 1 60 0v8'/><rect x='14' y='54' width='14' height='26' rx='6'/><rect x='72' y='54' width='14' height='26' rx='6'/><path class='a' d='M50 66c-4-7-15-6-15 2 0 8 15 16 15 16s15-8 15-16c0-8-11-9-15-2z'/>"
  }
 ]
