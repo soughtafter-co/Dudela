@@ -14,35 +14,29 @@ const channels = [
   { label: "Instagram + TikTok", detail: "Growing weekly. Small list, high engagement — the audience skips generic parenting content on sight." },
 ];
 
-// 2026-12-09: sponsor packages agreed by John and Mike. Per-episode price
-// drops with commitment; every package includes exactly one guest interview.
+// 2026-12-09: sponsor packages agreed by John and Mike. 2026-12-30 (draft): lead with
+// "Own the Show" ($1,500 / 10 eps, category exclusive); $250 single episode is the step down.
+// The $800 4-episode run and $75 newsletter feature are offered in conversation, not listed.
 const packages = [
+  {
+    name: "Own the Show",
+    price: "$1,500",
+    per: "10 episodes, $150 per episode",
+    featured: true,
+    includes: [
+      "The only brand in your category for all 10 episodes",
+      "Ad reads in 10 episodes",
+      "Guest interview (labeled sponsored)",
+      "3 newsletter mentions",
+      "1 social post",
+    ],
+  },
   {
     name: "Single Episode",
     price: "$250",
-    per: "1 episode",
+    per: "1 episode, to try it out",
     featured: false,
     includes: ["Guest interview (labeled sponsored)", "60-second ad read in that episode", "1 newsletter mention"],
-  },
-  {
-    name: "4-Episode Run",
-    price: "$800",
-    per: "$200 per episode",
-    featured: true,
-    includes: ["Guest interview (labeled sponsored)", "Ad reads in 4 consecutive episodes", "2 newsletter mentions"],
-  },
-  {
-    name: "Presenting Sponsor",
-    price: "$1,500",
-    per: "10 episodes, $150 per episode",
-    featured: false,
-    includes: [
-      "Guest interview (labeled sponsored)",
-      "Ad reads in 10 episodes",
-      "3 newsletter mentions",
-      "1 social post",
-      "Only sponsor in your category for the run",
-    ],
   },
 ];
 
@@ -58,22 +52,22 @@ const foundOptions = [
 ];
 ---
 <BaseLayout
-  title="Be on the Show or Sponsor Dudela"
-  description="Pitch yourself as a guest on The Dudela Podcast, or sponsor an episode. Podcast and newsletter placements for brands that actually fit expecting and new dads."
+  title="Sponsor The Dudela Podcast"
+  description="Own The Dudela Podcast for 10 episodes as the only brand in your category, or try one episode. Podcast and newsletter placements for brands that fit expecting and new dads."
 >
   <Nav />
 
   <section class="hero section-dark">
     <div class="container">
-      <p class="eyebrow">Be on the Show &middot; Sponsor Dudela</p>
+      <p class="eyebrow">Sponsor Dudela</p>
       <h1>Reach dads at the exact moment they're paying attention.</h1>
       <p class="hero-sub">
-        Dudela is a fatherhood preparation brand for expecting and first-time dads. Have a story
-        dads need to hear, or a product that belongs in that conversation? Start here.
+        Dudela is a fatherhood preparation brand for expecting and first-time dads. Own the show
+        for 10 episodes as the only brand in your category, or try a single episode first.
       </p>
       <div class="hero-ctas">
-        <a href="#inquiry" class="btn btn-primary">Pitch yourself as a guest</a>
-        <a href="#packages" class="btn btn-ghost">See sponsor packages</a>
+        <a href="#packages" class="btn btn-primary">See sponsor packages</a>
+        <a href="#guest" class="btn btn-ghost">Be a guest</a>
       </div>
     </div>
   </section>
@@ -128,7 +122,7 @@ const foundOptions = [
   <section class="opportunities section-light" id="packages">
     <div class="container">
       <p class="eyebrow">Sponsor Packages</p>
-      <h2>Start with one episode. Stay if it works.</h2>
+      <h2>Own the show, or try one episode.</h2>
       <div class="opportunities-grid">
         {packages.map((p) => (
           <div class={`opportunity-card${p.featured ? " featured" : ""}`}>
@@ -144,12 +138,12 @@ const foundOptions = [
       </div>
       <p class="body-text package-note">
         Every sponsored episode is clearly labeled as sponsored. A sponsor gets one guest interview
-        per package; longer packages add ad reads, not more interviews.
+        per package. Want something in between? Ask us about a 4-episode run or a newsletter-only feature.
       </p>
     </div>
   </section>
 
-  <section class="guest section-light">
+  <section class="guest section-light" id="guest">
     <div class="container">
       <p class="eyebrow">Be a Guest</p>
       <h2>Have a story dads need to hear?</h2>
@@ -200,8 +194,8 @@ const foundOptions = [
         <label class="form-full">
           I'm reaching out about
           <select name="inquiryType" id="inquiry-type" required>
-            <option value="guest">Being a guest on the podcast</option>
             <option value="sponsor">Sponsoring the podcast</option>
+            <option value="guest">Being a guest on the podcast</option>
             <option value="other">Something else (partnership, press, collab)</option>
           </select>
         </label>
@@ -589,7 +583,7 @@ const foundOptions = [
       grid-template-columns: repeat(2, 1fr);
     }
     .opportunities-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center;
     }
     .fit-grid {
       grid-template-columns: repeat(2, 1fr);
