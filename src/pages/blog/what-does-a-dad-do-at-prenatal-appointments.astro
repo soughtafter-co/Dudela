@@ -1,0 +1,194 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import BlogOffer from "../../components/BlogOffer.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("what-does-a-dad-do-at-prenatal-appointments");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="Pregnancy"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading="Decide who owns what."
+  ctaBody="Appointments are one line on the Ownership Plan, one of nine printable tools in the Dudela Prep Kit. Sit down together, fill it out, and stop carrying it all in one person's head."
+  ctaHref="/kit"
+  ctaLabel="Get the Prep Kit"
+>
+  <p>
+    At prenatal appointments, a dad's job is to listen, take notes, ask the questions you two
+    wrote down, and know what happens next. You're also there for her, so ask what kind of
+    support she wants before you walk in.
+  </p>
+  <p>
+    That's it. You don't need to know the medical terms. You don't need to say something smart.
+    But there's a big difference between sitting in the chair and being in the room. Here's how to
+    be in the room.
+  </p>
+
+  <h2>Before the visit: ask her two questions</h2>
+  <p>
+    It's her body and her appointment. So start there. Ask, "Do you want me at this one?" Then ask,
+    "What do you want me to do while we're there?"
+  </p>
+  <p>
+    She might want you to speak up. She might want you to hold her hand and stay quiet. She might
+    want part of the visit alone with her provider. All of those are good answers. Don't take any
+    of them personally.
+  </p>
+  <p>Then handle the boring stuff so she doesn't have to:</p>
+  <ul>
+    <li><strong>Put the visit on your calendar.</strong> Yours, not just hers. Block the drive time too.</li>
+    <li><strong>Start a shared note.</strong> Call it Questions for the Doctor. Anything either of you wonders about at 11 PM goes in it.</li>
+    <li><strong>Know the details.</strong> Address, parking, which floor, and any prep instructions from the office.</li>
+    <li><strong>Pack a snack and water.</strong> Pregnant and hungry in a waiting room is a rough combination.</li>
+  </ul>
+
+  <h2>In the room: listen, write, ask</h2>
+  <p>
+    Appointments go fast. She may be on an exam table, answering questions and thinking about six
+    things at once. You're the one with free hands. Use them.
+  </p>
+  <ul>
+    <li><strong>Write down what they say.</strong> Numbers, dates, test names, and what to do before next time.</li>
+    <li><strong>Watch the list.</strong> If the visit is wrapping up and a question got skipped, say so. "We had one more" is a complete sentence.</li>
+    <li><strong>Ask for plain English.</strong> If you didn't understand something, there's a good chance she's wondering too.</li>
+    <li><strong>Let her answer first.</strong> When they ask how she's feeling, they're asking her.</li>
+    <li><strong>Put your phone away</strong> unless you're taking notes on it. Tell them that's what you're doing.</li>
+  </ul>
+
+  <h2>Good questions for a dad to ask</h2>
+  <p>You don't need all of these at every visit. Pick two or three.</p>
+  <ul>
+    <li>What are you checking today, and why?</li>
+    <li>What tests or decisions are coming up before the next visit?</li>
+    <li>What symptoms mean we should call you right away?</li>
+    <li>What number do we call at night or on a weekend?</li>
+    <li>What can I do at home that would actually help her right now?</li>
+    <li>Who might be at the birth, and will we get to meet them?</li>
+  </ul>
+  <p>
+    Save the answers to the third and fourth ones in both of your phones today. Don't wait until
+    you need them.
+  </p>
+
+  <BlogOffer
+    heading="Get the free Dad Prep Guide"
+    body="15 things every dad should do before the baby arrives. One of the five sections is advocacy: knowing what's coming so you can speak up when it matters."
+    href="/guide"
+    label="Send me the guide"
+  />
+
+  <h2>What to expect, and which visits to protect</h2>
+  <p>
+    A <a href="https://health.clevelandclinic.org/prenatal-appointment-schedule">common schedule</a>
+    is a visit every four weeks until about 28 weeks, every two weeks until about 36, then weekly
+    until the birth. Some practices now tailor that to the patient. Twins or a higher risk
+    pregnancy can mean more. Ask her care team for yours.
+  </p>
+  <p>
+    If you can make them all, great. If you can't, ask her which ones matter most. These are the
+    ones we'd fight for:
+  </p>
+  <ul>
+    <li><strong>The first visit.</strong> It's usually the longest. There's a lot of history, a lot of information, and a due date.</li>
+    <li><strong>The anatomy scan.</strong> It usually lands around 18 to 22 weeks. They take a close look at how the baby is growing. Take the morning off.</li>
+    <li><strong>Any visit with results or a decision.</strong> Nobody should have to hear big news alone and then repeat it on the phone.</li>
+    <li><strong>A third trimester visit about the birth.</strong> Bring your <a href="/blog/how-to-write-a-birth-plan-dad">one page birth plan</a> and talk it through together.</li>
+  </ul>
+
+  <h2>Two things Mike wants you to know</h2>
+  <p>
+    <strong>The due date moves around.</strong> With baby number two, Mike and Abigail's own math
+    said about December 18. The office said Christmas. Then the baby measured ahead, and the
+    screen at the ultrasound showed the 18th again. Mike's advice: if the date on the screen is
+    earlier than yours, don't get her hopes up. It's an estimate of how the baby is growing, not
+    a promise. Ask the care team which date they're using.
+  </p>
+  <p>
+    <strong>There can be a long gap between ultrasounds.</strong> By Mike's count it was about 8, 12,
+    and 20 weeks, then nothing until 32. Twelve weeks without seeing your kid is weird. If
+    that happens to you, ask what's normal for your practice, and use the quiet stretch for
+    the two of you. Mike's pick is a couple of date nights.
+  </p>
+
+  <h2>The glucose test: go be useful</h2>
+  <p>
+    Somewhere around 24 to 28 weeks, most women are screened for gestational diabetes. For
+    Abigail, that meant a small bottle of very sweet liquid, an hour of waiting, and a blood
+    draw. She came out of it hungry and feeling sick. Mike's word for the whole thing was
+    nerve wracking.
+  </p>
+  <p>
+    You can't take the test for her. You can ask the office how she should prepare, drive, keep
+    her company for the hour, and have food ready for the second it's over. When Abigail's results
+    came back fine, they celebrated with cookies. Also, this one isn't a grade. Mike's point:
+    really healthy people can still end up with it. If that's you two, the care team
+    will walk you through it, and you can eat what she's eating.
+  </p>
+
+  <BlogOffer
+    heading="Pregame for fatherhood"
+    body="What should you actually focus on before the baby arrives? John and Mike break it down."
+    href="/podcast#what-should-i-focus-on-right-now-pregame-for-fatherhood-before-baby-arrives"
+    label="Listen to the episode"
+  />
+
+  <h2>Take the hospital tour</h2>
+  <p>
+    It's not technically an appointment. Go anyway. Ask her care team or the hospital how to book
+    one, usually in the third trimester. Mike and John both say it's worth it, even if the only
+    thing you learn is where to park, where the waiting room is, and where to find coffee.
+  </p>
+  <p>
+    John and Viv knew their twins would be spending time in the NICU. On their tour they got to see
+    it, meet some of the nurses, and get a feel for how it runs before they needed it.
+    If your care team has told you to expect something specific, ask if you can see that part too.
+  </p>
+
+  <h2>If you can't make it</h2>
+  <p>
+    Jobs are real. Some dads can't leave a shift for every visit. Missing one doesn't make you a
+    bad dad. Here's how to stay in it:
+  </p>
+  <ul>
+    <li>Add your questions to the shared note the night before.</li>
+    <li>Ask if she'd like you on the phone or video, and check that the office allows it.</li>
+    <li>Ask how <em>she</em> is before you ask what the doctor said.</li>
+    <li>Look at your options early. In the US, eligible employees can use unpaid <a href="https://webapps.dol.gov/elaws/whd/fmla/10a1.aspx">FMLA leave</a> when they're needed to care for a spouse during prenatal care. Ask HR if that's you.</li>
+  </ul>
+  <p>
+    While you're talking to HR, ask about leave after the birth too. Our
+    <a href="/blog/how-to-plan-paternity-leave">paternity leave guide</a> has the questions.
+  </p>
+
+  <h2>After the visit: own the follow-up</h2>
+  <p>
+    This part is easy to forget, and it's where you can help the most. In the car, ask
+    two things: "How are you feeling about that?" and "What do we need to do before the next one?"
+    Then take the to-do and finish it. Book the next visit. Pick up the prescription. Call the
+    insurance company. Sit on hold so she doesn't have to.
+  </p>
+  <p>
+    Before baby number two, Abigail told us the unknowns were the biggest thing on her mind. What
+    helped her sleep was Mike knocking a few things off the list with her at night. Nothing heroic.
+    Just less for her to carry. There's more on that in our guide to
+    <a href="/blog/how-to-support-your-pregnant-wife">supporting your pregnant wife</a>.
+  </p>
+  <p>
+    So here's your move for today. Open a note, share it with her, and write down one question.
+    You just showed up to the next appointment.
+  </p>
+
+  <BlogOffer
+    heading="Want to talk through your own list?"
+    body="Book a Game Plan Call: one hour on Google Meet with John or Mike. Bring your questions, leave with your next three moves. The Prep Kit is included, and kit owners pay $97."
+    href="/call"
+    label="Book a Game Plan Call"
+  />
+</BlogPostLayout>

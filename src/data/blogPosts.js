@@ -9,6 +9,44 @@
 // accuracy we don't actually have.
 export const blogPosts = [
 {
+  "slug": "what-does-a-dad-do-at-prenatal-appointments",
+  "title": "What Does a Dad Do at Prenatal Appointments? Your Job in the Room",
+  "dek": "You're not there to hold her purse. Here's what to ask, what to write down, and which visits to clear your calendar for.",
+  "description": "What a dad does at prenatal appointments: bring questions, take notes, learn what's next, and support her. Plus which visits to prioritize if you can't make them all.",
+  "stageId": "12wk",
+  "image": "/images/blog/covers/what-does-a-dad-do-at-prenatal-appointments.jpg",
+  "readTime": "6 min read",
+  "faqs": [
+    {
+      "q": "Should dads go to prenatal appointments?",
+      "a": "Yes, if she wants you there and you can make it. You hear the information firsthand, you can ask your own questions, and she doesn't have to be the only one keeping track. Ask her which visits matter most to her, because it's her appointment and her call."
+    },
+    {
+      "q": "Which prenatal appointments should a dad not miss?",
+      "a": "If you can only make a few, ask her first. Good ones to prioritize are the first visit, the anatomy scan at around 18 to 22 weeks, any visit where you expect test results or a big decision, and a third trimester visit where you talk through birth preferences."
+    },
+    {
+      "q": "What questions should a dad ask at a prenatal appointment?",
+      "a": "Ask what they're checking today, what's coming before the next visit, what symptoms mean you should call, what number to call after hours, and what you can do at home to help. Check with her beforehand so your questions back hers up instead of talking over them."
+    },
+    {
+      "q": "How often are prenatal appointments?",
+      "a": "A common schedule is every four weeks until about 28 weeks, every two weeks until about 36 weeks, then weekly until birth. Some practices now tailor the schedule to the patient, and twins or a higher risk pregnancy can mean more visits. Her care team will give you the real one."
+    },
+    {
+      "q": "Can I take time off work for my partner's prenatal appointments?",
+      "a": "Maybe. In the US, eligible employees can use unpaid FMLA leave when they're needed to care for a spouse during her prenatal care. Not every employer or employee qualifies, and unmarried partners may not be covered. Ask HR what applies to you, including sick time, PTO, or flexible hours."
+    },
+    {
+      "q": "What if I can't go to the appointment?",
+      "a": "Add your questions to a shared note before she goes, ask if she'd like you to join by phone or video, and check that the office allows it. Afterward, ask how it went and how she's feeling, then take one follow-up task off her list."
+    }
+  ],
+  "date": "January 2027",
+  "isoMonth": "2027-01",
+  "source": "Informed by Mike's Womb Watch updates and our episode \"What Should I Focus On Right Now? Pregame for Fatherhood Before Baby Arrives\" on The Dudela Podcast."
+},
+{
   "slug": "what-to-pack-in-hospital-bag-for-dad",
   "title": "What Should a Dad Pack in the Hospital Bag? The List We Actually Use",
   "dek": "Pack like you're staying too, because you are. Here's what goes in your bag, what to grab for her, and what we learned the hard way.",
