@@ -1,0 +1,109 @@
+---
+// One-field signup that sits right on the page (blog posts, /podcast), so a
+// dad can get a freebie without clicking through to another page first.
+// Posts to /api/lead-magnet like every other form. `source` is the page it
+// was filled in on, plus any utm tags, and becomes firstSource in Loops.
+interface Props { magnet?: keyof typeof OFFERS; }
+const OFFERS = {
+  "hospital-bag-checklist": {
+    heading: "Is the hospital bag packed?",
+    body: "Get our free checklist: what to bring for her, for baby, and for you.",
+    button: "Send me the checklist",
+    image: "/images/cover-hospital-bag.jpg",
+  },
+  "birth-plan-template": {
+    heading: "Write the birth plan together.",
+    body: "Our free template walks you both through the big decisions, then helps you get it down to one page for the nurse.",
+    button: "Send me the template",
+    image: "/images/cover-birth-plan.jpg",
+  },
+  "baby-shower-checklist": {
+    heading: "Your job at the baby shower.",
+    body: "Get our free checklist for dads: what helps before, during, and after the party.",
+    button: "Send me the checklist",
+    image: "/images/cover-baby-shower.jpg",
+  },
+  "sleep-survival-guide": {
+    heading: "Nights are coming.",
+    body: "Get our free Sleep Survival Guide and sort out the night shifts before you need them.",
+    button: "Send me the guide",
+    image: "/images/cover-sleep-guide.jpg",
+  },
+  "return-to-work-guide": {
+    heading: "Heading back to work soon?",
+    body: "Get our free guide to going back without dropping the ball at home.",
+    button: "Send me the guide",
+    image: "/images/cover-return-to-work.jpg",
+  },
+  "free-guide": {
+    heading: "Not sure where to start?",
+    body: "Get our free guide: 15 Things Every Dad Should Do Before the Baby Arrives.",
+    button: "Send me the guide",
+    image: "/images/free-guide-cover.png",
+  },
+} as const;
+const { magnet = "free-guide" } = Astro.props;
+const offer = OFFERS[magnet];
+---
+<section class="guide-signup section-light" aria-label={offer.heading}>
+  <div class="container">
+    <div class="card">
+      <img src={offer.image} alt="" loading="lazy" />
+      <div>
+        <h2>{offer.heading}</h2>
+        <p>{offer.body}</p>
+        <form data-guide-signup>
+          <input type="hidden" name="magnet" value={magnet} />
+          <label class="sr-only" for="guide-signup-email">Your email</label>
+          <input id="guide-signup-email" type="email" name="email" autocomplete="email" placeholder="Your email address" required />
+          <button type="submit" class="btn btn-primary">{offer.button}</button>
+        </form>
+        <p class="note" data-guide-status role="status" aria-live="polite">Free. You'll also get our emails for dads. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-guide-signup]").forEach((form) => {
+    const status = form.parentElement!.querySelector<HTMLElement>("[data-guide-status]")!;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector<HTMLButtonElement>("button")!;
+      const body = new FormData(form);
+      const query = new URLSearchParams(location.search);
+      const utm = new URLSearchParams();
+      for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+        const value = query.get(key);
+        if (value) utm.set(key, value.slice(0, 100));
+      }
+      body.set("source", location.pathname + (utm.size ? `?${utm}` : ""));
+      button.disabled = true;
+      status.textContent = "Sending…";
+      try {
+        const response = await fetch("/api/lead-magnet", { method: "POST", body });
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error("signup");
+        status.textContent = "Done. Check your inbox.";
+        form.hidden = true;
+      } catch {
+        status.textContent = "That didn't go through. Please try again.";
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .guide-signup { padding: 0 0 var(--space-6); }
+  .card { display: grid; gap: 1.5rem; align-items: center; max-width: 820px; padding: 1.75rem; background: var(--bg-light-raised); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+  .card img { width: 120px; height: auto; border-radius: var(--radius-sm); }
+  .card h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin: 0 0 .5rem; }
+  .card p { color: var(--text-on-light-muted); margin: 0 0 1rem; }
+  form { display: flex; flex-wrap: wrap; gap: .6rem; }
+  form[hidden] { display: none; }
+  input[type="email"] { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 1rem; padding: .9rem 1rem; border: 1px solid var(--forest-500); border-radius: var(--radius-sm); background: #fff; color: var(--forest-900); }
+  .card .note { font-size: .85rem; margin: .75rem 0 0; }
+  @media (max-width: 599px) { .btn { width: 100%; justify-content: center; } }
+  @media (min-width: 600px) { .card { grid-template-columns: 160px 1fr; padding: 2rem; } .card img { width: 160px; } }
+</style>

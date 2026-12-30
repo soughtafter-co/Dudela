@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import GuideSignup from "../components/GuideSignup.astro";
 import SpitUpBanner from "../components/SpitUpBanner.astro";
 import { episodes, slugify, SPOTIFY_URL, YOUTUBE_URL, APPLE_URL } from "../data/episodes.js";
 
@@ -49,6 +50,8 @@ const platforms = [
       </div>
     </div>
   </section>
+
+  <GuideSignup magnet="hospital-bag-checklist" />
 
   <section class="episode-list section-light">
     <div class="container">
@@ -101,6 +104,7 @@ const platforms = [
 </BaseLayout>
 
 <style>
+  .page-hero + :global(.guide-signup) { padding-top: var(--space-5); padding-bottom: 0; }
   .page-hero {
     padding: 9rem 0 3.5rem;
   }
