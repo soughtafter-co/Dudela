@@ -1,0 +1,94 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("how-much-does-it-cost-to-sponsor-a-small-podcast");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="For brands"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading={"Want to reach new dads?"}
+  ctaBody={"See exactly what you get and what it costs. No media kit to request and no sales call to sit through."}
+  ctaHref="/partners"
+  ctaLabel={"See our prices"}
+>
+<p>Sponsoring a small podcast usually costs about $150 to $300 an episode, paid as a flat price. Big shows charge by the download instead, around $25 to $40 for every 1,000 downloads when the host reads the ad.</p>
+<p>We run a small show for new dads, and we sell sponsorships. So we'll show you how the math works, including on us.</p>
+<h2>The two ways podcasts charge</h2>
+<p><strong>By the download.</strong> You'll see this called CPM, which means the price for every 1,000 downloads. Podcast host <a rel="noopener" href="https://castos.com/podcast-advertising-rates">Castos</a> puts ads read by the host at $25 to $40 per 1,000, and pre-recorded ads at $15 to $30.</p>
+<p><strong>A flat price.</strong> You pay one amount for an episode or a set of episodes, no matter how many people download it. That's how most small shows do it, and Castos recommends it for them.</p>
+<p>Here's why. Say a show gets 800 downloads an episode. At the average rate Castos cites, one ad would bring in about $17. Nobody can write, record, and edit a good ad for $17.</p>
+<h2>What small shows really charge</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Show or source</th>
+<th>What it costs</th>
+<th>What we know about the size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a rel="noopener" href="https://www.millionpodcasts.com/blog/how-do-small-podcasts-get-sponsors">Million Podcasts guide</a></td>
+<td>$150 to $250 for one ad read by the host</td>
+<td>Under 1,000 downloads an episode</td>
+</tr>
+<tr>
+<td>Same guide, trial package</td>
+<td>$500 for four episodes</td>
+<td>Under 1,000 downloads an episode</td>
+</tr>
+<tr>
+<td>The Dudela Podcast (us)</td>
+<td>$300 for one episode, or $1,500 for six</td>
+<td>About 350 downloads in an episode's first month</td>
+</tr>
+<tr>
+<td><a rel="noopener" href="https://thebirthhour.com/media-kit/">The Birth Hour</a></td>
+<td>$1,100 to $1,975 a month for one episode a month, on a six-month deal</td>
+<td>250,000 downloads a month</td>
+</tr>
+</tbody>
+</table></div>
+<p>Small shows can go higher when the audience is a tight fit. The host of Sex Ed with DB sold <a rel="noopener" href="https://www.podcastbestie.com/p/think-your-podcast-is-too-small-for">a $5,000 season sponsorship</a> when the show had about 50 downloads an episode. That deal came with ads, a social post, a logo, and being the only sponsor of its kind.</p>
+<h2>Why the price per download looks high</h2>
+<p>Let's use our own numbers. A new episode of our show gets about 350 downloads in its first month (October 2026). At $300, that's far more per download than you'd pay on a big show.</p>
+<p>If all you want is the most ears for the least money, buy ads on a big show. That's a good use of money, and it's a different thing.</p>
+<p>On a small show, you're paying for what comes with it:</p>
+<ul>
+<li><strong>The right people.</strong> Every listener has a reason to be there. Ours is a guy with a baby on the way or a new one at home.</li>
+<li><strong>The host's voice.</strong> Nielsen research from 2020, cited by Castos, found 71% of listeners remembered the brand after an ad read by the host. With an announcer it was 62%.</li>
+<li><strong>Time.</strong> A guest interview gives you a real conversation instead of 60 seconds.</li>
+<li><strong>Things you keep.</strong> Some packages include a video, newsletter mentions, or a spot in the show notes.</li>
+<li><strong>No competitor next to you.</strong> Small shows can promise you're the only brand of your kind.</li>
+</ul>
+<h2>What changes the price</h2>
+<ol>
+<li><strong>Who reads the ad.</strong> Host-read costs more than a recording you send.</li>
+<li><strong>How long you commit.</strong> Six episodes should cost less apiece than one.</li>
+<li><strong>Being the only one.</strong> If the show turns away your competitors, expect to pay for that.</li>
+<li><strong>Extras.</strong> Interviews, videos, emails, and social posts all add up. Ask for the price with and without them.</li>
+<li><strong>How specific the audience is.</strong> A thousand new parents are worth more to a crib company than a thousand random people.</li>
+</ol>
+<h2>How to work out if it's worth it</h2>
+<p>Start with what one new customer is worth to you. Then ask how many you'd need to break even.</p>
+<p>Say you sell a $120 carrier and keep $50 after costs. A $300 episode pays for itself with six sales. If your product is a $12 pack of wipes, one sale won't get you far, unless people reorder every month.</p>
+<p>Then be honest about whether a small show can do it. Six sales from a few hundred listeners is a real ask. That's why the extras matter. If you also get a video you can run as an ad, you got something even if the episode is quiet.</p>
+<h2>Start with a test you can afford</h2>
+<p>Give it more than one episode if you can. People often need to hear about something a few times before they look it up.</p>
+<p>Three or four episodes with one clear offer will teach you more than one episode on four different shows. Ask if you can split the payment, and ask what happens if you want to stop.</p>
+<p>Before you sign anything, go through our list of <a href="/blog/how-to-sponsor-a-parenting-podcast">what to ask before you sponsor a parenting podcast</a>.</p>
+<h2>What we charge</h2>
+<ul>
+<li><strong>One episode: $300.</strong> A 60-second ad read by John and Mike, a guest interview in the same episode, and one newsletter mention.</li>
+<li><strong>Six episodes: $1,500.</strong> That's $250 an episode over about three months. You're the only sponsor in your category. You also get an interview, one video for your own ads, and a feature in three newsletters.</li>
+</ul>
+<p>The six-episode deal is split in two. You pay $750 to start and $750 after episode three. If it isn't working, stop there and skip the second half.</p>
+</BlogPostLayout>

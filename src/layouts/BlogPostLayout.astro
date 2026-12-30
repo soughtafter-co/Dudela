@@ -1,5 +1,5 @@
 ---
-import { relatedPosts, displayDate } from "../data/blogPosts.js";
+import { relatedPosts, displayDate, getBlogPost } from "../data/blogPosts.js";
 // Shared shell for every /blog/[slug] post. Mirrors the hero pattern used
 // on /podcast and /prepare (eyebrow + h1 + hero-sub on a dark section) so a
 // blog post reads like the rest of the site instead of a bolted-on
@@ -75,6 +75,7 @@ const faqSchema = faqs && faqs.length > 0 ? {
 } : null;
 const slug = Astro.url.pathname.replace(/^\/blog\//, "").replace(/\/$/, "");
 const related = relatedPosts(slug);
+const forBrands = getBlogPost(slug)?.stageId === "brands";
 // The freebie offered at the end of each post. Anything not listed gets the
 // free guide.
 const POST_MAGNETS = {
@@ -123,7 +124,7 @@ const magnet = POST_MAGNETS[slug as keyof typeof POST_MAGNETS] ?? "free-guide";
     </div>
   </section>
 
-  <GuideSignup magnet={magnet} />
+  {!forBrands && <GuideSignup magnet={magnet} />}
 
   {related.length > 0 && (
     <section class="related section-light">
@@ -197,10 +198,33 @@ const magnet = POST_MAGNETS[slug as keyof typeof POST_MAGNETS] ?? "free-guide";
   .prose :global(strong) {
     color: var(--text-on-light);
   }
-  .prose :global(ul) {
+  .prose :global(ul), .prose :global(ol) {
     color: var(--text-on-light-muted);
     padding-left: 1.25rem;
     margin: 0 0 1.5rem;
+  }
+  .prose :global(.table-wrap) {
+    overflow-x: auto;
+    margin: 0 0 1.75rem;
+  }
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    color: var(--text-on-light-muted);
+  }
+  .prose :global(th), .prose :global(td) {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.7rem 0.9rem 0.7rem 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .prose :global(th) {
+    color: var(--text-on-light);
+  }
+  @media (max-width: 640px) {
+    .prose :global(table) { font-size: 0.8rem; line-height: 1.45; }
+    .prose :global(th), .prose :global(td) { padding: 0.6rem 0.5rem 0.6rem 0; }
   }
   .prose :global(li) {
     margin-bottom: 0.5rem;

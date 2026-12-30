@@ -788,6 +788,158 @@ export const blogPosts = [
       },
     ],
   },
+// For brands, not dads: stageId "brands" keeps these off the roadmap, out of
+// dads' "Keep reading" links, and swaps the dad guide signup for /partners.
+{
+  "slug": "how-to-market-baby-products-to-dads",
+  "title": "How do you market baby products to dads?",
+  "dek": "Dads use the gear and have opinions about it. Here's how to talk to them without the tired jokes.",
+  "description": "Show a dad who is good at it, put the ad where he already is, and tell him what the product does. A guide from two dads, with the research.",
+  "stageId": "brands",
+  "image": "/images/blog/covers/how-to-market-baby-products-to-dads.jpg",
+  "readTime": "5 min read",
+  "faqs": [
+    {
+      "q": "Do dads buy baby products?",
+      "a": "Yes. Fathers spend about triple the time on child care that they did in 1965, so they use this gear every day and have opinions about it. Treat him as a customer, not as mom's helper."
+    },
+    {
+      "q": "What should you avoid in ads aimed at dads?",
+      "a": "Avoid the dad who can't do anything right. It tells the person you want to reach that your product isn't for him."
+    },
+    {
+      "q": "Should ads for dads be funny?",
+      "a": "They can be. Laugh at the situation, not at him. The ad should still make sense if you take the joke out."
+    },
+    {
+      "q": "Where can a baby brand reach new dads?",
+      "a": "Start with podcasts for dads, search results for the questions they ask, short video ads with a real dad in them, and childbirth classes."
+    }
+  ],
+  "date": "December 2026",
+  "isoMonth": "2026-12",
+  "source": "Sources are linked in the post."
+},
+{
+  "slug": "dad-ugc-video",
+  "title": "What is a dad UGC video, and what should a brand pay for one?",
+  "dek": "A real dad, your product, and a phone. Here's what you get, what it costs, and what to ask first.",
+  "description": "A dad UGC video is a short clip of a real dad using your product, made for you to run as an ad. Most cost $150 to $300. Here's what to ask for.",
+  "stageId": "brands",
+  "image": "/images/blog/covers/dad-ugc-video.jpg",
+  "readTime": "5 min read",
+  "faqs": [
+    {
+      "q": "What does UGC stand for?",
+      "a": "User-generated content. In advertising, it usually means a video made by a regular person instead of an ad agency."
+    },
+    {
+      "q": "Does a UGC creator need a lot of followers?",
+      "a": "No. You run the video from your own account, so your ad budget decides who sees it."
+    },
+    {
+      "q": "How much does a UGC video cost?",
+      "a": "Most single videos run about $150 to $300. The right to use one as a paid ad can add 20% to 40%, so ask if it's included."
+    },
+    {
+      "q": "Do UGC ads need to say they're paid?",
+      "a": "The FTC says a paid connection should be clear to the viewer. Put it on screen, and say it out loud when the video has sound."
+    }
+  ],
+  "date": "December 2026",
+  "isoMonth": "2026-12",
+  "source": "Sources are linked in the post."
+},
+{
+  "slug": "how-much-does-it-cost-to-sponsor-a-small-podcast",
+  "title": "How much does it cost to sponsor a small podcast?",
+  "dek": "Real prices, the math behind them, and what we charge.",
+  "description": "Expect about $150 to $300 an episode on a small show, usually as a flat price. Here's how pricing works, with real examples and our own prices.",
+  "stageId": "brands",
+  "image": "/images/blog/covers/how-much-does-it-cost-to-sponsor-a-small-podcast.jpg",
+  "readTime": "5 min read",
+  "faqs": [
+    {
+      "q": "How much does it cost to sponsor a podcast episode?",
+      "a": "On a small show, about $150 to $300 as a flat price. On a bigger show, about $25 to $40 for every 1,000 downloads when the host reads the ad."
+    },
+    {
+      "q": "What does CPM mean in podcast ads?",
+      "a": "It's the price you pay for every 1,000 downloads. A $25 CPM on a show with 10,000 downloads is $250."
+    },
+    {
+      "q": "Is it worth sponsoring a podcast with under 1,000 downloads?",
+      "a": "It can be, if nearly every listener could use your product and you get more than a short ad. If you only want reach, a bigger show is cheaper per person."
+    },
+    {
+      "q": "How many episodes should you sponsor?",
+      "a": "Three to six is a fair test. One episode can be quiet for reasons that have nothing to do with your product."
+    }
+  ],
+  "date": "December 2026",
+  "isoMonth": "2026-12",
+  "source": "Sources are linked in the post."
+},
+{
+  "slug": "how-to-sponsor-a-parenting-podcast",
+  "title": "How do you sponsor a parenting podcast? What to ask before you pay",
+  "dek": "Ten questions for any host, including us, plus how to run a small test first.",
+  "description": "Pick a show your customer already listens to, ask 10 questions, and start with a small test. A checklist for baby and family brands, from two hosts.",
+  "stageId": "brands",
+  "image": "/images/blog/covers/how-to-sponsor-a-parenting-podcast.jpg",
+  "readTime": "5 min read",
+  "faqs": [
+    {
+      "q": "How do I contact a podcast about sponsoring it?",
+      "a": "Look for a sponsor, partner, or advertise page on the show's website. If there isn't one, email the host. Say what you sell, why it fits their listeners, and what you'd like to try."
+    },
+    {
+      "q": "What should a podcast sponsorship include?",
+      "a": "At the least, an ad read by the host, a link in the show notes, and your own code or link. Bigger packages may add an interview, emails, social posts, or a video."
+    },
+    {
+      "q": "How do you track a podcast sponsorship?",
+      "a": "Use a code or link that only that show has. Also ask customers how they heard about you, since plenty of listeners will search for you instead of using the code."
+    },
+    {
+      "q": "How long should a podcast sponsorship last?",
+      "a": "Three to six episodes is a good first run. It gives listeners time to hear your name more than once, and it gives you enough to judge."
+    }
+  ],
+  "date": "December 2026",
+  "isoMonth": "2026-12",
+  "source": "Sources are linked in the post."
+},
+{
+  "slug": "podcasts-for-dads-that-take-sponsors",
+  "title": "Which podcasts for dads take sponsors?",
+  "dek": "Six shows, who each one is for, and how to reach them.",
+  "description": "Six shows by or for dads that say they work with sponsors, who each one fits, and how to reach them. Checked December 30, 2026.",
+  "stageId": "brands",
+  "image": "/images/blog/covers/podcasts-for-dads-that-take-sponsors.jpg",
+  "readTime": "5 min read",
+  "faqs": [
+    {
+      "q": "What is a good podcast for reaching new dads?",
+      "a": "Look for one made for expecting and first-time fathers, not dads in general. That's what we make at The Dudela Podcast. Listen to a few episodes to see if your product fits."
+    },
+    {
+      "q": "Do dad podcasts only have male listeners?",
+      "a": "No. The Autism Dad reports that 81% of its audience is women. Always ask a show who listens and how they know."
+    },
+    {
+      "q": "How much do dad podcasts charge for ads?",
+      "a": "Most don't post prices. Ours are $300 for one episode or $1,500 for six. For small shows in general, about $150 to $300 an episode is common."
+    },
+    {
+      "q": "Can a small baby brand afford to sponsor a podcast?",
+      "a": "Often, yes. Many small shows sell single episodes or short trial runs, so you can test one before you commit to more."
+    }
+  ],
+  "date": "December 2026",
+  "isoMonth": "2026-12",
+  "source": "Sources are linked in the post."
+}
 ];
 
 export function getBlogPost(slug) {
@@ -802,6 +954,7 @@ export const blogGroups = [
   { id: "birth", label: "Birth and the hospital", stages: ["hospital"] },
   { id: "first-weeks", label: "The first weeks home", stages: ["first-night", "sleep-regression"] },
   { id: "first-year", label: "The first year", stages: ["3mo", "return-work", "6mo", "first-birthday"] },
+  { id: "brands", label: "For baby brands", stages: ["brands"] },
 ];
 
 export function groupFor(post) {
@@ -820,7 +973,7 @@ export function relatedPosts(slug, n = 3) {
     return pg === g ? 1 : 1 + Math.abs(pg - g) + (pg < g ? 0.5 : 0);
   };
   return blogPosts
-    .filter((p) => p.slug !== slug)
+    .filter((p) => p.slug !== slug && (p.stageId === "brands") === (post.stageId === "brands"))
     .map((p, i) => ({ p, r: rank(p), i }))
     .sort((a, b) => a.r - b.r || a.i - b.i)
     .slice(0, n)
