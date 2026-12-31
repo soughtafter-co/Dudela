@@ -77,7 +77,7 @@ import { pillars } from "../data/pillars.js";
       <h2>Every product, every episode, every conversation maps back to one of six pillars.</h2>
       <div class="framework-grid">
         {pillars.map((p, i) => (
-          <a href={`/kit#${p.slug}`} class="framework-item"><span>{String(i + 1).padStart(2, "0")}</span>{p.name}</a>
+          <a href="/kit" class="framework-item"><span>{String(i + 1).padStart(2, "0")}</span>{p.name}</a>
         ))}
       </div>
       <p class="framework-note">
