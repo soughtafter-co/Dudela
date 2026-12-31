@@ -107,7 +107,7 @@ export const WEEK_EMAILS: WeekEmail[] = [
   ]},
   { week: 28, subject: "Third trimester. The finish line just got real.", body: [
     "Week 28. Third trimester.",
-    "Around now she will likely do the glucose test. Fast, drink a tiny bottle of pure sugar, then a blood draw. It is not fun. Drive her, bring a snack for after, and have something good planned for the evening.",
+    "Around now she will likely do the glucose test. She drinks a very sweet drink, waits an hour, then gets a blood draw. It is not fun. Most people don't need to fast for this one, but some follow-up tests do, so ask her care team first. Drive her, bring a snack for after, and have something good planned for the evening.",
     "Your one thing this week: start the hospital bag. The checklist is in your Free Tools.",
     TOOLS,
   ]},
