@@ -115,6 +115,8 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
 
 <style>
   .nav {
+    --cream-100: var(--ink);
+    --forest-900: #ffffff;
     position: fixed;
     top: 0;
     left: 0;
@@ -142,14 +144,13 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
     position: absolute;
     inset: 0;
     z-index: -1;
+    background: #ffffff;
     transition: background 0.3s var(--ease-out), backdrop-filter 0.3s ease, border-color 0.3s ease;
     border-bottom: 1px solid transparent;
   }
   .nav.scrolled .nav-backdrop,
   .nav.menu-open .nav-backdrop {
-    background: rgba(42, 51, 34, 0.94);
-    backdrop-filter: blur(10px);
-    border-bottom-color: rgba(245, 239, 227, 0.08);
+    border-bottom-color: rgba(28, 35, 25, 0.16);
   }
   .nav-inner {
     display: flex;
@@ -181,10 +182,6 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
     background: #6d7d5b;
     transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
   }
-  .nav.scrolled .wordmark-disc {
-    opacity: 0;
-    transform: scale(0.8);
-  }
   .wordmark-logo {
     position: relative;
     z-index: 1;
@@ -200,7 +197,7 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
     font-weight: 500;
   }
   .links a {
-    color: rgba(245, 239, 227, 0.85);
+    color: var(--ink);
     text-decoration: none;
     transition: opacity 0.2s ease;
   }
@@ -233,7 +230,7 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
     font-family: var(--font-label);
     font-size: 0.85rem;
     font-weight: 500;
-    color: rgba(245, 239, 227, 0.85);
+    color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
     transition: opacity 0.2s ease;
@@ -282,13 +279,13 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
     height: 32px;
     flex-shrink: 0;
     border-radius: 50%;
-    border: 1.5px solid var(--amber-500);
-    color: var(--amber-500);
+    border: 2px solid var(--ink);
+    color: var(--ink);
     transition: background 0.2s ease, color 0.2s ease;
   }
   .voicemail-link:hover {
     background: var(--amber-500);
-    color: var(--forest-900, #12180f);
+    color: var(--ink);
   }
   .voicemail-link :global(svg) {
     width: 17px;
@@ -305,7 +302,7 @@ const accountLabel = isAuthed ? "My Account" : "Member Login";
     font-weight: 600;
     color: var(--cream-100) !important;
     text-decoration: none;
-    border: 1.5px solid rgba(245, 239, 227, 0.5);
+    border: 1.5px solid var(--ink);
     border-radius: 999px;
     padding: 0.75rem 1.85rem;
     margin-top: 1.25rem;
