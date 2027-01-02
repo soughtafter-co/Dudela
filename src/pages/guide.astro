@@ -23,7 +23,7 @@ import Footer from "../components/Footer.astro";
         </form>
         <p id="guide-form-status" class="form-status"></p>
       </div>
-      <img src="/images/free-guide-cover.png" alt="15 Things Every Dad Should Do Before the Baby Arrives — free guide cover" class="guide-cover-img" />
+      <img src="/images/free-guide-cover-2027.png" alt="15 Things Every Dad Should Do Before the Baby Arrives — free guide cover" class="guide-cover-img" />
     </div>
   </section>
 
@@ -86,13 +86,15 @@ import Footer from "../components/Footer.astro";
   }
   .hero h1 {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+    line-height: 1.02;
     max-width: 16ch;
     margin: 0.5rem 0 1rem;
   }
   .hero-sub {
     color: var(--text-on-dark-muted);
-    max-width: 46ch;
+    font-size: 1.2rem;
+    max-width: 40ch;
     margin-bottom: 1.75rem;
   }
   .email-form {
@@ -112,19 +114,15 @@ import Footer from "../components/Footer.astro";
     min-width: 200px;
     padding: 0.9rem 1.1rem;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--forest-600);
+    border: 2px solid var(--forest-600);
     background: var(--forest-700);
     color: var(--cream-100);
     font-family: var(--font-sans);
   }
   .guide-cover-img {
-    width: 100%;
+    width: min(100%, 480px);
+    justify-self: center;
     border-radius: var(--radius-sm);
-    border: 1px solid rgba(242, 237, 230, 0.16);
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.07) inset,
-      0 30px 70px -20px rgba(0, 0, 0, 0.65),
-      0 0 0 1px rgba(0, 0, 0, 0.35);
   }
   .whats-inside {
     padding: var(--space-6) 0;
@@ -142,7 +140,7 @@ import Footer from "../components/Footer.astro";
   }
   .inside-grid p {
     color: var(--text-on-light-muted);
-    font-size: 0.92rem;
+    font-size: 1rem;
     margin: 0;
   }
   .body-note {

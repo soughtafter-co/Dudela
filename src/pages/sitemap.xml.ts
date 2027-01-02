@@ -29,7 +29,7 @@ const PAGES: { path: string; priority: number; changefreq: string }[] = [
   { path: "/call", priority: 0.5, changefreq: "monthly" },
   { path: "/turn", priority: 0.5, changefreq: "monthly" },
   { path: "/merch", priority: 0.4, changefreq: "monthly" },
-  { path: "/partners", priority: 0.4, changefreq: "monthly" },
+  { path: "/partners", priority: 0.8, changefreq: "monthly" },
   { path: "/voicemail", priority: 0.3, changefreq: "yearly" },
 ];
 

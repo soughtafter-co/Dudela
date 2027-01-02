@@ -1,0 +1,129 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("dad-ugc-video");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="For brands"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading={"Need a real dad for your next ad?"}
+  ctaBody={"We'll use your product at home, film it, and send you a video you can run for 90 days. It's $200, and you approve it before you pay."}
+  ctaHref="/partners"
+  ctaLabel={"Get a video"}
+>
+<p>A dad UGC video is a short clip of a real dad using your product, filmed on a phone, that you run as your own ad. Most brands pay about $150 to $300 for one, and the right to run it as an ad is sometimes extra.</p>
+<p>We sell these, so we'll tell you what we charge at the end. First, here's how it works and what to ask anyone you hire.</p>
+<h2>What UGC means</h2>
+<p>UGC stands for user-generated content. It used to mean customers posting about a product on their own. Now it usually means you pay a regular person to make a video that looks and sounds like something a customer would post.</p>
+<p>The dad doesn't put it on his own page. He sends you the file, and you use it in your Instagram, Facebook, or TikTok ads.</p>
+<h2>How it's different from hiring an influencer</h2>
+<p>With an influencer, you're paying for their audience. They post, and their followers see it.</p>
+<p>With UGC, you're paying for the video. The dad could have 40 followers and it wouldn't matter, because your ad budget decides who sees it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>UGC video</th>
+<th>Influencer post</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What you pay for</td>
+<td>The video</td>
+<td>The audience</td>
+</tr>
+<tr>
+<td>Where it runs</td>
+<td>Your ads and your pages</td>
+<td>Their page</td>
+</tr>
+<tr>
+<td>Does follower count matter?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Who controls it after</td>
+<td>You, for the time you agreed on</td>
+<td>Them</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you need ads that feel real, get UGC. If you want a certain person's followers to hear about you, hire that person.</p>
+<h2>Why put a dad in it</h2>
+<p>Two reasons.</p>
+<p><strong>People like natural videos.</strong> In a 2026 survey of 1,000 U.S. parents by the kids' media company <a rel="noopener" href="https://www.moonbug.com/news/we-talk-about-mom-guilt-but-dads-may-be-feeling-it-even-more-new-research-suggests">Moonbug</a>, 70% said they prefer creator content that feels natural over polished production.</p>
+<p><strong>He'll notice another dad.</strong> A guy scrolling at midnight is used to baby ads that aren't talking to him. When the person on screen is a tired dad in a normal kitchen, he knows this one is for him.</p>
+<p>It can work for moms, too. She may be looking for something he'd actually use.</p>
+<h2>What a UGC video costs</h2>
+<p>Prices move around, but here's a fair picture from <a rel="noopener" href="https://ugcbuilder.com/blog/ugc-rates">a 2026 roundup of creator rates</a>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you're buying</th>
+<th>Typical price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average deal on one large creator marketplace</td>
+<td>$154</td>
+</tr>
+<tr>
+<td>Most single videos</td>
+<td>$150 to $300</td>
+</tr>
+<tr>
+<td>A newer creator</td>
+<td>$100 to $250</td>
+</tr>
+<tr>
+<td>A creator with a track record</td>
+<td>$250 to $500</td>
+</tr>
+<tr>
+<td>The right to run it as an ad for about 90 days</td>
+<td>Often 20% to 40% more</td>
+</tr>
+</tbody>
+</table></div>
+<p>That last line surprises people. You can pay for a video and still not have the right to put ad money behind it. Ask before you agree to a price.</p>
+<p>A very low price can cost you more later if you end up paying for a second video. A high one should come with something extra, like more than one version or a longer time to run it.</p>
+<h2>What to ask before you pay</h2>
+<ol>
+<li><strong>Have you used the product?</strong> If not, send one and give him time with it.</li>
+<li><strong>How long can I run it as an ad?</strong> Get a number of days in writing.</li>
+<li><strong>How many changes are included?</strong> One round is common sense. Know what a second one costs.</li>
+<li><strong>Do I see it before I pay?</strong> Ask how approval works.</li>
+<li><strong>What size is it?</strong> You want vertical video for Reels, Stories, and TikTok.</li>
+<li><strong>Can I get it without music or text?</strong> A clean copy lets you add your own captions and test different openings.</li>
+<li><strong>Are there kids in it?</strong> Decide together, up front, whether children will be shown.</li>
+</ol>
+<h2>Keep it honest</h2>
+<p>This part protects you. The <a rel="noopener" href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking">Federal Trade Commission</a> says an endorsement has to match what the person really experienced and really thinks. He can't talk about using something he hasn't tried.</p>
+<p>A paid connection also has to be clear to the viewer. In a video, the FTC says it's best to show it on screen and say it out loud. The brand is responsible, not only the creator.</p>
+<p>So don't hand a dad a script full of claims he can't back up. Give him the two or three facts you need him to get right, and let him say the rest his way.</p>
+<h2>What to put in your brief</h2>
+<p>Keep it to one page:</p>
+<ul>
+<li>What the product does, in one sentence</li>
+<li>The one problem you want him to show it solving</li>
+<li>Two or three facts that have to be right</li>
+<li>Anything he can't say</li>
+<li>How long it should be. We like 30 to 45 seconds.</li>
+<li>What you want people to do at the end</li>
+</ul>
+<p>Then leave him alone. If you write every word, it will sound like you wrote every word.</p>
+<h2>What we charge</h2>
+<p>Ours is $200. One of us, John or Mike, talks to the camera about your product for 30 to 45 seconds, shot vertical. One round of changes is included. You approve it before you pay, and you can run it as your own ad for 90 days at no extra charge.</p>
+<p>We only make videos about things we've used. If we don't own your product, you send us one. If we wouldn't tell a buddy to buy it, we'll say so and stop there.</p>
+</BlogPostLayout>

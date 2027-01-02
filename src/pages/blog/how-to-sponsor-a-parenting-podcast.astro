@@ -1,0 +1,101 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import { getBlogPost } from "../../data/blogPosts.js";
+
+const post = getBlogPost("how-to-sponsor-a-parenting-podcast");
+---
+<BlogPostLayout
+  title={post.title}
+  description={post.description}
+  eyebrow="For brands"
+  dek={post.dek}
+  date={post.date}
+  readTime={post.readTime}
+  image={post.image}
+  isoMonth={post.isoMonth}
+  faqs={post.faqs}
+  ctaHeading={"Looking for a show for new dads?"}
+  ctaBody={"Tell us what you make and we'll tell you honestly if it fits."}
+  ctaHref="/partners"
+  ctaLabel={"Work with us"}
+>
+<p>To sponsor a parenting podcast, find a show your customer already listens to, ask the host for real download numbers and exactly what's included, then start with a small run you can track. The 10 questions below will tell you most of what you need to know before you pay.</p>
+<p>We host a podcast for new dads, so we're on the other side of this. These are the questions we'd want you to ask any show, including ours. Our answers are near the end.</p>
+<h2>Step 1: Pick the right show</h2>
+<p>Start with who's listening, then look at how many.</p>
+<p>"Parents" is a big group. A mom who is 12 weeks along, a dad with a two-week-old, and a parent of a teenager buy completely different things. Find the show that talks to the person who needs your product this month.</p>
+<p>Then listen to two full episodes. You'll learn more from that than from any media kit. Pay attention to a few things:</p>
+<ul>
+<li>Would you be proud to have your name on it?</li>
+<li>Do the hosts sound like people your customers would trust?</li>
+<li>When they read an ad, does it sound like they mean it?</li>
+<li>Did a new episode come out this month?</li>
+</ul>
+<h2>Step 2: Ask these 10 questions</h2>
+<p><strong>About the audience</strong></p>
+<ol>
+<li><strong>How many downloads does a new episode get in its first 30 days?</strong> All-time totals are nice, but this is the number your ad will get.</li>
+<li><strong>Who listens, and how do you know?</strong> A survey, app data, and a guess are all possible answers. You want to know which one you're getting.</li>
+<li><strong>How often do episodes come out?</strong> Ask if they've missed any lately.</li>
+</ol>
+<p><strong>About the ad</strong></p>
+<ol start="4">
+<li><strong>Who reads it, and when does it play?</strong> An ad read by the host in the middle of the show is different from a recording at the end.</li>
+<li><strong>Will the hosts use the product first?</strong> The <a rel="noopener" href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking">Federal Trade Commission</a> says people can't talk about their experience with something they haven't tried. Send one early.</li>
+<li><strong>Will another brand like mine be on the show?</strong> If being the only one matters to you, get it in writing.</li>
+<li><strong>Does the ad stay in the episode?</strong> Some shows leave it in for good. Others swap ads out after a few weeks.</li>
+</ol>
+<p><strong>About the deal</strong></p>
+<ol start="8">
+<li><strong>What exactly do I get?</strong> Ask for a list: ads, interview, show notes link, emails, social posts, video.</li>
+<li><strong>How will we know if it worked?</strong> You want your own code or link and a date when you'll get results.</li>
+<li><strong>What happens if I want to stop?</strong> Find out before you pay for the whole run.</li>
+</ol>
+<p>A good host will answer all of these without getting weird about it. If someone won't tell you their downloads, move on.</p>
+<h2>Step 3: Start with a small test</h2>
+<p>Big brands learn this the expensive way, too. The software company Ahrefs <a rel="noopener" href="https://ahrefs.com/blog/podcast-advertising/">spent $51,975 sponsoring 11 podcasts</a> and wrote up what happened. In the first round, five special landing pages brought in 339 page views and 11 trial signups.</p>
+<p>Then they looked at something simpler. They asked new customers where they'd heard about them. In one four-month stretch, 126 people said a podcast. They're open about those numbers being rough.</p>
+<p>The lesson for a smaller brand: use a code, and also ask. Many people hear an ad in the car, then search for you two days later. Your code will miss them.</p>
+<p>For a first test:</p>
+<ul>
+<li>Pick one show, not five.</li>
+<li>Buy three to six episodes, not one.</li>
+<li>Make one clear offer and keep it the same the whole time.</li>
+<li>Add "How did you hear about us?" to your checkout.</li>
+</ul>
+<h2>Step 4: Give the hosts something good to say</h2>
+<p>Don't send a full script. Send this:</p>
+<ul>
+<li>What the product does, in one sentence</li>
+<li>Two or three facts that have to be right</li>
+<li>Anything they can't say</li>
+<li>The offer, the code, and the link</li>
+<li>One short story about why you made it</li>
+</ul>
+<p>Then let them talk. Listeners can hear the difference between a friend and someone reading.</p>
+<h2>Step 5: Put it in writing</h2>
+<p>It can be one page. Include the number of episodes, the dates, what's included, the total price, when you pay, and what happens if either side stops.</p>
+<p>It should also say the ad will be labeled as an ad. The FTC wants paid connections to be clear, and it holds the brand responsible for that, too.</p>
+<h2>Red flags</h2>
+<ul>
+<li>They only give you all-time downloads or follower counts.</li>
+<li>They promise a certain number of sales.</li>
+<li>The last episode came out four months ago.</li>
+<li>They'll say anything about any product.</li>
+<li>They won't label it as sponsored.</li>
+</ul>
+<h2>Our answers to the same questions</h2>
+<p>It's only fair.</p>
+<ul>
+<li><strong>Downloads:</strong> about 350 in an episode's first month (October 2026), and 22,700 all time (December 2026).</li>
+<li><strong>Who listens:</strong> the show is made for expecting and first-time dads. We haven't run a listener survey yet, so we won't quote you ages or incomes.</li>
+<li><strong>How often:</strong> every other Tuesday.</li>
+<li><strong>Who reads the ad:</strong> we do, John and Mike.</li>
+<li><strong>Have we used it:</strong> if we don't own it, you send us one. If we wouldn't tell a buddy to buy it, we'll say so.</li>
+<li><strong>Only brand of its kind:</strong> yes, in the six-episode deal.</li>
+<li><strong>What it costs:</strong> $300 for one episode or $1,500 for six.</li>
+<li><strong>Tracking:</strong> in the six-episode deal you get your own code or link, and a results report after episode three.</li>
+<li><strong>If you want to stop:</strong> the six-episode deal is $750 to start and $750 after episode three. Stop there and you skip the second half.</li>
+</ul>
+<p>For how those prices compare, read <a href="/blog/how-much-does-it-cost-to-sponsor-a-small-podcast">how much it costs to sponsor a small podcast</a>.</p>
+</BlogPostLayout>

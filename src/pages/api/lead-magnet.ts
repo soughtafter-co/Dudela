@@ -90,14 +90,6 @@ const CONFIRMATIONS: Record<string, { subject: string; body: string }> = {
     subject: "You're in — your free Dad Prep Guide is on its way",
     body: "Thanks for grabbing the Free Dad Prep Guide. We're finishing up the download — you'll get a follow-up email with the link very soon. In the meantime, keep an eye on your inbox for the first Dudela Newsletter email.",
   },
-  "fall-cohort-waitlist": {
-    subject: "You're on the Fall Cohort waitlist",
-    body: "You're on the waitlist for the Steady Dad: Before Birth Workshop / Fall Cohort. We'll email you as soon as dates and spots open up.",
-  },
-  "cohort-waitlist": {
-    subject: "You're on the Steady Dad Cohort waitlist",
-    body: "You're on the waitlist for the Steady Dad Cohort, kicking off October 2026. We'll email you directly as soon as we open enrollment and lock in the Thursday night schedule — seats are capped, and waitlist members get first access before we open it up publicly.",
-  },
   "newsletter": {
     subject: "You're on the list",
     body: "Welcome to the Dudela Newsletter — one email every other week, no fluff. First one lands soon.",

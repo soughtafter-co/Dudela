@@ -1,8 +1,7 @@
 <section class="hero">
-  <img class="hero-photo" src="/images/hero-dad-twins-bw.jpg" alt="John carrying his twin daughters through a golden field" />
-  <div class="hero-scrim"></div>
+  <img class="hero-photo" src="/images/hero-dad-twins-color.jpg" alt="John carrying his twin daughters through a golden field" />
   <div class="container hero-content">
-    <h1>Fatherhood doesn't come with instructions.<br />But it shouldn't come with confusion either.</h1>
+    <h1>Fatherhood doesn't come with instructions. But it shouldn't come with confusion either.</h1>
     <p class="hero-sub">Two Denver dads, a podcast, and a free guide that gets you ready before the baby arrives.</p>
     <form class="hero-form" id="hero-form">
       <input type="hidden" name="magnet" value="free-guide" />
@@ -16,9 +15,6 @@
       <a href="/podcast">Listen to the podcast &rarr;</a>
       <a href="/prepare">New here? Start here &rarr;</a>
     </div>
-  </div>
-  <div class="scroll-cue">
-    <span></span>
   </div>
 </section>
 
@@ -49,118 +45,54 @@
 
 <style>
   .hero {
-    position: relative;
-    min-height: 100svh;
-    display: flex;
-    align-items: flex-end;
-    background: var(--forest-900);
-    overflow: hidden;
+    background: var(--forest-800);
+    color: var(--cream-100);
+    padding-top: 86px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero-photo {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
+    max-height: 62svh;
     object-fit: cover;
-    object-position: 50% 20%;
+    object-position: 50% 24%;
   }
-  .hero-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, rgba(18, 24, 15, 0.95) 0%, rgba(18, 24, 15, 0.35) 45%, rgba(18, 24, 15, 0.15) 100%);
-  }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    padding-bottom: 6rem;
-    padding-top: 10rem;
-  }
+  .hero-content { padding-top: 2rem; padding-bottom: 3rem; }
   .hero h1 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 5vw, 3.7rem);
-    line-height: 1.12;
-    color: var(--cream-100);
-    max-width: 18ch;
-    margin: 0 0 2.25rem;
+    font-size: clamp(2.2rem, 4.3vw, 4.1rem);
+    line-height: 1.02;
+    margin: 0 0 1.25rem;
   }
-  .hero h1 { margin-bottom: 1.1rem; }
-  .hero-sub {
-    color: var(--text-on-dark-muted);
-    font-size: 1.12rem;
-    max-width: 46ch;
-    margin: 0 0 1.5rem;
-  }
-  .hero-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    max-width: 520px;
-  }
+  .hero-sub { font-size: 1.2rem; max-width: 42ch; margin: 0 0 1.5rem; }
+  .hero-form { display: flex; flex-wrap: wrap; gap: 0.6rem; max-width: 540px; }
   .hero-form input[type="email"] {
     flex: 1 1 240px;
     font: inherit;
-    font-size: 1rem;
     padding: 0.95rem 1.1rem;
     border-radius: var(--radius-sm);
-    border: 1px solid rgba(245, 239, 227, 0.35);
-    background: rgba(245, 239, 227, 0.96);
-    color: var(--forest-900);
+    border: 2px solid #ffffff;
+    background: #ffffff;
+    color: var(--ink);
   }
-  .hero-form input[type="email"]:focus {
-    outline: 2px solid var(--amber-500);
-    outline-offset: 2px;
-  }
-  .hero-note {
-    font-size: 0.9rem;
-    color: var(--text-on-dark-muted);
-    margin: 0.75rem 0 1.5rem;
-  }
-  .hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-  }
-  .hero-links a {
-    color: var(--cream-100);
-    font-family: var(--font-label);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: var(--amber-500);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
-  }
-  .hero-links a:hover { color: var(--amber-500); }
-  @media (max-width: 640px) {
-    .hero-scrim {
-      background: linear-gradient(0deg, rgba(18, 24, 15, 0.96) 0%, rgba(18, 24, 15, 0.78) 55%, rgba(18, 24, 15, 0.35) 100%);
-    }
+  .hero-form input[type="email"]:focus { outline: 3px solid var(--amber-500); outline-offset: 2px; }
+  .hero-note { font-size: 1rem; margin: 0.75rem 0 1.75rem; }
+  .hero-note em { font-style: normal; font-weight: 600; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .hero-links a { font-weight: 600; text-decoration-color: var(--amber-500); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  @media (max-width: 859px) {
+    .hero-photo { height: 40svh; }
     .hero-form .btn { width: 100%; justify-content: center; }
-    .hero-sub { color: var(--cream-100); }
   }
-  .scroll-cue {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
-    width: 1px;
-    height: 3rem;
-    background: rgba(245, 239, 227, 0.2);
-    overflow: hidden;
-  }
-  .scroll-cue span {
-    position: absolute;
-    top: -100%;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--amber-500);
-    animation: scrollDown 1.8s var(--ease-out) infinite;
-  }
-  @keyframes scrollDown {
-    to {
-      top: 100%;
+  @media (min-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); min-height: min(100svh, 920px); }
+    .hero-content {
+      order: -1;
+      align-self: center;
+      margin: 0;
+      max-width: none;
+      padding: 3rem 4rem 3rem max(1.5rem, calc((100vw - var(--container-max)) / 2 + 1.5rem));
     }
+    .hero-photo { max-height: none; position: relative; min-height: 0; contain: size; }
   }
 </style>

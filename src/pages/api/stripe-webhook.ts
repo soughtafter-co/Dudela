@@ -135,8 +135,12 @@ export const PRODUCTS: Record<string, ProductInfo> = {
     url: DOWNLOADS.deliveryPack.url,
   },
   // $200 on its own, and it includes the kit and both add-ons.
-  "sponsor-single": { name: "Dudela Podcast Sponsorship (Single Episode)", price: "$250" },
-  "sponsor-four": { name: "Dudela Podcast Sponsorship (4-Episode Run)", price: "$800" },
+  "sponsor-single": { name: "Dudela Podcast Sponsorship (One Episode)", price: "$300" },
+  "sponsor-six-half": { name: "Dudela Podcast Sponsorship (6 Episodes, half payment)", price: "$750" },
+  "sponsor-video": { name: "Dudela Video for Your Ads", price: "$200" },
+  "sponsor-newsletter": { name: "Dudela Newsletter Spot", price: "$75" },
+  // Old prices, only for the brands quoted them by email on Dec 30 2026.
+  "sponsor-single-250": { name: "Dudela Podcast Sponsorship (Single Episode)", price: "$250" },
   "sponsor-presenting": { name: "Dudela Podcast Presenting Sponsorship (10 Episodes)", price: "$1,500" },
   "game-plan-call": {
     name: "Game Plan Call",

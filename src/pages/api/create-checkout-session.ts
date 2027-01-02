@@ -1,4 +1,3 @@
-import { findWorkshopDate, isBookable } from "../../data/workshop";
 import type { APIContext } from "astro";
 import { createCheckoutSession, getOrCreateKitAddonPrice } from "../../lib/stripe";
 import { kitAddon as findKitAddon, kitSaleActive, KIT_SALE } from "../../lib/offers";
@@ -14,7 +13,7 @@ export const prerender = false;
 // fires — never trust the redirect alone, since a buyer can close the tab before it happens.
 //
 // Required Cloudflare secrets: STRIPE_SECRET_KEY (see lib/stripe.ts), plus a STRIPE_PRICE_*
-// var for each product still using priceEnvVar below (prep-kit, spit-up-society) — merch
+// var for each product still using priceEnvVar below (prep-kit) — merch
 // (hats/shirts) is priced inline via priceData instead, see the PRODUCTS type comment.
 const PRODUCTS: Record<
   string,
@@ -73,13 +72,34 @@ const PRODUCTS: Record<
   // email the approved sponsor the matching link, e.g.
   // https://thedudelaco.com/api/create-checkout-session?product=sponsor-single
   "sponsor-single": {
-    priceData: { name: "The Dudela Podcast: Single Episode Sponsorship", unitAmountCents: 25000 },
+    priceData: { name: "The Dudela Podcast: One Episode Sponsorship", unitAmountCents: 30000 },
     returnPath: "/partners",
     thankYouPath: "/partners/thank-you",
     mode: "payment",
   },
-  "sponsor-four": {
-    priceData: { name: "The Dudela Podcast: 4-Episode Sponsorship", unitAmountCents: 80000 },
+  // The six-episode package ($1,500) is paid in two halves: one link to start,
+  // the same link again after episode 3.
+  "sponsor-six-half": {
+    priceData: { name: "The Dudela Podcast: 6-Episode Sponsorship (half of $1,500)", unitAmountCents: 75000 },
+    returnPath: "/partners",
+    thankYouPath: "/partners/thank-you",
+    mode: "payment",
+  },
+  "sponsor-video": {
+    priceData: { name: "Dudela: Short Video for Your Ads (90-day ad rights)", unitAmountCents: 20000 },
+    returnPath: "/partners",
+    thankYouPath: "/partners/thank-you",
+    mode: "payment",
+  },
+  "sponsor-newsletter": {
+    priceData: { name: "Dudela Newsletter: Sponsored Feature", unitAmountCents: 7500 },
+    returnPath: "/partners",
+    thankYouPath: "/partners/thank-you",
+    mode: "payment",
+  },
+  // Old prices, only for the brands quoted them by email on Dec 30 2026.
+  "sponsor-single-250": {
+    priceData: { name: "The Dudela Podcast: Single Episode Sponsorship", unitAmountCents: 25000 },
     returnPath: "/partners",
     thankYouPath: "/partners/thank-you",
     mode: "payment",
@@ -90,7 +110,7 @@ const PRODUCTS: Record<
     thankYouPath: "/partners/thank-you",
     mode: "payment",
   },
-  // Game Plan Call: 45 min on Google Meet with John or Mike. $200 list.
+  // Game Plan Call: one hour on Google Meet with John or Mike. $200 list.
   // Kit buyers normally get it as the one-click $97 offer on the thank-you
   // page (api/upsell-call.ts); "game-plan-call-kit" is the same $97 price
   // for owners who come back later via the link on page 31 of the kit.
@@ -105,21 +125,6 @@ const PRODUCTS: Record<
     returnPath: "/call/kit",
     thankYouPath: "/call/thank-you",
     mode: "payment",
-  },
-  // The Dudela Workshop (live small group, first Thursdays). Needs a
-  // ?date=YYYY-MM-DD that matches src/data/workshop.ts — checked in GET below.
-  "workshop": {
-    priceEnvVar: "STRIPE_PRICE_WORKSHOP",
-    returnPath: "/workshop",
-    thankYouPath: "/workshop/thank-you",
-    mode: "payment",
-  },
-  "spit-up-society": {
-    priceEnvVar: "STRIPE_PRICE_SPIT_UP_SOCIETY",
-    returnPath: "/join/spit-up-society",
-    thankYouPath: "/join/spit-up-society/thank-you",
-    mode: "subscription",
-    allowPromotionCodes: true,
   },
   // Every buyable hat — see lib/printful.ts HAT_CATALOG, the single source of
   // truth for the real (design, thread color, add-on, cap color) combos
@@ -242,9 +247,7 @@ const ADDON_IMAGES: Record<string, string> = {
   pack: "/images/addons/delivery-pack.jpg",
 };
 
-const PRICE_ID_FALLBACKS: Record<string, string> = {
-  STRIPE_PRICE_WORKSHOP: "price_1URFfyI01jg8VCLkxBFm2nAW", // The Dudela Workshop, $147 (created 2026-10-16)
-};
+const PRICE_ID_FALLBACKS: Record<string, string> = {};
 
 export async function GET({ request, locals, cookies }: APIContext) {
   const env = (locals as any).runtime.env;
@@ -267,6 +270,11 @@ export async function GET({ request, locals, cookies }: APIContext) {
     return handleBundleCheckout(env, url, origin, email, existingCustomerId);
   }
 
+  // Retired: the paid Workshop and the old $5/mo membership (now free). Old
+  // links still float around, so send them somewhere useful, never to Stripe.
+  if (product === "workshop") return Response.redirect(`${origin}/kit`, 303);
+  if (product === "spit-up-society") return Response.redirect(`${origin}/join/spit-up-society`, 303);
+
   const productConfig = PRODUCTS[product];
   if (!productConfig) {
     return new Response(`Unknown product "${product}"`, { status: 400 });
@@ -282,19 +290,6 @@ export async function GET({ request, locals, cookies }: APIContext) {
   } else if (!productConfig.priceData) {
     console.error(`Product "${product}" has neither priceEnvVar nor priceData configured`);
     return new Response("Checkout is temporarily unavailable. Try again shortly.", { status: 500 });
-  }
-
-  // Workshop seats are per date — reject a missing, unknown, or past date
-  // rather than charging for a session that isn't on the calendar.
-  let workshopDate: string | undefined;
-  let submitMessage: string | undefined;
-  if (product === "workshop") {
-    const d = findWorkshopDate(url.searchParams.get("date"));
-    if (!d || !isBookable(d.iso)) {
-      return Response.redirect(`${origin}/workshop#dates`, 303);
-    }
-    workshopDate = d.iso;
-    submitMessage = `Your seat: ${d.label}, 7:00–8:30pm MT on Zoom. Your Zoom link arrives by email before the session.`;
   }
 
   // No scarcity/sold-out gate here — every hat and shirt is print-to-order
@@ -356,15 +351,12 @@ export async function GET({ request, locals, cookies }: APIContext) {
       optionalPriceIds,
       mode: productConfig.mode,
       successUrl: `${origin}${productConfig.thankYouPath}?session_id={CHECKOUT_SESSION_ID}`,
-      submitMessage,
       cancelUrl: `${origin}${productConfig.returnPath}?purchase=canceled`,
       customerId: existingCustomerId,
       customerEmail: existingCustomerId ? undefined : email,
       metadata: {
         ...(productConfig.merchColor
           ? { product, color: productConfig.merchColor }
-          : workshopDate
-            ? { product, sessionDate: workshopDate }
             : { product }),
         ...(kitAddon ? { addon: addonKey } : {}),
         ...(kitOnSale ? { sale: "black-friday-2026" } : {}),

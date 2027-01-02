@@ -17,6 +17,9 @@
   --sage-100: #e9ecdf;     /* light sage section tint, from brand sage #B4BAA7 */
   --sage-300: #b4baa7;
 
+  --green-500: #4f6040;    /* mid green, from the logo badge: cards and panels that sit on or beside forest */
+  --ink: #1c2319;
+
   --clay-500: #b97a56;     /* warm neutral accent */
   --rust-600: #a3492b;     /* deep rust, emphasis / hover */
 
@@ -44,7 +47,7 @@
   --border-light: var(--cream-300);
 
   /* --- Type --- */
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-display: "Rubik", "Arial Black", Arial, sans-serif;
   --font-sans: "General Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-label: "Satoshi", "Inter", -apple-system, sans-serif;
 
@@ -111,11 +114,8 @@ a {
 
 .eyebrow {
   font-family: var(--font-label);
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 500;
-  opacity: 0.75;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .btn {
@@ -197,7 +197,6 @@ li a:not(.btn):hover {
 }
 .btn-primary {
   font-weight: 600;
-  box-shadow: 0 6px 18px -8px rgba(198, 104, 21, 0.7);
 }
 .btn-ghost:hover {
   transform: translateY(-1px);
@@ -205,4 +204,27 @@ li a:not(.btn):hover {
 .section-sage {
   background: var(--sage-100);
   color: var(--text-on-light);
+}
+
+/* --- Jan 2027 refresh ---------------------------------------------------
+   Headlines match the logo lettering. Green and amber stay the brand colors;
+   anything sitting on forest is white, amber or mid green, never forest again. */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.section-dark {
+  --text-on-dark-muted: #e0dbcb;
+}
+input::placeholder, textarea::placeholder {
+  color: #5c5a4f;
+  opacity: 1;
+}
+.section-dark input:not([type="hidden"]) {
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  border-color: #ffffff !important;
 }
