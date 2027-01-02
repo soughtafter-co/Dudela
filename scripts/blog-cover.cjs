@@ -1,37 +1,38 @@
-// Renders branded 1200x630 blog covers (Dec 2026 style: dark forest, cream
-// Instrument Serif headline, orange accents, one line icon per post).
-//   node scripts/blog-cover.cjs scripts/blog-covers.json public/images/blog/covers
-// Each entry: {slug, eyebrow, cover (headline HTML, wrap one phrase in <em>),
-// icon (SVG paths for a 0-100 viewBox; class 'a' = orange stroke)}.
-// Add the new post to blog-covers.json, then render. Needs Playwright.
+// Renders branded 1200x630 blog covers (Jan 2027 look: amber, mid green or
+// cream, flat pattern, Rubik headline in one color, one line icon per post).
+//   node scripts/blog-cover.cjs scripts/blog-covers.json public/images/blog/covers [slug]
+// Each entry: {slug, eyebrow, cover (headline; any <em> is ignored),
+// icon (SVG paths for a 0-100 viewBox; class 'a' = accent stroke, 'f' = fill)}.
+// Colors rotate by position in the file. Add the new post to blog-covers.json,
+// then render. Needs Playwright.
 const { chromium } = require('playwright');
-const fs=require('fs');
-const posts=JSON.parse(fs.readFileSync(process.argv[2]));
-const out=process.argv[3]; const scale=+(process.argv[4]||1);
-const tpl=(p)=>`<!doctype html><html><head>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@500;600&display=swap" rel="stylesheet">
-<style>
-*{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#1c2319;font-family:Inter,sans-serif;color:#f5efe3;position:relative;overflow:hidden}
-.bg{position:absolute;inset:0;background:radial-gradient(circle at 82% 50%,#2a3322 0,#1c2319 55%,#12180f 100%)}
-.frame{position:absolute;inset:36px;border:1px solid rgba(245,239,227,.14);border-radius:6px}
-.top{position:absolute;left:84px;right:84px;top:72px;display:flex;justify-content:space-between;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#e27d25;font-weight:600;padding-bottom:18px;border-bottom:1px solid rgba(226,125,37,.35)}
-.top span:last-child{color:#b4baa7}
-.title{position:absolute;left:84px;top:150px;width:620px;height:350px;display:flex;align-items:center;font-family:'Instrument Serif',serif;font-size:${'${size}'}px;line-height:1.06;letter-spacing:-.01em}
-.title em{color:#ddd0b4}
-.foot{position:absolute;left:84px;bottom:72px;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#b4baa7}
-.icon{position:absolute;right:96px;top:50%;transform:translateY(-44%);width:330px;height:330px;border-radius:50%;background:#2a3322;border:1px solid rgba(245,239,227,.12);display:flex;align-items:center;justify-content:center}
-.icon svg{width:190px;height:190px;stroke:#f5efe3;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.icon svg .a{stroke:#e27d25}
-.icon svg .f{fill:#e27d25;stroke:none}
-</style></head><body><div class="bg"></div><div class="frame"></div>
-<div class="top"><span>Dudela · ${p.eyebrow}</span><span>The Dad Guide</span></div>
-<div class="title"><div>${p.cover}</div></div>
-<div class="foot">thedudelaco.com/blog</div>
-<div class="icon"><svg viewBox="0 0 100 100">${p.icon}</svg></div>
-</body></html>`;
-(async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1200,height:630},deviceScaleFactor:scale});
-for(const p of posts){const len=p.cover.replace(/<[^>]+>/g,'').length;const size=len>60?58:len>42?66:76;
-await pg.setContent(tpl(p).replace('${size}',size),{waitUntil:'networkidle'});await pg.evaluate(()=>document.fonts.ready);
-await pg.screenshot({path:`${out}/${p.slug}.${scale>1?'png':'jpg'}`,...(scale>1?{}:{type:'jpeg',quality:88})});console.log(p.slug)}
-await b.close()})();
+const fs = require('fs'), path = require('path');
+const posts = JSON.parse(fs.readFileSync(process.argv[2])), out = process.argv[3], only = process.argv[4];
+const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, '../public/logo/dudela-logo-white-full.png')).toString('base64');
+const LOOKS = [
+  { bg: '#e27d25', pat: '#d16f1c', fg: '#1c2319', accent: '#1c2319', draw: '<path d="M14 14L44 44M44 14L14 44"/><circle cx="104" cy="29" r="16"/>' },
+  { bg: '#4f6040', pat: '#5d6f4c', fg: '#f8f2e4', accent: '#f0a04f', draw: '<path d="M22 50L14 34M37 44V24M52 50L60 34"/>' },
+  { bg: '#fbf6ea', pat: '#f1e7d0', fg: '#1c2319', accent: '#d16f1c', draw: '<circle cx="24" cy="24" r="5"/><circle cx="99" cy="24" r="5"/>' },
+];
+const tpl = (p, L, size) => `<!doctype html><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@800&family=Inter:wght@600&display=swap" rel="stylesheet"><style>
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;position:relative;background:${L.bg};color:${L.fg};font:600 26px Inter,sans-serif}
+.pat{position:absolute;inset:0;width:1200px;height:630px;color:${L.pat}}.pat *{fill:none;stroke:currentColor;stroke-width:10;stroke-linecap:round}.pat rect{stroke:none}
+.top{position:absolute;left:72px;top:60px}.title{position:absolute;left:72px;top:110px;width:690px;height:400px;display:flex;align-items:center;font:800 ${size}px/1.02 Rubik,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.foot{position:absolute;left:72px;bottom:54px}.logo{position:absolute;right:72px;bottom:46px;width:130px;height:82px;background:${L.fg};-webkit-mask:url(${logo}) center/contain no-repeat}
+.icon{position:absolute;right:72px;top:96px;width:340px;height:340px;stroke:${L.fg};stroke-width:4.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.icon .a{stroke:${L.accent}}.icon .f{fill:${L.accent};stroke:none}
+</style><svg class="pat"><defs><pattern id="p" width="150" height="130" patternUnits="userSpaceOnUse">${L.draw}<g transform="translate(75 65)">${L.draw}</g></pattern></defs><rect width="1200" height="630" style="fill:url(#p)"/></svg>
+<div class="top">${p.eyebrow}</div><div class="title"><div>${p.cover.replace(/<\/?em>/g, '')}</div></div><div class="foot">thedudelaco.com/blog</div><svg class="icon" viewBox="0 0 100 100">${p.icon}</svg><div class="logo"></div>`;
+(async () => {
+  const b = await chromium.launch();
+  const jobs = posts.map((p, i) => [p, LOOKS[i % 3]]).filter(([p]) => !only || p.slug === only);
+  await Promise.all([0, 1, 2, 3].map(async (w) => {
+    const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
+    for (let i = w; i < jobs.length; i += 4) {
+      const [p, L] = jobs[i], n = p.cover.replace(/<[^>]+>/g, '').length;
+      await pg.setContent(tpl(p, L, n > 52 ? 66 : n > 38 ? 74 : 86), { waitUntil: 'networkidle' });
+      await pg.evaluate(() => document.fonts.ready);
+      await pg.screenshot({ path: `${out}/${p.slug}.jpg`, type: 'jpeg', quality: 88 });
+    }
+  }));
+  await b.close();
+})();

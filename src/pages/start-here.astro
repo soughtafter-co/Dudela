@@ -250,4 +250,14 @@ const links: { label: string; href: string; tag: string | null; sub?: string; ex
     font-family: var(--font-label);
     font-size: 0.9rem;
   }
+
+  /* Cream buttons on the forest page, so nothing dark green sits on dark green */
+  .podcast-hero-title { font-weight: 800; letter-spacing: -0.02em; }
+  .podcast-hero-eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.85rem; opacity: 1; }
+  .podcast-hero-sub { opacity: 1; }
+  .tagline { font-weight: 600; color: var(--cream-100); }
+  .link-btn { background: var(--cream-100); border-color: var(--cream-100); color: var(--ink); }
+  .link-btn.featured { box-shadow: inset 5px 0 0 var(--amber-500); }
+  .link-btn-sub { opacity: 1; color: var(--text-on-light-muted); }
+  .tag { color: var(--rust-600); text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
 </style>
