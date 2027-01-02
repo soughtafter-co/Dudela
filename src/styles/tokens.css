@@ -17,7 +17,7 @@
   --sage-100: #e9ecdf;     /* light sage section tint, from brand sage #B4BAA7 */
   --sage-300: #b4baa7;
 
-  --blue-300: #a9c7da;     /* workshirt blue, Jan 2027: the main color field */
+  --wheat-300: #f3cf86;    /* field wheat, Jan 2027: the main color field */
   --ink: #1c2319;
 
   --clay-500: #b97a56;     /* warm neutral accent */
@@ -207,8 +207,8 @@ li a:not(.btn):hover {
 }
 
 /* --- Jan 2027 refresh ---------------------------------------------------
-   Headlines match the logo lettering. Pages are ink on white or ink on blue.
-   Every .section-dark turns blue by remapping the tokens it already uses;
+   Headlines match the logo lettering. Pages are ink on white or ink on wheat.
+   Every .section-dark turns wheat by remapping the tokens it already uses;
    add .keep-dark for the few that stay green (the footer always does). */
 h1, h2, h3 {
   font-family: var(--font-display);
@@ -218,7 +218,7 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 .section-dark:not(.keep-dark):not(.footer) {
-  background: var(--blue-300);
+  background: var(--wheat-300);
   color: var(--ink);
   --text-on-dark: var(--ink);
   --text-on-dark-muted: #2b3530;
