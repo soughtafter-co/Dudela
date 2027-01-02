@@ -110,7 +110,7 @@ const PRODUCTS: Record<
     thankYouPath: "/partners/thank-you",
     mode: "payment",
   },
-  // Game Plan Call: 45 min on Google Meet with John or Mike. $200 list.
+  // Game Plan Call: one hour on Google Meet with John or Mike. $200 list.
   // Kit buyers normally get it as the one-click $97 offer on the thank-you
   // page (api/upsell-call.ts); "game-plan-call-kit" is the same $97 price
   // for owners who come back later via the link on page 31 of the kit.
