@@ -17,7 +17,7 @@
   --sage-100: #e9ecdf;     /* light sage section tint, from brand sage #B4BAA7 */
   --sage-300: #b4baa7;
 
-  --wheat-300: #f3cf86;    /* field wheat, Jan 2027: the main color field */
+  --green-500: #4f6040;    /* mid green, from the logo badge: cards and panels that sit on or beside forest */
   --ink: #1c2319;
 
   --clay-500: #b97a56;     /* warm neutral accent */
@@ -207,9 +207,8 @@ li a:not(.btn):hover {
 }
 
 /* --- Jan 2027 refresh ---------------------------------------------------
-   Headlines match the logo lettering. Pages are ink on white or ink on wheat.
-   Every .section-dark turns wheat by remapping the tokens it already uses;
-   add .keep-dark for the few that stay green (the footer always does). */
+   Headlines match the logo lettering. Green and amber stay the brand colors;
+   anything sitting on forest is white, amber or mid green, never forest again. */
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 800;
@@ -217,24 +216,15 @@ h1, h2, h3 {
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.section-dark:not(.keep-dark):not(.footer) {
-  background: var(--wheat-300);
-  color: var(--ink);
-  --text-on-dark: var(--ink);
-  --text-on-dark-muted: #2b3530;
-  --cream-100: var(--ink);
-  --forest-900: var(--ink);
-  --forest-800: #ffffff;
-  --forest-700: #ffffff;
-  --forest-600: var(--ink);
-  --amber-500: var(--ink);
-  --bg-dark-raised: #ffffff;
+.section-dark {
+  --text-on-dark-muted: #e0dbcb;
 }
 input::placeholder, textarea::placeholder {
   color: #5c5a4f;
   opacity: 1;
 }
-.footer input, .keep-dark input {
+.section-dark input:not([type="hidden"]) {
   background: #ffffff !important;
   color: var(--ink) !important;
+  border-color: #ffffff !important;
 }

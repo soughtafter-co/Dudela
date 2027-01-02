@@ -406,9 +406,9 @@ const ICONS = {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    border: 2px solid var(--ink);
-    background: #ffffff;
-    color: var(--ink);
+    border: 1px solid var(--forest-600);
+    background: transparent;
+    color: var(--cream-100);
     font-size: 1.05rem;
     cursor: pointer;
     transition: border-color 0.2s ease, background 0.2s ease;
@@ -422,12 +422,9 @@ const ICONS = {
     .panel-count { display: none; }
   }
   .panel {
-    --text-on-dark-muted: #2b3530;
-    --forest-600: var(--ink);
-    --forest-700: #ffffff;
-    --amber-500: var(--ink);
-    background: var(--wheat-300);
-    color: var(--ink);
+    background: var(--forest-800);
+    color: var(--cream-100);
+    --text-on-dark-muted: #e0dbcb;
     border-radius: var(--radius-md);
     padding: var(--space-4);
   }
@@ -435,6 +432,7 @@ const ICONS = {
     font-family: var(--font-label);
     font-weight: 700;
     font-size: 1rem;
+    color: var(--amber-500);
     margin: 0 0 0.75rem;
   }
   .panel-mission {
@@ -476,7 +474,7 @@ const ICONS = {
     flex: 0 0 auto;
     border-radius: 50%;
     color: var(--cream-100);
-    background: var(--forest-600);
+    background: var(--green-500);
   }
   .resource-icon :global(svg) {
     width: 16px;
@@ -492,18 +490,17 @@ const ICONS = {
     font-family: var(--font-label);
     font-size: 0.85rem;
     font-weight: 600;
-    color: #2b3530;
+    color: var(--green-500);
   }
   .resource-paid {
     border-color: var(--amber-500);
   }
   .resource-paid .resource-icon {
-    background: transparent;
-    border: 1.5px solid var(--amber-500);
-    color: var(--amber-500);
+    background: var(--amber-500);
+    color: var(--ink);
   }
   .resource-paid .resource-tag {
-    color: var(--ink);
+    color: #9a4d0a;
   }
 </style>
 
