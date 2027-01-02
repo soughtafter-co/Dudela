@@ -727,4 +727,28 @@ const testimonials = [
     line-height: 1.6;
     margin: 0;
   }
+
+  /* Cream cards on the forest sections, so nothing dark green sits on dark green */
+  .shift-card,
+  .pricing-card,
+  .pricing-card.featured {
+    background: var(--cream-100);
+    color: var(--ink);
+    border: 0;
+  }
+  .shift-before,
+  .shift-detail {
+    font-style: normal;
+    color: var(--text-on-light-muted);
+  }
+  .shift-detail { border-top-color: var(--cream-300); }
+  .shift-after { color: var(--ink); font-weight: 800; }
+  .shift-name { color: var(--rust-600); text-transform: none; letter-spacing: 0; font-weight: 700; }
+  .shift-name span { color: var(--text-on-light-muted); }
+  .pricing-card h3,
+  .pricing-amount { color: var(--ink); }
+  .pricing-amount span,
+  .pricing-desc { color: var(--text-on-light-muted); }
+  .pricing-tag { color: var(--rust-600); text-transform: none; letter-spacing: 0; font-weight: 700; }
+  .pricing-amount { font-weight: 800; }
 </style>

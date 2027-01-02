@@ -5,14 +5,14 @@ import Footer from "../components/Footer.astro";
 import GuideCover from "../components/GuideCover.astro";
 
 const resources = [
-  { name: "Free Dad Prep Guide", type: "Free", cta: "Get it free", for: "For dads who haven't started yet", desc: "The universal starting point. Five sections: emotional, financial, partnership, advocacy, identity.", href: "/guide", featured: true, img: "/images/free-guide-cover.png", imgPosition: "center top" },
+  { name: "Free Dad Prep Guide", type: "Free", cta: "Get it free", for: "For dads who haven't started yet", desc: "The universal starting point. Five sections: emotional, financial, partnership, advocacy, identity.", href: "/guide", featured: true, img: "/images/free-guide-cover-2027.png", imgPosition: "center top" },
   { name: "Dudela Prep Kit", type: "$37", cta: "Get the Kit", for: "For dads who want the full playbook", desc: "The flagship guide. Six pillars, nine printable tools, real founder stories.", href: "/kit", featured: true, img: "/images/prep-kit-cover.jpeg", imgPosition: "left center" },
-  { name: "Hospital Bag Checklist", type: "Free", cta: "Get it free", for: "For dads a few weeks out from delivery", desc: "Everything to pack, nothing you don't need.", href: "/hospital-bag-checklist" },
-  { name: "Birth Plan Template", type: "Free", cta: "Get it free", for: "For dads walking into the delivery room", desc: "Know your job in the room before you're in it.", href: "/birth-plan-template" },
-  { name: "Baby Shower Checklist", type: "Free", cta: "Get it free", for: "For dads hosting or helping plan", desc: "Show up for her, not just the gifts.", href: "/baby-shower-checklist" },
-  { name: "Sleep Survival Guide", type: "Free", cta: "Get it free", for: "For dads in the newborn fog", desc: "Be steady even when you're exhausted.", href: "/sleep-guide" },
-  { name: "Return-to-Work Guide", type: "Free", cta: "Get it free", for: "For dads heading back to the office", desc: "Show up for your job without checking out at home.", href: "/return-to-work-guide" },
-  { name: "Dad Challenges", type: "Free", cta: "Get it free", for: "For dads who want small wins this week", desc: "Small, specific things to do this week.", href: "/dad-challenges" },
+  { name: "Hospital Bag Checklist", type: "Free", cta: "Get it free", for: "For dads a few weeks out from delivery", desc: "Everything to pack, nothing you don't need.", href: "/hospital-bag-checklist", img: "/images/cover-hospital-bag.jpg", imgPosition: "center top" },
+  { name: "Birth Plan Template", type: "Free", cta: "Get it free", for: "For dads walking into the delivery room", desc: "Know your job in the room before you're in it.", href: "/birth-plan-template", img: "/images/cover-birth-plan.jpg", imgPosition: "center top" },
+  { name: "Baby Shower Checklist", type: "Free", cta: "Get it free", for: "For dads hosting or helping plan", desc: "Show up for her, not just the gifts.", href: "/baby-shower-checklist", img: "/images/cover-baby-shower.jpg", imgPosition: "center top" },
+  { name: "Sleep Survival Guide", type: "Free", cta: "Get it free", for: "For dads in the newborn fog", desc: "Be steady even when you're exhausted.", href: "/sleep-guide", img: "/images/cover-sleep-guide.jpg", imgPosition: "center top" },
+  { name: "Return-to-Work Guide", type: "Free", cta: "Get it free", for: "For dads heading back to the office", desc: "Show up for your job without checking out at home.", href: "/return-to-work-guide", img: "/images/cover-return-to-work.jpg", imgPosition: "center top" },
+  { name: "Dad Challenges", type: "Free", cta: "Get it free", for: "For dads who want small wins this week", desc: "Small, specific things to do this week.", href: "/dad-challenges", img: "/images/cover-dad-challenges.jpg", imgPosition: "center top" },
 ];
 ---
 <BaseLayout title="Resources — Dudela" description="Free guides and checklists, organized by what you need next.">
@@ -126,7 +126,7 @@ const resources = [
   .resource-type-badge {
     position: absolute;
     top: 0.85rem;
-    left: 0.85rem;
+    right: 0.85rem;
     z-index: 2;
     font-family: var(--font-label);
     font-size: 0.68rem;
@@ -135,8 +135,8 @@ const resources = [
     letter-spacing: 0.05em;
     padding: 0.3rem 0.6rem;
     border-radius: 999px;
-    background: var(--amber-500);
-    color: var(--forest-900);
+    background: var(--forest-900);
+    color: var(--cream-100);
   }
   .resource-type-badge.is-coming-soon {
     background: rgba(18, 24, 15, 0.75);
@@ -156,10 +156,9 @@ const resources = [
   }
   .resource-for {
     font-family: var(--font-label);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--amber-500) !important;
+    font-size: 0.85rem !important;
+    font-weight: 600;
+    color: var(--rust-600) !important;
     margin: 0 !important;
   }
   .resource-card p {
